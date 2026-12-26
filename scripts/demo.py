@@ -3,8 +3,8 @@
 
 It starts the sample business database, then does through INCEPTIQ's own API what an admin
 does in the app: name the company, make a project, connect the database. Last it loads the
-sample's worked examples, decisions, glossary and people. Every value is invented. Run it
-again whenever you like: what is already there is kept.
+sample's decisions, glossary and people. Every value is invented. Run it again whenever
+you like: what is already there is kept.
 
 Standard library only (Python 3.9 or later).
 """
@@ -187,10 +187,10 @@ def main() -> int:
         project = api.need("POST", "/api/projects", body={"name": PROJECT})
     where = f"/api/projects/{project['id']}/connections"
 
-    print("Loading the examples, decisions, glossary and people...")
+    print("Loading the decisions, glossary and people...")
     compose(
         *("exec", "-T", "api", "sh", "-c"),
-        "python -m synthetic.cr1042 --out /tmp/cr1042.json"
+        "python -m synthetic.cr1042 --no-examples --out /tmp/cr1042.json"
         f" && python -m core.db.seed /tmp/cr1042.json --project {project['slug']}",
     )
     found = [c for c in api.need("GET", where) if c["plugin_id"] == "database"]

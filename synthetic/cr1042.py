@@ -244,29 +244,36 @@ GLOSSARY = {
 }
 
 
-def build(seed: int = SEED) -> dict[str, object]:
+def build(seed: int = SEED, *, priced: bool = True) -> dict[str, object]:
+    """``priced=False`` leaves the examples out (``make demo``): in a project that holds
+    them, Simulate and Approve read the payout engine, not PROTOLAB's simulation, and the
+    engine can't price what a new request decides."""
     return {
         "seed": seed,
         "cr": "CR-1042",
-        "examples": examples(),
+        "examples": examples() if priced else [],
         "decisions": DECISIONS,
         "glossary": GLOSSARY,
         "business_users": BUSINESS_USERS,
     }
 
 
-def render(seed: int = SEED) -> str:
-    return json.dumps(build(seed), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+def render(seed: int = SEED, *, priced: bool = True) -> str:
+    built = build(seed, priced=priced)
+    return json.dumps(built, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument(
+        "--no-examples", action="store_true", help="leave the engine's examples out"
+    )
     args = parser.parse_args()
     out: Path = args.out
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(args.seed), encoding="utf-8")
+    out.write_text(render(args.seed, priced=not args.no_examples), encoding="utf-8")
 
 
 if __name__ == "__main__":
