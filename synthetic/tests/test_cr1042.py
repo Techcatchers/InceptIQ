@@ -2,6 +2,9 @@
 is one engine input."""
 
 import json
+from pathlib import Path
+
+import pytest
 
 from core.engine.payout import compute
 from core.engine.schemas import Rules, Scenario
@@ -55,3 +58,14 @@ def test_ex_2_pays_24000_and_flags_4000_under_the_approved_rules() -> None:
         400_000,
         ["credit_after_payout"],
     )
+
+
+def test_no_examples_leaves_only_the_examples_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``make demo`` loads this: with examples in the project, each request's Simulate
+    showed the payout engine's figures, never its own simulation."""
+    out = tmp_path / "cr1042.json"
+    monkeypatch.setattr("sys.argv", ["cr1042", "--no-examples", "--out", str(out)])
+    cr1042.main()
+    assert json.loads(out.read_text()) == json.loads(cr1042.render()) | {"examples": []}

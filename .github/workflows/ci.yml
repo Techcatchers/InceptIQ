@@ -197,6 +197,11 @@ jobs:
       - run: make quickstart
       - run: make demo
       - run: make demo # a second run keeps what is there
+      # With examples, the project's requests would show the payout engine, not their simulation.
+      - name: The sample project holds no engine examples
+        run: |
+          rows=$(docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "select count(*) from example"')
+          test "$rows" = 0
       - name: The site and the API answer
         run: |
           curl -fsS --retry 10 --retry-delay 3 --retry-all-errors http://localhost:3000/ >/dev/null

@@ -99,7 +99,7 @@ A second deal, **DL-4502** (booked 8 Jan 2027, so Q1 and policy v2; $300,000, cl
 
 It's deterministic: the same seed always gives byte-identical output.
 
-**The first slice (ADR 0004):** `synthetic/cr1042.py` writes `synthetic/out/cr1042.json`: the two policies, DL-4471 and DL-4502, R-017's quarter, the boundary and exception examples, readings A–D, D-0142 and the glossary. `make seed` loads it into a project's `example` rows and the decision ledger, until the CRM and ERP plugins supply them.
+**The first slice (ADR 0004):** `synthetic/cr1042.py` writes `synthetic/out/cr1042.json`: the two policies, DL-4471 and DL-4502, R-017's quarter, the boundary and exception examples, readings A–D, D-0142 and the glossary. `make seed` loads it into a project's `example` rows and the decision ledger, until the CRM and ERP plugins supply them. `make demo` leaves the examples out (`--no-examples`): in a project that holds them, Simulate and Approve read the payout engine, which can't price what a new request decides, instead of the request's own simulation.
 
 **The business database (ADR 0013 §12):** `synthetic/erp_db.py` (standard library, seed 1042) writes `synthetic/out/erp_db.sql`, which `demo-erpdb` runs at its first start (`make dbs`). Every value is synthetic.
 
