@@ -9,12 +9,13 @@ the limit, and converts every value. Problems name fields, tables and columns, n
 value: they go back to the model, and a row's values never do.
 """
 
+import re
 from collections.abc import Mapping
 from decimal import Decimal
 
 from pydantic import ValidationError
 
-from core.agents.protolab.checks import field_problem
+from core.agents.protolab.checks import boundary_problems, field_problem
 from core.agents.protolab.output_checks import MONEY_UNIT
 from core.agents.protolab.schemas import READ_ID, Frame, Record, RecordField, Scalar
 from core.agents.protolab.structure import Filter, RecordQuery
@@ -41,6 +42,9 @@ _FILLS: Mapping[str, frozenset[ColumnType]] = {
 """Which column types fill which field type. A money field (``int`` in ``<ISO 4217>
 cents``) takes a decimal column (times 100, exact), or an int column whose name or
 comment says cents; ``other`` fills nothing."""
+
+
+_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 class UnmappableError(ValueError):
@@ -208,6 +212,34 @@ def value(spec: RecordField, kind: ColumnType, cell: Cell) -> Scalar:
     return cell
 
 
+def _side(value: Scalar, day: str) -> int | None:
+    """Before (-1), on (0) or after (1) ``day``; None for no date. Dates are ISO text,
+    so they compare as text."""
+    return (value > day) - (value < day) if isinstance(value, str) else None
+
+
+def same_case(frame: Frame, scenario: str, record: Record) -> bool:
+    """Whether a read row can stand in for the scenario's own record and still show what
+    its title says: each date on the same side of every date param (before, on or after
+    it), and a boundary still on a param's value (check 3). A row from before the change
+    would otherwise run as the case after it. Note: a number's side isn't compared, since
+    nothing says which param a number is measured against."""
+    case = next(s for s in frame.scenarios if s.id == scenario)
+    own = next(r for r in frame.records if r.get("id") == case.record_id)
+    days = [p.value for p in frame.params if _DAY.fullmatch(str(p.value))]
+    dates = [f.name for f in frame.record_schema.fields if f.type == "date"]
+    if any(
+        _side(own.get(name), str(day)) != _side(record.get(name), str(day))
+        for name in dates
+        for day in days
+    ):
+        return False
+    moved = case.model_copy(update={"record_id": str(record["id"])})
+    return not boundary_problems(
+        frame.model_copy(update={"records": [record], "scenarios": [moved]})
+    )
+
+
 def to_record(
     frame: Frame,
     scenario: str,
@@ -216,10 +248,11 @@ def to_record(
     tables: Mapping[str, StoredTable],
     skip: int = 0,
 ) -> Record | None:
-    """A row that converts and fits the record schema (check 2's rule), over ``base``
-    (the fallback's proposed fields): the ``skip``-th of those that fit, wrapping, so
-    scenarios with no filter run on different rows. None when none fits, or when a
-    column came back of another type than the one checked (the schema moved)."""
+    """A row that converts, fits the record schema (check 2's rule) and still shows the
+    scenario's case (``same_case``), over ``base`` (the fallback's proposed fields): the
+    ``skip``-th of those that fit, wrapping, so scenarios with no filter run on
+    different rows. None when none fits, or when a column came back of another type than
+    the one checked (the schema moved)."""
     query = frame.record_query
     assert query is not None  # noqa: S101 - only a mapped frame reads
     specs = {f.name: f for f in frame.record_schema.fields}
@@ -238,6 +271,9 @@ def to_record(
                 record[name] = value(specs[name], kind, row[index])
         except ValueError, ArithmeticError:
             continue
-        if all(field_problem("", specs[n], record[n]) is None for n in query.table_map):
+        fits = all(
+            field_problem("", specs[n], record[n]) is None for n in query.table_map
+        )
+        if fits and same_case(frame, scenario, record):
             fitting.append(record)
     return fitting[skip % len(fitting)] if fitting else None
