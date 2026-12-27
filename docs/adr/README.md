@@ -1,28 +1,32 @@
-# Architecture decision records
+# Architecture decisions
 
-One file per decision: `NNNN-<slug>.md`, written when a decision crosses modules or changes a schema. Each one also gets a single-line entry in the decision log in `docs/prd/README.md`.
+One file per decision that crosses modules or changes a schema. Each says what was decided, why, what it doesn't cover and what was turned down. The numbers and section numbers don't change, because the code points at them (`ADR 0012 §3`).
 
-## Index
+New here? Read [How INCEPTIQ works](../how-it-works.md) first.
 
-| # | Decision | Status |
-|---|---|---|
-| [0001](0001-plugin-sdk-and-registry.md) | Plugin SDK and core's plugin registry | Accepted, 12 Nov 2026 (built) |
-| [0002](0002-business-profile-and-github-connect.md) | Business profile, the first database slice, and connecting GitHub | Accepted, 12 Nov 2026; partly superseded by 0003; step 6 is built by 0004; §7 is superseded by 0005 |
-| [0003](0003-oauth-connectors.md) | OAuth connectors: one platform app per integration, one connection per project, tokens refreshed on use | Accepted, 13 Nov 2026 |
-| [0004](0004-cr-loop-and-payout-engine.md) | The change-request loop and the payout engine | Accepted, 13 Nov 2026 |
-| [0005](0005-code-index.md) | The code index: keep the clone, find the change by text, map its impact with the graph | Accepted, 13 Nov 2026 (dependency-free parts built; the load, sync job and risk wiring follow) |
-| [0006](0006-anaplan-model-structure.md) | Reading an Anaplan model's structure, API first | Accepted, 13 Nov 2026 (plugin side built; storage and sync follow) |
-| [0007](0007-cr-exploration.md) | The CR exploration stage: sync, find the change, read it, map its impact, re-score | Accepted, 13 Nov 2026 |
-| [0008](0008-cr-followups.md) | CR follow-ups: LOGIQ re-reads on a reply, the commission-expense card, the credit-after-payout flag, and the Impact contract gaps; §6 adds cancel, edit and re-run, the full request and a live timer | Accepted, 14 Nov 2026 |
-| [0009](0009-grounded-starter-suggestions.md) | Grounded starter suggestions: Home's examples come from the project's own graph | Accepted, 14 Nov 2026. Backend and eval built; web waits for ADR 0008 and the delta (0008 is reserved for the CR follow-ups) |
-| [0010](0010-requester-first-routing.md) | Requester-first clarification and confirmed routing: questions go to the requester, departments are proposed and confirmed, stated answers need their department's approval before the contract | Accepted, 14 Nov 2026 |
-| [0011](0011-jira-integration.md) | The Jira integration: read a project's issues by polling in the one sync job, and make CRs from those matching the project's filter through `intake.submit` | Accepted, 15 Nov 2026 |
-| [0012](0012-protolab-and-pactiq.md) | PROTOLAB and PACTIQ: generic simulation from real logic (the model writes code over generated records, a no-egress sandbox runs it, k = 3 derivations with variance shown), LOGIQ asking any parameter nobody decided, the behaviour contract built by code at the owner's approval, signatures as fingerprint-pinned events, and conformance as each system's as-is against the signed to-be | Accepted, 15 Nov 2026 |
-| [0013](0013-database-records.md) | Database records: connect read-only Postgres, MySQL, SQLite or BigQuery data (BigQuery through the deployment identity), index its schema as `table` nodes, and read capped rows fresh for ADR 0012's simulation through a non-verb `read_rows`; supersedes PRD 04's MCP Toolbox plan | Accepted, 15 Nov 2026; BigQuery amendment, 29 Nov 2026 |
-| [0014](0014-business-users-and-sign-off.md) | Business users, departments and sign-off: people per project with org-wide departments and a sign-off flag, areas matched to departments by LOGIQ's Matcher, delegation, and the involved departments plus tagged people as the contract's signers; fixed roles and risk approvers go | Proposed, 16 Nov 2026 |
-| [0015](0015-signed-contracts-as-knowledge.md) | Signed contracts as knowledge: change an approved CR through a linked follow-up, find the contracts a new CR overlaps by exact refs, run their signed scenarios as regression cases, and replace the parent per system at the close | Accepted, 19 Nov 2026 |
-| [0016](0016-business-language-to-code.md) | Business language to code: LOGIQ's Linker reads the request and a repo map (paths, symbol names, signatures, docstring lines, the README) on `fast` and returns business-labelled areas and the repo's own search words, checked against the index; code fuses them with the text ranking; "couldn't link" is an honest state that raises risk, never a code question to the requester | Accepted, 19 Nov 2026 |
-| [0017](0017-knowledge-base-section.md) | The Knowledge base section: an admin-only view (profile menu, `/knowledge/`) of the code and planning index, the org's decisions, the project's contracts and each source's health, searched and paged on the server, with maintenance actions only (Sync now, Re-index, Purge, retire or supersede a decision, audited in `decision_event`) | Accepted, 19 Nov 2026 |
-| [0018](0018-code-index-on-object-storage.md) | The code index on object storage (phase 1): each repo's `text.db` stored once per commit and indexer in a bucket (GCS; locally `fake-gcs`) through a new `core/blobs` facade, uploaded by the sync before the load (a failed upload fails the sync), read through a worker-local cache (newest 3 commits per repo), a missing object failing the reader loudly; the clone stays on the worker until phase 2. Phase 2: a fresh blobless clone per sync in a temporary directory (no bundle, `IQ_WORKSPACE_DIR` deleted), the `IQ_INDEX_RUNNER` seam (the Cloud Run Job runner is phase 3), the per-org key, CMEK and a 30-minute idle limit on the cache | Phase 1 accepted, 23 Nov 2026; phase 2 accepted, 23 Nov 2026 |
-| [0019](0019-azure-devops-repos.md) | Azure DevOps Repos: a second code integration, one plugin with two sign-ins side by side (Microsoft Entra ID OAuth, primary; an admin-pasted personal access token with Code (Read), the fallback) through a new optional manifest field `fallback_auth = "api_key"`; the route a row used is its `details` (no migration); refs are `org/project/repo` with names and spaces kept, and `workspace.repo_dir` gives any ref that isn't a safe `owner/name` a digest directory, so GitHub's paths and object keys don't move | Accepted, 27 Nov 2026 |
-| [0020](0020-tracing.md) | Tracing: a span for each agents' job, agent run and model call, through a private OpenTelemetry tracer behind `core/tracing`, so ADK's own spans, which can quote a prompt, never leave; no text on any span; any OTLP backend by configuration, with Phoenix as the local viewer | Accepted, 23 Dec 2026 |
+| # | Decision |
+|---|---|
+| [0001](0001-plugin-sdk-and-registry.md) | Plugins: the SDK they use, and how the core finds them |
+| [0002](0002-business-profile-and-github-connect.md) | The business profile, the database, and connecting GitHub |
+| [0003](0003-oauth-connectors.md) | One-click connections with OAuth, one per project |
+| [0004](0004-cr-loop-and-payout-engine.md) | The change request loop, and the commission engine |
+| [0005](0005-code-index.md) | The code index: find the change by text, map its impact with the graph |
+| [0006](0006-anaplan-model-structure.md) | Reading a planning model's structure |
+| [0007](0007-cr-exploration.md) | Exploring a request: sync, find the code, read it, score the risk |
+| [0008](0008-cr-followups.md) | Replies, cancelling, editing and running again |
+| [0009](0009-grounded-starter-suggestions.md) | Suggested requests that come from the project itself |
+| [0010](0010-requester-first-routing.md) | Questions go to the requester first |
+| [0011](0011-jira-integration.md) | Jira: tickets become change requests |
+| [0012](0012-protolab-and-pactiq.md) | Simulation from the real logic in a sandbox, and the behaviour contract |
+| [0013](0013-database-records.md) | Reading records from a database |
+| [0014](0014-business-users-and-sign-off.md) | People, departments and who signs |
+| [0015](0015-signed-contracts-as-knowledge.md) | Signed contracts are remembered: follow-ups and regressions |
+| [0016](0016-business-language-to-code.md) | From business language to the code it changes |
+| [0017](0017-knowledge-base-section.md) | The Knowledge base for admins |
+| [0018](0018-code-index-on-object-storage.md) | The code index on object storage, with no clone kept |
+| [0019](0019-azure-devops-repos.md) | Azure DevOps Repos |
+| [0020](0020-tracing.md) | Tracing |
+
+## Writing one
+
+Copy the shape of any file here: a status line, **Context**, **Decision** in numbered sections, **Rejected** and **Consequences**. Write what is true now, in the present tense. When a decision changes, change its text and leave its section numbers alone; the git history keeps the old version.
