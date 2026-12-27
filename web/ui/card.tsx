@@ -1,5 +1,5 @@
 // HeroUI's Card with INCEPTIQ's card system (the app-screens design):
-// a card-toned card on the paper page, radius lg, Raised at rest (its ring is the edge; 19 Nov 2026). The
+// a card-toned card on the paper page, radius lg, Raised at rest (its ring is the edge). The
 // header, body and footer carry the padding. `focus` is the one focal card per view (Lifted with the
 // border-strong ring, headline title); `muted` is a placeholder (dashed, no fill, no shadow: the
 // store's roadmap tiles).

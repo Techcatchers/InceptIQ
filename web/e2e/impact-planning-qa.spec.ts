@@ -1,4 +1,4 @@
-// QA for planning on Impact (ADR 0016 §7, as amended 25 Nov), against mocked API routes typed from
+// QA for planning on Impact (ADR 0016 §7), against mocked API routes typed from
 // the contract (PRD 12 §9): every view this change touches (planning only, code plus planning, code
 // only, and an exploration from before the Linker) at 1440, 880 and 390 with axe at 0; a re-synced
 // (stale) and a dropped (removed) model; "Not measured" never a 0 or a failure; no shift from

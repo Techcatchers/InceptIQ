@@ -1,6 +1,6 @@
 "use client";
 
-// The conformance matrix (the 13 Nov notes, changed 15 Nov): scenarios down, systems across, each
+// The conformance matrix: scenarios down, systems across, each
 // column titled by its system and labelled with its role and source. Every cell is an icon and a
 // label, never colour alone: Pass, Fail · <decisions>, or Not checked (the not-run look) with why.
 // On HeroUI's Table (React Aria's grid, PRD 12 §12): one tab stop, the arrow keys move between cells,

@@ -1,4 +1,4 @@
-// Long sandbox figures on Simulate's Scenarios (CR-1063, 24 Nov): the exact decimal strings a
+// Long sandbox figures on Simulate's Scenarios (CR-1063): the exact decimal strings a
 // sandbox returns (28 significant digits, Python's `0E-26`) in a non-money unit, on CR-1061's
 // two-run row (test/simulate-two-runs.ts) with its outputs swapped for them. Each row's Today and
 // After figures stay inside their own cells and never meet, at 1440, 880 and 390, rounded, with the

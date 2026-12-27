@@ -15,7 +15,7 @@ import { RequestRow } from "./RequestRow";
 
 const RECENT_H = "recent-h";
 
-/** The user, 19 Nov 2026: Needs you whenever the next step is the caller's (a primary that isn't
+/** Needs you whenever the next step is the caller's (a primary that isn't
  * Stop), so a failed run with Try again, or a stopped one with Edit request, counts: the API's
  * `needs_you`, as Requests' tag reads it. A stable split, so the API's order holds in each group. */
 function groupsOf(crs: CrSummary[]): { title: string; rows: CrSummary[] }[] {

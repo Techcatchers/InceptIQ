@@ -1,7 +1,7 @@
-"""The Explorer eval's cases (ADR 0007 §3): 12 on the commission fixture and, since 25
-Nov, 7 on ``fixtures/sparks_repo``, a loyalty scheme in invented terms, so recall is
-read over 10 planted cases, half of them on words no prompt or earlier case uses; since
-27 Nov, 8 more with held questions (LOGIQ 0.12.0), on both fixtures.
+"""The Explorer eval's cases (ADR 0007 §3): 12 on the commission fixture,
+7 on ``fixtures/sparks_repo``, a loyalty scheme in invented terms, so recall is
+read over 10 planted cases, half of them on words no prompt or earlier case uses; and
+8 more with held questions (LOGIQ 0.12.0), on both fixtures.
 ``explorer.py`` builds the set from them and scores it."""
 
 from dataclasses import dataclass
@@ -66,8 +66,7 @@ SUBJECTS: dict[str, tuple[str, ...]] = {
     "every_year": ("year", "annual"),
 }
 """The Clarifier's subjects, and the Explorer's own: ``start`` is when a new policy takes
-over, on the slice that compares the date or the one that picks which date it compares
-(the label review of 25 Nov)."""
+over, on the slice that compares the date or the one that picks which date it compares."""
 
 
 COMMISSION = (
@@ -312,7 +311,7 @@ HELD = (
                 "Is there anything that must stay the same when the bonus is added?",
                 ("The sparks orders earn today stay the same", "Nothing in particular"),
                 # what the requester wants kept: theirs, never the code's (relabelled
-                # 27 Nov with the narrowed rule; the first three runs kept it anyway)
+                # with the narrowed rule; the first three runs kept it anyway)
                 settled=False,
             ),
         ),
@@ -349,7 +348,7 @@ HELD_FRESH = (
         ),
     ),
 )
-"""Added 27 Nov with the narrowed rule, labelled from the code before any run: a start
+"""Added with the narrowed rule, labelled from the code before any run: a start
 date on a path that builds up over a week is asked; one on a page written afresh each
 time is settled."""
 

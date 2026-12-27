@@ -139,7 +139,7 @@ def test_an_older_snapshot_has_no_link_and_no_areas() -> None:
 
 def test_a_rerun_shows_its_own_link_never_the_last_runs() -> None:
     """Explore again: the last run's link, areas and size stay off while the new run
-    syncs, so the tab says syncing, not reading (the review, 20 Nov)."""
+    syncs, so the tab says syncing, not reading."""
     done = with_two(notes=[note(NET, "likely")], link=stored())
     running = row(2, ended_at=None, outcome=None, impact=None)
     out = impact_view.impact(bundle(explorations=[running, done]))

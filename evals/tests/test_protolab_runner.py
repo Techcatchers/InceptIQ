@@ -1,4 +1,4 @@
-"""PROTOLAB's eval runner offline (the 21 Nov diagnosis): the A/B switch on ``logic.md``
+"""PROTOLAB's eval runner offline: the A/B switch on ``logic.md``
 (``IQ_EVAL_LOGIC_PROMPT``) refuses a typo, renders 0.3.1's text with today's schema
 and puts today's back after; and a case's failures entry holds its refusals and
 dropped claims but never Run 2's records or a scenario's values. No model is called."""

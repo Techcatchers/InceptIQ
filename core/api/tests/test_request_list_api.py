@@ -168,7 +168,7 @@ async def test_each_scope_per_person_and_role(api: Api, db: Sessions) -> None:
 
 
 async def test_updated_is_the_order_and_the_rows_time(api: Api, db: Sessions) -> None:
-    """The 26 Nov bug: the list was ordered by when each was raised while the row
+    """A past bug: the list was ordered by when each was raised while the row
     showed its stage's time. Sofia's first request moved last, so it leads now."""
     world = await _world(api, db)
     http, project, w = world.http, world.project, world.ids

@@ -18,7 +18,7 @@ export function ScenariosCard() {
   const n = sim.scenarios.length;
   const canonical = (sim.canonical ?? 0) + 1;
   const k = sim.runs.length;
-  // What the change moves comes first; a run where nothing moves says so (CR-1062, 23 Nov).
+  // What the change moves comes first; a run where nothing moves says so (CR-1062).
   const moved = (id: string) => changes(sim, sim.cells, id);
   const ordered = [...sim.scenarios].sort((a, b) => Number(moved(b.id)) - Number(moved(a.id)));
   const none = n > 0 && !ordered.some((s) => moved(s.id));

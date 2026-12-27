@@ -1,6 +1,6 @@
 "use client";
 
-// How sure the simulation is (DESIGN.md, 15 Nov): the agreement tally, each run with its model, what
+// How sure the simulation is (DESIGN.md): the agreement tally, each run with its model, what
 // it did and its code hash, and where the records came from. From the simulation this version pins
 // (read by its ID); if the API can't find it, the card says so; any other failure offers Try again.
 // A contract pinned to a two-run simulation shows how each system's figures were chosen instead.

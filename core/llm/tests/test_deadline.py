@@ -1,4 +1,4 @@
-"""Every model call has a whole deadline (24 Nov: a PROTOLAB eval sat for over an hour
+"""Every model call has a whole deadline (a PROTOLAB eval sat for over an hour
 on three calls). LiteLLM's ``timeout`` is httpx's, between two reads: a reply whose
 bytes keep coming never times out. Offline: a local server that trickles, a stand-in
 router that never answers."""

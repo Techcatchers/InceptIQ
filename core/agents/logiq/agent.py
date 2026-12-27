@@ -80,7 +80,7 @@ _ROLLOUT_WORDS = re.compile(
 """A what-if asks what a change would do, not to make it yet: when it would apply, what
 happens in flight, its constraints and examples are decided if it goes ahead, so only
 what it changes (``change.from``, ``change.to``) can hold it up. A question on one of the
-others, by its key: every one of 0.11.1's eight what-if questions on 25 Nov was keyed
+others, by its key: every one of 0.11.1's eight what-if questions was keyed
 ``…effective_from``. Note: key words, not the slot; give ``Ambiguity`` a ``slot`` if a
 key ever hides it."""
 

@@ -1,4 +1,4 @@
-// Impact's planning side (ADR 0016 §7, as amended 25 Nov: planning shows on Impact the way code
+// Impact's planning side (ADR 0016 §7: planning shows on Impact the way code
 // does), validated at the boundary and tied to the generated types. Each model the exploration chose,
 // its line items in the stored rank order, what reads them, and the server's counts. A line item
 // carries only what the model map sends: its module, name, format and a formula's start, never a cell.

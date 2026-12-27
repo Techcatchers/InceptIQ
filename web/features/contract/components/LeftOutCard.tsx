@@ -1,6 +1,6 @@
 "use client";
 
-// Left out of the contract (DESIGN.md, 15 Nov): a scenario the runs split on, with its reason and each
+// Left out of the contract (DESIGN.md): a scenario the runs split on, with its reason and each
 // run's figure, from the pinned simulation. It never blocks signing, and conformance doesn't check it.
 import { Card, CardBody, CardFooter, CardHeader, CardTitle } from "@/ui/card";
 import { Split } from "@/ui/icons";

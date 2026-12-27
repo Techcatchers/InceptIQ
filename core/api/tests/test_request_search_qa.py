@@ -1,7 +1,7 @@
 """QA for Requests' search, against
 Postgres: ``%``, ``_`` and ``\\`` taken literally, Unicode, every word across fields, the
 200-character cap, a NUL, where a row matched and its snippet. Their defects were
-fixed on 26 Nov; each test now holds the fix."""
+fixed; each test holds the fix."""
 
 from typing import Any
 

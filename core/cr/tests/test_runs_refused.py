@@ -1,4 +1,4 @@
-"""What a PROTOLAB row keeps of its refused replies (the review, 25 Nov): check 3's
+"""What a PROTOLAB row keeps of its refused replies: check 3's
 retry adds a fixed line, never the sandbox's words, which can quote a record; every
 row's problems are capped once, where they're stored; a refused reply's problems are
 plain lines, as ``simulation.refusals`` keeps the frame's. Scripted model, offline."""

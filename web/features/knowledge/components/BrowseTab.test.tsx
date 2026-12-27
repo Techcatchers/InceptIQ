@@ -85,7 +85,7 @@ describe("Knowledge base: Browse", () => {
     serveKb();
     at("/knowledge/?tab=browse&linked=13835&edge=calls&dir=in");
     renderApp(<KnowledgePage />);
-    // Within the chip: the list's own row for the entry can render first or not (CI, 20 Nov).
+    // Within the chip: the list's own row for the entry can render first or not (CI).
     const remove = await screen.findByRole("button", { name: "Remove this filter" });
     const chip = remove.closest("p");
     if (!chip) throw new Error("the filter chip has no paragraph");

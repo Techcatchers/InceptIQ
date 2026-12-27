@@ -20,7 +20,7 @@ SCOPES = ("read:jira-work", "read:jira-user", "offline_access")
 
 - ``read:jira-work``: the projects, the issues, their comments and changelogs;
 - ``read:jira-user``: ``myself`` alone, which names the connecting user. Atlassian
-  answers it 401 under ``read:jira-work`` (ADR 0011 task 0, 26 Nov);
+  answers it 401 under ``read:jira-work`` (ADR 0011);
 - ``offline_access``: the refresh token.
 
 The app's own permissions in Atlassian's developer console must list the same scopes,

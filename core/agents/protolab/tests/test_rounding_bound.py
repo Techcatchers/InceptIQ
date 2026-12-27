@@ -1,4 +1,4 @@
-"""PROTOLAB 0.7.2 (CR-1065's SIM-0057, 25 Nov): a rounding param answered through
+"""PROTOLAB 0.7.2 (CR-1065's SIM-0057): a rounding param answered through
 PROTOLAB's own guess question ("What should days_rounding_places be?" → "2") is bound
 by code from the decision, so check 1 doesn't read the decision's text for a rounding
 construct; check 7 holds the value instead. Both models' frames were refused twice

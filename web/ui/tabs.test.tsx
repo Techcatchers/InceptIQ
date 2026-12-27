@@ -1,5 +1,5 @@
 // One panel rendered for the selected tab (the CR page, Contract, Requests, Knowledge base): after
-// a switch, the selected tab's aria-controls must name the panel on the page (20 Nov: it kept the
+// a switch, the selected tab's aria-controls must name the panel on the page (it kept the
 // first tab's id, an axe aria-valid-attr-value failure).
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";

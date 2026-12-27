@@ -1,4 +1,4 @@
-// Planning on Impact (ADR 0016 §7, as amended; the code's impact-areas design with a
+// Planning on Impact (ADR 0016 §7; the code's impact-areas design with a
 // model for a repo and line items for functions), against mocked API routes typed from the contract
 // (PRD 12 §9): CR-1067's planning-only shape, LOGIQ reading it, and CR-1042's code with a model
 // beside it. Each at 1440, 880 and 390 with axe at 0, closed and with every area and list open, no

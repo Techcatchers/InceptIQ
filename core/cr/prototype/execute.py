@@ -135,7 +135,7 @@ def _problems(
 
 
 def by_scenario(found: list[tuple[str, list[str]]]) -> list[str]:
-    """Each problem once, naming every scenario it failed on (19 Nov, SIM-0026): the
+    """Each problem once, naming every scenario it failed on (SIM-0026): the
     same line per scenario crowded the retry's ``MAX_PROBLEMS`` out of what to fix."""
     where: dict[str, list[str]] = {}
     for scenario, problems in found:

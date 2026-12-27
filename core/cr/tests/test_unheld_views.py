@@ -95,7 +95,7 @@ def test_for_you_tells_the_owner_why_with_no_button() -> None:
 
 
 def test_for_you_drops_the_card_once_protolab_runs_again() -> None:
-    """A run in progress (CR-1061, 23 Nov) or a newer one that failed is the newest:
+    """A run in progress (CR-1061) or a newer one that failed is the newest:
     the old verdict isn't shown beside it."""
     running = SIM.model_copy(
         update={"id": "SIM-0028", "outcome": None, "ended_at": None}

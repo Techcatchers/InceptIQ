@@ -16,7 +16,7 @@ CLIENT_SECRET = "jcs-synthetic-71d0"  # gitleaks:allow (synthetic test value)
 SCOPE = "read:jira-work read:jira-user offline_access"
 NEEDS = {"myself": "read:jira-user"}
 """The classic scope each API call needs, where it isn't ``read:jira-work``: Atlassian
-answers 401 without it (ADR 0011 task 0, 26 Nov)."""
+answers 401 without it (ADR 0011)."""
 RECORDED = files("iq_jira") / "recorded"
 CLOUD = "5f1c9e2a-7b3d-4c8e-9a10-2b6d8e4f0a11"
 SECOND = "0b7e3f9c-2d4a-4e6b-9c8d-7a6b5c4d3e2f"

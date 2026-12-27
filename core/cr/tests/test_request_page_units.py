@@ -95,7 +95,7 @@ def test_each_sort_orders_the_whole_list(sort: str, expected: list[str]) -> None
 
 
 def test_updated_is_the_rows_own_time_not_when_it_was_raised() -> None:
-    """The 26 Nov bug: ``list_crs`` ordered by ``created_at`` while the row showed the
+    """A past bug: ``list_crs`` ordered by ``created_at`` while the row showed the
     stage's time, so a request that just moved sat below older ones."""
     by_raised = sorted(ROWS, key=lambda r: r.created_at, reverse=True)
     assert ids(by_raised) != ids(ordered(ROWS, "updated"))

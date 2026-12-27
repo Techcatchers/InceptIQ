@@ -112,7 +112,7 @@ class LiveSource:
         return mapping.listed(body, "accounts")
 
     async def connection_data(self, org: str) -> JsonValue:
-        """The PAT's user. Only a preview version serves it (task 0, 27 Nov)."""
+        """The PAT's user. Only a preview version serves it."""
         path = f"/{q(org)}/_apis/connectionData"
         response = await self._get(
             self._dev, None, path, version=f"{API_VERSION}-preview"

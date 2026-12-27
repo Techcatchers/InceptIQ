@@ -1,4 +1,4 @@
-// Pure logic for Impact's planning cards (ADR 0016 §7, as amended; the code cards'):
+// Pure logic for Impact's planning cards (ADR 0016 §7; the code cards'):
 // which areas each model's card holds, each line item's state mark, what the area's line
 // items touch, and the server's counts as words. Every figure is the API's: this only words them.
 import type { StateKind } from "@/ui/state-mark";

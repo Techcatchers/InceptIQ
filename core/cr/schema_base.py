@@ -18,8 +18,8 @@ class PersonRef(BaseModel):
 
 
 class TicketIn(BaseModel):
-    """The ticket the composer attached (ADR 0011 §5; ADR 0004 §10 row 13, amended 26
-    Nov 2026): the connection's plugin ID and the ticket's key there. No URL and no
+    """The ticket the composer attached (ADR 0011 §5; ADR 0004 §10 row 13):
+    the connection's plugin ID and the ticket's key there. No URL and no
     text, so a request can't be pointed at a page of the client's choosing: the CR
     takes both from the synced row."""
 

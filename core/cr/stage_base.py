@@ -57,8 +57,7 @@ YOU = WaitsOn(kind="you", id=None, name="you")
 
 
 def needs_you(action: StageAction | None) -> bool:
-    """The next step is the caller's: a primary that isn't Stop (the web's rule until
-    26 Nov, now the server's)."""
+    """The next step is the caller's: a primary that isn't Stop."""
     return action is not None and action.primary and action.kind != "stop"
 
 

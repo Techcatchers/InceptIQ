@@ -1,6 +1,6 @@
 "use client";
 
-// One call's input and output, for an admin (25 Nov, a minimal change built without an artifact):
+// One call's input and output, for an admin:
 // the call's line (alias, time, tries, outcome), then "What it was given" by reference (the
 // request, decisions, params, code and model refs with their commit or version, the record count,
 // the cases) and "What it returned", as stored. A call from before its input and output were

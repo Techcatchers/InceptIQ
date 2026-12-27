@@ -11,7 +11,7 @@ take ``department_id`` (null is the requester's), ``question`` its ``assignee_id
 (``signer_departments``, ``signer_people``), ``approved_alone`` and
 ``unmatched_floors``.
 
-The data moves with a frozen copy of ``raci.DEPARTMENTS`` as it stood on 16 Nov:
+The data moves with a frozen copy of ``raci.DEPARTMENTS`` as it stood then:
 1. departments: ``org.domains``, the department of every role a person holds, and
    the department of every role a question, decision, CR or contract names (so none
    of those falls back to the requester), deduplicated in any case;
@@ -68,7 +68,7 @@ FROZEN: dict[str, tuple[str, ...]] = {
     'Operations': ('ops-lead',),
     'IT': ('cio',),
 }
-"""``raci.DEPARTMENTS`` on 16 Nov 2026. Never import it: the code moves on."""
+"""``raci.DEPARTMENTS`` as it stood then. Never import it: the code moves on."""
 OWNER = 'requirement-owner'
 ROLES = "('viewer', 'editor', 'admin')"
 UUIDS = sa.text("'{}'::uuid[]")

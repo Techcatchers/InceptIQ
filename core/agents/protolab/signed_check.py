@@ -29,7 +29,7 @@ from core.agents.protolab.schemas import (
 )
 
 DECIDED = (FromDecision, FromContract, FromRequest)
-"""A signed contract's terms (the architect, 21 Nov): a param its decisions, its
+"""A signed contract's terms: a param its decisions, its
 request's words or a contract it inherited set. The hero rate "8%" is one, so a
 follow-up changes it only in its own words or a decision. A cite is that day's code."""
 

@@ -25,7 +25,7 @@ const WIDTHS = [
 /** Every finite animation and transition done (a fade-in, a list's enter), so axe measures the
  * colours people see; spinners repeat forever and paused ones never finish, so both are left alone,
  * and the wait is capped. Axe mid-fade read rows at part opacity as low contrast (archive-elsewhere
- * and rename-project, 20 Nov). */
+ * and rename-project). */
 async function settled(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const running = document

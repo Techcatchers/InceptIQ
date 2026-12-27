@@ -76,7 +76,7 @@ def test_row_11_protolab_failed() -> None:
 
 def test_try_again_shows_protolab_simulating_before_the_worker_opens_its_row() -> None:
     """Try again's 202 queues the job; until the worker opens its row, the newest run is
-    still the failed one, and the stage reads the queue instead (CR-1061, 23 Nov)."""
+    still the failed one, and the stage reads the queue instead (CR-1061)."""
     failed = simulation_row(outcome="error", error_kind="runs_failed")
     queued = _sim(newest=failed, simulation_queued=True)
     sofia = stage_of(queued, SOFIA.id)
@@ -194,7 +194,7 @@ def test_rows_13_and_14_approve() -> None:
 
 
 def test_row_14b_a_stated_rule_waits_before_any_contract() -> None:
-    """The user, 24 Nov: no contract until every department has approved the rules
+    """No contract until every department has approved the rules
     the requester stated, so nobody is offered Approve while one waits."""
     ready = simulation_row(guessed=[])
     stated = question(3, "comp.credits", "Finance", "stated", routed_to=[LENA.id])

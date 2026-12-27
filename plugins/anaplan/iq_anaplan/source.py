@@ -38,7 +38,7 @@ _ALLOWED = re.compile(
 NEEDS_ADMIN = "needs_workspace_admin"
 NOT_OPEN = "model_not_open"
 """A 404 on a model's own calls: the login sees the model listed but isn't one of its
-users (checked on a real tenant, 14 Nov 2026: even ``/imports`` answers 404)."""
+users (checked on a real tenant: even ``/imports`` answers 404)."""
 NO_MODULES = "no_modules_readable"
 STATES = {422: "model_archived", 423: "model_locked", 424: "model_offline"}
 """P8: a model state, on any call. ``425`` (deployed) stays a plain upstream error."""
@@ -93,7 +93,7 @@ def _succeeded(body: JsonValue) -> bool:
 
 def _listed(body: JsonValue, key: str) -> tuple[list[JsonValue], int | None]:
     """A listing's items and its ``meta.paging.totalSize``, if it says. Anaplan leaves an
-    empty list out of a successful answer (seen on the real tenant, 14 Nov 2026: a model
+    empty list out of a successful answer (seen on a real tenant: a model
     with no actions answers ``{meta, status}`` alone), so a missing key there is ``[]``;
     a missing key on any other answer, or a key that isn't a list, is an error."""
     chunk = body.get(key) if isinstance(body, dict) else None

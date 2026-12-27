@@ -1,5 +1,5 @@
-"""The composer's waiting tickets (ADR 0011 §5; ADR 0004 §10 row 13, amended 26 Nov
-2026): Attach opens a picker over the project's synced tickets that aren't a request
+"""The composer's waiting tickets (ADR 0011 §5; ADR 0004 §10 row 13):
+Attach opens a picker over the project's synced tickets that aren't a request
 yet, and the chosen one fills the composer.
 
 A read of stored rows only: no system is called, so the picker opens at once. Editors

@@ -1,4 +1,4 @@
-// Planning on Impact (ADR 0016 §7, as amended 25 Nov), shaped like CR-1067 ("Change all the prices in
+// Planning on Impact (ADR 0016 §7), shaped like CR-1067 ("Change all the prices in
 // the model to Euros and update the calculations"): a planning-only project whose Linker named three
 // areas, two models chosen with 20 line items between them, and one area whose model wasn't among
 // those chosen. Plus CR-1042's code areas with a model beside them. Synthetic: names, formats and a

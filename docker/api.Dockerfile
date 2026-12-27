@@ -4,8 +4,8 @@
 # uv's download cache from outside the build, when one is given (`make images UV_SEED=dir`:
 # CI passes the cache its python job restores, so a build downloads nothing while uv.lock
 # is unchanged); empty otherwise. CI's hosted agents time out connecting to PyPI now and
-# then, a different package each time (20 and 27 Nov; the host network and fewer parallel
-# downloads didn't help, run 2783).
+# then, a different package each time (the host network and fewer parallel
+# downloads didn't help).
 FROM scratch AS uv-seed
 
 # uv as CI pins it (UV_VERSION), so the seeded cache's format is the one this uv reads.

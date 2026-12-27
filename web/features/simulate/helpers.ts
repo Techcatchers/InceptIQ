@@ -132,7 +132,7 @@ export interface Shown {
   label?: string;
   text: string;
   /** A text figure (an enum's or a str's code) wraps inside its column; a number, money or a date
-   * never splits (CR-1061, 23 Nov). */
+   * never splits (CR-1061). */
   wraps?: boolean;
   /** The unrounded value with its unit, only when `text` is rounded (formatFigure). */
   exact?: string;

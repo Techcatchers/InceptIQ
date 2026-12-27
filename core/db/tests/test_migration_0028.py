@@ -75,7 +75,7 @@ def test_0028_marks_old_protolab_rows_untimed_and_round_trips(schema_url: str) -
 def test_0028_marks_explorer_rows_stamped_in_the_finish_untimed(
     schema_url: str,
 ) -> None:
-    """Exploration 17 on 24 Nov (stamped inside its finish, after the ``explored``
+    """Exploration 17 (stamped inside its finish, after the ``explored``
     event's transaction began) against exploration 20 (stamped when the call
     returned, before it)."""
     engine = create_engine(schema_url, poolclass=NullPool)

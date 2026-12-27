@@ -27,8 +27,8 @@ from evals.protolab.evaluate_metrics import Case, score, summary
 from evals.upload_results import ResultRow
 
 CANDIDATES = ("evaluator", "fast", "everyday")
-"""§12.3's three candidates, by alias: ``evaluator`` (Gemini 4 Hydrogen since 21 Nov), ``fast`` (Gemini 3.5 Flash)
-and ``everyday`` (Sonnet 5.5). Only
+"""§12.3's three candidates, by alias: ``evaluator`` (Gemini 4 Hydrogen), ``fast``
+(Gemini 3.5 Flash) and ``everyday`` (Sonnet 5.5). Only
 ``config/models.yaml`` names their models."""
 SET_ROW = "_set"
 """The case ID the set's own metrics are stored under."""

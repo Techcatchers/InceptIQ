@@ -59,7 +59,7 @@ def two_runs_flag(value: str) -> bool:
 
 TWO_RUNS = two_runs_flag(os.environ.get("IQ_EVAL_TWO_RUNS", ""))
 LOGIC_ARMS = {"": None, "0.3.1": Path(__file__).parent / "prompts" / "logic_0_3_1.md"}
-"""The A/B on ``logic.md`` (the 21 Nov diagnosis): unset for today's prompt, ``0.3.1``
+"""The A/B on ``logic.md``: unset for today's prompt, ``0.3.1``
 for 0.3.1's text, rendered with today's schema (``Line.when``/``params`` optional)."""
 
 
@@ -81,7 +81,7 @@ LOGIC_ARM = logic_arm(os.environ.get("IQ_EVAL_LOGIC_PROMPT", ""))
 
 def only_cases(cases: list[Case], value: str) -> list[Case]:
     """``IQ_EVAL_CASES``: unset or ``""`` for every case, else a comma-separated list of
-    case IDs to re-run (a run cut short, the 22 Nov re-run). It is checked against
+    case IDs to re-run (after a run cut short). It is checked against
     each set a test runs, after ``SUBSET``: name one set's test with ``AGENT`` (``make
     eval AGENT=protolab_simulate``, not ``protolab``) and leave ``SUBSET`` unset.
 
@@ -210,7 +210,7 @@ async def _run_set(eval_run: EvalRun, path: Path, sandbox_url: str) -> Scored:
     total, tokens = Decimal(0), 0
     stack, reader, label = AsyncExitStack(), None, ""
     why: dict[str, dict[str, object]] = {}
-    # one file per eval set: a run's sets share its run_id (the 21 Nov diagnosis)
+    # one file per eval set: a run's sets share its run_id
     failures = eval_run.out_dir / f"{eval_run.run_id}.{eval_id}.failures.json"
     if any(c.read.inputs.tables for c in cases):  # only then is the database needed
         settings = database(path)

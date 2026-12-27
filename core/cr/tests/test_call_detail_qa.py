@@ -223,7 +223,7 @@ def test_the_request_is_the_words_when_the_call_ran() -> None:
 
 
 def test_decisions_are_the_frames_bound_ones_never_the_crs_whole_list() -> None:
-    """Review, 25 Nov: a PROTOLAB call lists only the decisions its frame bound to
+    """A PROTOLAB call lists only the decisions its frame bound to
     params, at the value the frame bound (so a decision superseded later still reads
     as it stood); the CR's other decisions, made before or after, never appear."""
     run = CALLS[0]

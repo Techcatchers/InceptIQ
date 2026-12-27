@@ -141,7 +141,7 @@ class FunctionNote(Out):
 
 # An option as the Explorer writes it, with ``detail``: one or two sentences on what
 # picking it means, shown under it (LOGIQ 0.12.0). The Clarifier's
-# options have none: asking for them cost its gap recall (0.967 to about 0.89, 27 Nov).
+# options have none: asking for them cost its gap recall (0.967 to about 0.89).
 class ExplainedOption(Option):
     detail: Short | None = None
 

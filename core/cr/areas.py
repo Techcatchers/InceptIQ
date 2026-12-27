@@ -6,7 +6,7 @@ no invalidation code.
 
 Note: a change to the Matcher's prompt doesn't change the hash, so picks made before
 it stand until the departments change: clear ``area_department`` once after such a
-release (LOGIQ 0.11.3, 26 Nov). Store the prompt hash beside each pick if that ever
+release (LOGIQ 0.11.3). Store the prompt hash beside each pick if that ever
 recurs.
 
 ``resolve`` makes the model calls, for cache misses only, before a job's ask

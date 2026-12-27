@@ -7,7 +7,7 @@
 // The order holds in every state, and cards fill in place, so nothing is inserted above later. A
 // request that couldn't link says what was tried instead; one linked by its words as written, and a
 // snapshot from before the Linker, keep the file cards. Polled while the stage explores.
-// Planning (ADR 0016 §7, amended 25 Nov): a card per model right after the code's areas card, with
+// Planning (ADR 0016 §7): a card per model right after the code's areas card, with
 // the code cards holding only code's areas; a planning-only project has no code cards, no Data
 // models and no "Not readable yet", and with a model chosen nothing says only code is read.
 import type { ReactNode } from "react";

@@ -27,8 +27,8 @@ AREAS: Mapping[str, str] = {
     "code.author_membership.*": "code ownership: is this git author ours?",
 }
 """The fixed questions' areas, each with the line LOGIQ's Matcher reads. Every other
-key's area is its first two segments, in the request's own words (ADR 0014 §2, amended
-23 Nov: no business domain is built in). ``# Note:`` a constant; org-editable areas
+key's area is its first two segments, in the request's own words (ADR 0014 §2:
+no business domain is built in). ``# Note:`` a constant; org-editable areas
 are the upgrade."""
 FLOOR_AREAS: Mapping[str, str] = {
     "risk.financial_reporting": "figures reported in the financial statements",

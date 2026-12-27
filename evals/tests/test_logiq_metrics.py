@@ -89,7 +89,7 @@ def test_an_unknown_change_type_must_be_refused() -> None:
 
 
 def test_a_request_for_no_change_is_refused_and_a_change_never_is() -> None:
-    """The user, 25 Nov: CR-1070's "List all models and formulas" is no change."""
+    """CR-1070's "List all models and formulas" is no change."""
     refused = json.dumps(REPLY | {"change_type": "not_a_change", "ambiguities": []})
     assert logiq.refuses_non_change(refused, spec(not_a_change=True)) == 1.0
     assert logiq.refuses_non_change(JSON, spec(not_a_change=True)) == 0.0

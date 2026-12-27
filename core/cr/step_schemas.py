@@ -34,7 +34,7 @@ class CallOut(Schema):
     error_kind: str | None
     purpose: str | None
     """``frame``, ``cases``, ``logic``, ``evaluate``, ``read``, ``title``, ``link``,
-    ``explore``; null on rows before 25 Nov."""
+    ``explore``; null on older rows."""
     run: int | None
     """PROTOLAB's run, 1 or 2 (1 to 3 at k = 3)."""
     tries: int

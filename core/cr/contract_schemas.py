@@ -261,7 +261,7 @@ class Behaviour(Schema):
     outcomes: list[Outcome]
     excluded: list[ExcludedScenario] = Field(default_factory=list[ExcludedScenario])
     outputs: list[OutputUnit] | None = None
-    """The pinned frame's outputs and units, frozen at build (ADR 0015, 20 Nov); null
+    """The pinned frame's outputs and units, frozen at build (ADR 0015); null
     on versions built before, which the page reads from the pinned simulation."""
 
 

@@ -323,7 +323,7 @@ def test_two_runs_price_from_the_picked_run_with_the_spread_across_both() -> Non
 
 
 def test_a_consequence_reads_its_records_own_currency() -> None:
-    """The 24 Nov review: money in each record's own currency (0.6.5) priced the
+    """Money in each record's own currency (0.6.5) priced the
     options in the frame's ``XXX cents``; each option's unit is now its call's code."""
     f = frame()
     local = f.model_copy(

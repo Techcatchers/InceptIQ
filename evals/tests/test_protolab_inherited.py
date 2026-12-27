@@ -343,8 +343,8 @@ async def test_an_ideal_run_meets_every_gate(
 async def test_the_planted_regression_stays_unexplained_beside_an_unrelated_cap(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The held-out case with a cap added to the request, scripted only (the 21 Nov
-    diagnosis: "$50,000" in cents split the paid runs): the cap step is on every
+    """The held-out case with a cap added to the request, scripted only ("$50,000"
+    in cents split the paid runs): the cap step is on every
     record's path, and the as-is test still reads the regression unexplained."""
     (held,) = cases.load(cases.HELD_OUT_INHERITED)[1]
     capped = " Cap the commission at $50,000 per closed deal."

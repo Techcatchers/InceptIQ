@@ -1,4 +1,4 @@
-// Planning on Impact (ADR 0016 §7, as amended 25 Nov): a card per model in the code cards' style,
+// Planning on Impact (ADR 0016 §7): a card per model in the code cards' style,
 // against the CR-1067 shape (test/cr1067-planning.ts): planning only, code with a model beside it,
 // code only and an old exploration (unchanged), and a long list behind Show more.
 import { screen, within } from "@testing-library/react";

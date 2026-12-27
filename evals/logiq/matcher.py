@@ -38,7 +38,7 @@ TERMS, CREDITS, CODE = (
     "code.author_membership",
 )
 """Areas as a question key's first two segments give them, in the request's words (ADR
-0014 §2, amended 23 Nov: no business domain is built in, so the Matcher reads the
+0014 §2: no business domain is built in, so the Matcher reads the
 words alone)."""
 REPORTING, PAY, SENSITIVE = (
     "risk.financial_reporting",
@@ -109,7 +109,7 @@ DEV = EvalFiles(
             ("HR and Legal",),
         ),
         Case("reporting-engineering-only", REPORTING, ("Engineering",), ("none",)),
-        # the local stack's projects, 26 Nov: Admin was picked to own pay, wage law and
+        # the local stack's projects: Admin was picked to own pay, wage law and
         # all, where nothing else in the project owns it; the requester decides then
         Case(
             "pay-admin-not-owner",

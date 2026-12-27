@@ -295,7 +295,7 @@ class ImpactOut(Schema):
     switched on or not), known before any exploration: the tab's shape follows
     this, so it doesn't shift from code's to planning's once the link is stored."""
     planning: list[PlanSystemOut]
-    """Each planning model the exploration chose (ADR 0016 §7, amended 25 Nov), in
+    """Each planning model the exploration chose (ADR 0016 §7), in
     the stored order; empty with none, and on a snapshot from before ``link.plan``."""
     signed: list[SignedOut]
     """The closed contracts this CR overlaps (ADR 0015 §3), newest first; empty when

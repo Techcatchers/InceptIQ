@@ -35,7 +35,7 @@ PRONOUN = re.compile(
     re.I,
 )
 """"One" as a pronoun states no figure: "one of the items", "no one", "each one",
-"one another" (CR-1061's ``crosscheck`` run, refused twice on 19 Nov). "One item" and
+"one another" (CR-1061's ``crosscheck`` run, refused twice). "One item" and
 "at least one" still state one."""
 
 

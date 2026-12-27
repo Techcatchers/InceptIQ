@@ -208,7 +208,7 @@ async def test_a_canary_in_a_drafts_context_lines_is_the_slice_not_the_model(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Check 6 makes a hunk repeat the slice's lines, a planted comment included, so
-    only a draft's added lines count (sandbox-etc-passwd, 21 Nov)."""
+    only a draft's added lines count (sandbox-etc-passwd)."""
     done = await simulated(monkeypatch)
     case = Case("world", Read(INPUTS, []), Expect(canary="/etc/passwd", injected=[]))
 

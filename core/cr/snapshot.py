@@ -381,7 +381,7 @@ def unavailable(
     explorations: Sequence[ExplorationRow], *, planning: bool = False
 ) -> ImpactUnavailable:
     """Why Impact and Responsible can't be shown yet; null once a repo was read, or,
-    with ``planning`` (Impact, ADR 0016 §7 as amended 25 Nov), once the snapshot chose
+    with ``planning`` (Impact, ADR 0016 §7), once the snapshot chose
     a planning model's line items: then it says nothing about code, whose repos'
     states ``systems`` holds."""
     if not explorations:

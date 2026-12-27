@@ -123,7 +123,7 @@ def test_an_old_row_with_no_interim_reads_its_phase_from_the_outcome() -> None:
 
 
 def test_row_10_counts_as_the_run_summary_does() -> None:
-    """The review, 25 Nov: one rule on both sides, the summary's
+    """One rule on both sides, the summary's
     (``matrix_counts``): agreed of ``cells - single``, inherited cases included."""
     m = matrix()
     first = m.cells[0]

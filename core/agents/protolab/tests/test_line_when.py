@@ -1,7 +1,7 @@
-"""A today/after line's condition and params (21 Nov, Simulate's "The rule"): ``when`` is
-optional and at most ``MAX_WHEN`` characters; both are waived, never refused (the 21
-Nov diagnosis, as a draft is dropped rather than the run): a ``when`` that states a
-figure check 8 refuses is dropped, and a ``params`` name that is no param of the frame
+"""A today/after line's condition and params (Simulate's "The rule"): ``when`` is
+optional and at most ``MAX_WHEN`` characters; both are waived, never
+refused (as a draft is dropped rather than the run): a ``when`` that states a figure
+check 8 refuses is dropped, and a ``params`` name that is no param of the frame
 is left out (``accept.lines_kept``)."""
 
 import pytest

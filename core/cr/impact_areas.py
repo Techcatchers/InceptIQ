@@ -122,7 +122,7 @@ def areas_out(
     line_items: Mapping[int, list[str]],
 ) -> list[AreaOut]:
     """Code's areas and, once the snapshot holds ``link.plan``, planning's (ADR 0016
-    §7, amended 25 Nov): one per Linker ``n``, an area named in both kinds once.
+    §7): one per Linker ``n``, an area named in both kinds once.
     ``line_items`` is each area's line items in ``ImpactOut.planning``; ``state`` is
     code's alone (each model's is ``PlanSystemOut.areas``)."""
     stored = link(snap)
