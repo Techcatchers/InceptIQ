@@ -148,10 +148,11 @@ INCEPTIQ is **pre-1.0**. It works end to end, and interfaces and data formats ca
 
 | | |
 |---|---|
+| [How it works, and why](docs/how-it-works.md) | One request followed from start to finish, and the ideas behind the code |
 | [Connect your systems](docs/connectors.md) | Each connector's steps, and the access it needs |
 | [Run it on a server](docs/deployment.md) | Settings, people, backups, updates, and what to know first |
 | [The specification](docs/prd/README.md) | What it does and why, the architecture and the guidelines |
-| [The decisions](docs/adr/README.md) | 20 records: each choice, what was rejected and what followed |
+| [The decisions](docs/adr/README.md) | 20 records: what was chosen, why, and its limits |
 | [AGENTS.md](AGENTS.md) | The rules people and coding agents work by |
 
 ## Contributing
