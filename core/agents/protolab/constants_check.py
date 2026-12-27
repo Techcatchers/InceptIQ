@@ -59,6 +59,7 @@ _ASSIGN = re.compile(
     r"^\s*(?:(?:const|let|var)\s+)?\$?[A-Za-z_][\w.]*\s*(?::[^=]+)?=(?!=)(?P<rhs>.*)$"
 )
 _LITERAL = re.compile(r"[\s\d.,:;\"'+\-\[\](){}]*")
+_NAME = re.compile(r"[^\W\d]\w*")
 _LONE = re.compile(r"\s*-?\d+(?:\.\d+)?\s*")
 
 
@@ -143,6 +144,20 @@ def _code_lines(piece: Piece) -> list[str]:
     for comment in _COMMENTS.get(suffix, ()):
         text = comment.sub(_blank, text)
     return [_RANGE.sub(_blank, _INDEX.sub(_blank, line)) for line in text.split("\n")]
+
+
+def identifiers(piece: Piece) -> set[str]:
+    """Every name the piece's code uses, a string that is itself a name included
+    (``row["attainment_bp"]``); its comments, docstrings and other text left out."""
+    suffix, text = _suffix(piece.path), "\n".join(piece.lines)
+    if suffix == ".py":
+        text = _BLOCK.sub(_blank, text)
+    text = _STRING.sub(
+        lambda m: f" {s} " if (s := m.group()[1:-1]).isidentifier() else " ", text
+    )
+    for comment in _COMMENTS.get(suffix, ()):
+        text = comment.sub(_blank, text)
+    return set(_NAME.findall(text))
 
 
 def _assigned(line: str) -> bool:

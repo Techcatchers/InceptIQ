@@ -58,7 +58,12 @@ from core.agents.protolab.schemas import (
     Param,
     TraceStep,
 )
-from core.agents.protolab.structure_check import Known, data_model, structure_problems
+from core.agents.protolab.structure_check import (
+    Known,
+    data_model,
+    read_today_problems,
+    structure_problems,
+)
 
 type Lint = Callable[[str, str], list[str]]
 """``(code, entry)`` → why the sandbox mustn't run it: ``core.sandbox.check``."""
@@ -187,6 +192,7 @@ def frame_problems(frame: Frame, inputs: Inputs, *, last: bool = False) -> list[
     problems += output_problems(frame) + currency_problems(frame)
     problems += no_change.problems(frame, sources)
     problems += structure_problems(frame, known(inputs))
+    problems += read_today_problems(frame, pieces)
     if last:
         return problems
     return [

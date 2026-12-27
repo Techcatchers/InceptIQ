@@ -9,8 +9,9 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 
 from core.agents.protolab.checks import field_problem
+from core.agents.protolab.constants_check import identifiers
 from core.agents.protolab.pieces import Piece
-from core.agents.protolab.schemas import FieldType, Frame, RecordField
+from core.agents.protolab.schemas import FieldType, Frame, FromCite, RecordField
 from core.agents.protolab.structure import (
     MAX_PROPOSED,
     ProposedColumn,
@@ -199,6 +200,31 @@ def _uses(frame: Frame) -> list[str]:
                 problem := field_problem(f"scenario {s.id}", spec, value)
             ) is not None:
                 problems.append(problem)
+    return problems
+
+
+def read_today_problems(frame: Frame, pieces: Mapping[str, Piece]) -> list[str]:
+    """A proposed field the cited code already reads: today's program may not read a
+    proposed field (check 5), so both runs would show a today without it and agree on a
+    wrong figure. No connected table holding it doesn't make it new. Only the code the
+    frame rests on is read, by name. Note: a renamed field gets past it."""
+    cited = [*frame.cites]
+    cited += [p.source.cite for p in frame.params if isinstance(p.source, FromCite)]
+    problems: list[str] = []
+    for spec in frame.record_schema.fields:
+        if spec.proposed is None:
+            continue
+        names = {spec.name, spec.proposed.rpartition(".")[2]}
+        for ref in dict.fromkeys(cited):
+            piece = pieces.get(ref)
+            if piece is None or piece.module or not names & identifiers(piece):
+                continue
+            problems.append(
+                f"field {spec.name} is proposed, but {ref} already reads it, so it isn't"
+                " new: give it as a plain field and propose no column for it (leave"
+                " record_query null when no table you were sent holds it)"
+            )
+            break
     return problems
 
 
