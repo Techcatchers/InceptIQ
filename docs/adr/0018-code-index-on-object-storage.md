@@ -199,7 +199,7 @@ Phase 1 is. Where it departs from the text as first accepted (the sections above
 
 ## Consequences
 
-- **Source text now sits in a bucket** as well as in the clone on the worker. It is private (no public access), encrypted by Google's default keys, deleted by Purge and disconnect, and expired after 30 days. CMEK and the per-org prefix are ADR 0005 §8's and wait for phase 2. The parked prod-0001 §6 rule ("GCS holds no source") is not met in phase 1, and neither is it today: the worker's disk holds the same text.
+- **Source text now sits in a bucket** as well as in the clone on the worker. It is private (no public access), encrypted by Google's default keys, deleted by Purge and disconnect, and expired after 30 days. CMEK and the per-org prefix are ADR 0005 §8's and wait for phase 2.
 - **Simulate reads the explored commit,** not the newest: the latent bug in Context is fixed. A Simulate on an exploration older than 30 days, or made before this deploy at a commit that has moved, fails with "Explore again" instead of reading other code.
 - **The first sync of every repo after the deploy is a full rebuild** (about 70 s for ERPNext).
 - **A cold read costs a download** (58 MB for ERPNext: about a second in-region, less locally). A hit costs a `stat` and a `utime`.
@@ -345,7 +345,7 @@ In addition: systems of record stay read-only (git only clones), the token still
 
 ### P.12 Consequences
 
-- **No source on the worker between syncs.** During a sync the worker holds one repo's checkout in a 0700 temporary directory; afterwards only `text.db` stays, in the cache, for at most 30 minutes idle. ADR 0005 §8's "nothing persists on the api or the worker" then holds, with the short-lived cache that section allows. prod-0001 §6's stricter "GCS holds none" was already superseded by ADR 0005 §8, which put `text.db` in the bucket. "No source on a backend server" while a sync runs needs phase 3's job.
+- **No source on the worker between syncs.** During a sync the worker holds one repo's checkout in a 0700 temporary directory; afterwards only `text.db` stays, in the cache, for at most 30 minutes idle. ADR 0005 §8's "nothing persists on the api or the worker" then holds, with the short-lived cache that section allows. "No source on a backend server" while a sync runs needs phase 3's job.
 - **Source in the bucket is encrypted with our own key and kept under the org's prefix,** deleted by Purge and disconnect, and expired at 30 days.
 - **A changed-commit sync is about 20 s slower** on a repo the size of ERPNext, and downloads the repo's history every time (134 MB for ERPNext, plus the blobs at the head). An unchanged commit costs nothing.
 - **A second worker works:** it reads the bucket, keeps its own cache, and holds no clone.
