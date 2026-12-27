@@ -1,6 +1,11 @@
 """Check 12 (0.7.8): two programs that leave the same rule out of today agree on a wrong
 figure, so code compares each with what today's code reads."""
 
+import textwrap
+from dataclasses import replace
+
+import pytest
+
 from core.agents.protolab import accept, today_check
 from core.agents.protolab.inputs import Piece, SystemIn
 from core.agents.protolab.schemas import Frame, Logic, SystemRef
@@ -109,6 +114,38 @@ def test_a_value_only_the_trace_shows_isnt_used() -> None:
         assert today_check.gaps(skipped, framed(), PIECES) == {"closed": RATE}
         used = today(code.replace("TEST", "not closed"))
         assert today_check.gaps(used, framed(), PIECES) == {}
+
+
+HELPED = """def run(record, params):
+    trace = []
+    def capped(pay, bp, full):
+{body}
+    pay = record["payout_cents"] if record["closed"] else 0
+    pay = capped(pay, record["attainment_bp"], params["full_bp"])
+    return {{"outputs": {{"pay_cents": pay}}, "trace": trace}}
+"""
+STEP = 'trace.append({"step": 1, "node": "cap", "value": bp, "uses": []})'
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        f"{STEP}\nreturn pay * full // bp if bp > full else pay",
+        f"{STEP}\nif bp > full:\n    return 0\nreturn 1",
+        f"out = pay * full // bp\n{STEP}\nreturn out",
+    ],
+)
+def test_a_helper_that_computes_and_traces_is_the_programs_own(body: str) -> None:
+    code = HELPED.format(body=textwrap.indent(body, " " * 8))
+    assert today_check.gaps(today(code), framed(), PIECES) == {}
+
+
+def test_a_constant_the_code_no_longer_has_isnt_asked_for() -> None:
+    """Act 6 reads a system again after its fix, with the contract's frame: the old
+    figure is gone from the code, so today's program can't use it."""
+    uncapped = {CAP: replace(PIECES[CAP], lines=("def cap(pay):", "    return pay"))}
+    fixed = PIECES | uncapped
+    assert today_check.gaps(today(UNCAPPED), framed(), fixed) == {}
 
 
 def test_only_the_systems_own_cited_code_counts() -> None:

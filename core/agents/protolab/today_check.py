@@ -8,10 +8,13 @@ than the code does is missed, never refused.
 """
 
 import ast
+import copy
 from collections.abc import Mapping
 
-from core.agents.protolab.checks import key_reads
+from core.agents.protolab import rounding
+from core.agents.protolab.checks import key_reads, param_problems
 from core.agents.protolab.constants_check import identifiers
+from core.agents.protolab.figures import Sources
 from core.agents.protolab.pieces import Piece
 from core.agents.protolab.schemas import Frame, FromCite, Logic
 
@@ -33,7 +36,7 @@ def _is_step(node: ast.AST) -> bool:
 
 class _NoTrace(ast.NodeTransformer):
     """The program without its trace: each step's dict, and each call of a helper that
-    builds one, taken out, since a value only shown there changes no figure."""
+    only builds one, taken out, since a value only shown there changes no figure."""
 
     def __init__(self, helpers: set[str]) -> None:
         self.helpers = helpers
@@ -47,6 +50,41 @@ class _NoTrace(ast.NodeTransformer):
         return self.generic_visit(node)
 
 
+def _named(node: ast.AST | None) -> set[str]:
+    return {n.id for n in ast.walk(node) if isinstance(n, ast.Name)} if node else set()
+
+
+def _only_traces(helper: ast.FunctionDef) -> bool:
+    """Whether ``helper`` builds a trace step and does nothing else with what it is
+    given: a step's number may come back, a figure worked out from an argument may not.
+    Unsure is no: a helper that also computes is read as the program's own."""
+    if not any(_is_step(n) for n in ast.walk(helper)):
+        return False
+    shown = _NoTrace(set()).visit(copy.deepcopy(helper))
+    a = helper.args
+    given = {
+        x.arg
+        for x in (*a.posonlyargs, *a.args, *a.kwonlyargs, a.vararg, a.kwarg)
+        if x is not None
+    }
+    for node in (n for n in ast.walk(shown) if n is not shown):
+        match node:
+            case ast.Return(value=ast.expr() as value):
+                if node is not shown.body[-1] or _named(value) & given:
+                    return False
+            case ast.Expr(value=value) | ast.Assign(value=value):
+                if _named(value) & given:
+                    return False
+            case (
+                ast.AnnAssign() | ast.AugAssign() | ast.NamedExpr() | ast.For()
+                | ast.Nonlocal() | ast.Global() | ast.FunctionDef() | ast.With()
+            ):  # fmt: skip
+                return False
+            case _:
+                pass
+    return True
+
+
 def _computing(code: str) -> str:
     """``code`` as ``_NoTrace`` leaves it; as given when it doesn't parse (the lint's to
     refuse)."""
@@ -57,7 +95,7 @@ def _computing(code: str) -> str:
     helpers = {
         f.name
         for f in ast.walk(tree)
-        if isinstance(f, ast.FunctionDef) and any(_is_step(n) for n in ast.walk(f))
+        if isinstance(f, ast.FunctionDef) and _only_traces(f)
     }
     return ast.unparse(_NoTrace(helpers).visit(tree))
 
@@ -65,8 +103,10 @@ def _computing(code: str) -> str:
 def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, str]:
     """Each record field the cited code reads, and each constant the frame cites from
     it, that ``as_is`` never computes with (one it only shows in the trace isn't used),
-    and the ref that has it. ``pieces`` are the logic's
-    own system's; the code read is what the frame and ``as_is`` cite of them."""
+    and the ref that has it. ``pieces`` are the logic's own system's; the code read is
+    what the frame and ``as_is`` cite of them. A constant counts while the code sent
+    still holds it: act 6 reads a system again after its fix with the contract's frame,
+    whose old rate the new code no longer has."""
     found: dict[str, str] = {}
     refs = dict.fromkeys([*frame.cites, *(c.ref for c in logic.as_is.cites)])
     read = {
@@ -78,9 +118,14 @@ def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, s
         ref = next((r for r, names in read.items() if spec.name in names), None)
         if ref is not None and spec.proposed is None:
             found[spec.name] = ref
+    roles = rounding.roles(frame)
     for p in frame.params:
-        if isinstance(p.source, FromCite) and p.source.cite in pieces:
-            found[p.name] = p.source.cite
+        if not isinstance(p.source, FromCite) or p.source.cite not in pieces:
+            continue
+        ref = p.source.cite
+        code = {ref: "\n".join(pieces[ref].lines)}
+        if not param_problems(p, Sources(request=""), code, role=roles.get(p.name)):
+            found[p.name] = ref
     used = key_reads(_computing(logic.as_is.code), set(found))
     return {name: ref for name, ref in found.items() if not used.get(name)}
 
