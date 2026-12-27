@@ -1,5 +1,5 @@
-"""``-m live`` only: one search and one components read on the team's Jira Free site
-must have the recorded payloads' keys (ADR 0011 task 0, §10). Skipped without live
+"""``-m live`` only: one search and one components read on a Jira site of yours
+must have the recorded payloads' keys (ADR 0011 §10). Skipped without live
 credentials:
 
 - ``IQ_JIRA_LIVE_TOKEN``: an access token from our 3LO app (an hour);
