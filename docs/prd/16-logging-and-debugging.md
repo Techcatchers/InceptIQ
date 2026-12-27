@@ -44,6 +44,7 @@ Use a name from a family below, and add a new one here first.
 | `ticket.*` | `ingested`, `held` |
 | `index.*`, `kb.*` | `index.stored`, `fetched`, `missing`, `purged` · `kb.reindex_queued`, `purged` |
 | `department.*`, `areas.*`, `business_user.*` | `department.created`, `matched`, `match_refused` · `areas.resolve_failed` · `business_user.added`, `changed`, `removed` |
+| `ui.*` | `client_error` |
 | `queue.*`, `worker.*` | `queue.enqueue_refused`, `heartbeat_failed`, `pending_failed` · `worker.recover` |
 
 An event holds IDs, counts and kinds: `person_mentioned` has how many, never who, and `address_refused` has the reason, never the address.
@@ -75,7 +76,7 @@ Traces follow the same rules. `IQ_TRACE_CONTENT=true` adds prompts and replies t
 - **Logs:** `structlog`, behind `core/logging`. `bound()` adds the CR and run to every line in a block.
 - **Traces** ([ADR 0020](../adr/0020-tracing.md)): `core/tracing` is the only module that imports OpenTelemetry. The worker sends spans over HTTP to the address in `OTEL_EXPORTER_OTLP_ENDPOINT`, with `OTEL_EXPORTER_OTLP_HEADERS` for a key. With no address, tracing is off. Each job, agent run and model call has a span (14 §7); syncs and API requests don't.
 - **On your machine:** two lines in `.env` (see `.env.example`, Traces) and `make up` start Phoenix at `http://localhost:6006`.
-- **Errors in the browser** aren't collected yet. The site sends them to `POST /api/client-logs`, and the API doesn't have that route.
+- **Errors in the browser** go to `POST /api/client-logs`, which logs them as `ui.client_error`: the error's class, the page, which part of the app caught it, and where it happened in our scripts. Never its message, and never who saw it. Someone must be signed in, and each person can send about 30 a minute.
 - **Following one request:** the API takes `X-Request-ID` and `traceparent` if the caller sent them, and passes them to the job it queues. A job's trace ID is also on its log lines and its `agent_run` rows.
 
 ## 7. Debugging

@@ -99,7 +99,7 @@ describe("RouteError", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(retry).toHaveBeenCalled();
     await waitFor(() => {
-      expect(logged).toMatchObject([{ event: "ui.client_error", message: "boom", where: "test" }]);
+      expect(logged).toMatchObject([{ kind: "Error", where: "test", route: "/" }]);
     });
   });
 });

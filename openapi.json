@@ -82,6 +82,51 @@
         }
       }
     },
+    "/api/client-logs": {
+      "post": {
+        "tags": [
+          "client-logs"
+        ],
+        "summary": "Log Client Error",
+        "description": "Log an error from the caller's browser. Any signed-in role may; 429 past\nthe limit.",
+        "operationId": "log_client_error",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientErrorIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Invalid input, as application/problem+json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/org": {
       "get": {
         "tags": [
@@ -7074,6 +7119,44 @@
           "lines"
         ],
         "title": "Cite"
+      },
+      "ClientErrorIn": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[$A-Za-z0-9_]{1,64}$",
+            "title": "Kind"
+          },
+          "where": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_./-]{0,63}$",
+            "title": "Where"
+          },
+          "route": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Route"
+          },
+          "frames": {
+            "items": {
+              "type": "string",
+              "pattern": "^/_next/[A-Za-z0-9_./~%-]{1,200}:\\d{1,7}:\\d{1,7}$"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Frames"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "where",
+          "route",
+          "frames"
+        ],
+        "title": "ClientErrorIn",
+        "description": "One error, as ``web/lib/log.ts`` sends it."
       },
       "CodeRef": {
         "properties": {
