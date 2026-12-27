@@ -3,7 +3,7 @@
 [project]
 name = "inceptiq-sdk"
 version = "0.2.0.dev1"
-description = "INCEPTIQ plugin SDK"
+description = "InceptIQ plugin SDK"
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "pydantic>=2.14.4",  # ADR 0001 §1

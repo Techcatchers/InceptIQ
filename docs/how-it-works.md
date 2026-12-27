@@ -1,6 +1,6 @@
-# How INCEPTIQ works, and why
+# How InceptIQ works, and why
 
-Start here if you want to understand the design or change the code. The [README](../README.md) says what INCEPTIQ is for and how to run it. This page follows one request through, with the reason behind each step.
+Start here if you want to understand the design or change the code. The [README](../README.md) says what InceptIQ is for and how to run it. This page follows one request through, with the reason behind each step.
 
 ![Eight steps, from asking for a change to learning from the decisions](images/how-it-works.svg)
 
@@ -23,7 +23,7 @@ Start here if you want to understand the design or change the code. The [README]
 **5. The owner approves the behaviour, and PACTIQ writes the contract.** It holds the scenarios with their results, the decisions, and a check for each system. Every department involved signs. If a decision changes, the contract's fingerprint changes, and it's signed again.
 *Why:* people should sign what the change will do, not a description of it.
 
-**6. Developers build it, and the checks run on what they built.** The contract's checks read the new code or model and compare its results with what was signed. INCEPTIQ suggests a patch or a formula, and never applies it.
+**6. Developers build it, and the checks run on what they built.** The contract's checks read the new code or model and compare its results with what was signed. InceptIQ suggests a patch or a formula, and never applies it.
 *Why:* it only ever reads from your systems, so connecting one is a small decision.
 
 **7. The next request starts from here.** A new change is compared with the contracts already signed. If it would alter a result someone signed for, they're told, and sign again.

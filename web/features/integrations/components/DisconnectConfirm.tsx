@@ -54,7 +54,7 @@ export function DisconnectConfirm({
           <li className="flex items-start gap-2">
             <Info aria-hidden="true" className="text-ink-muted mt-0.5 size-4 shrink-0" />
             <span>
-              INCEPTIQ deletes its sign-in; nothing changes on {name}.{" "}
+              InceptIQ deletes its sign-in; nothing changes on {name}.{" "}
               {readsOf(c.plugin_id)?.revoke}
             </span>
           </li>

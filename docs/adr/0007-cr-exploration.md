@@ -4,7 +4,7 @@
 
 ## Context
 
-Once the request is understood, INCEPTIQ has to look at the systems it's connected to: is the code up to date, where does the change land, what does it touch, and does what the code does today match what the request says it does? The answer changes the risk level, and may raise new questions.
+Once the request is understood, InceptIQ has to look at the systems it's connected to: is the code up to date, where does the change land, what does it touch, and does what the code does today match what the request says it does? The answer changes the risk level, and may raise new questions.
 
 `core.integrations` can't import `core.cr`, and a queue key that is running is refused, so a job can't queue itself again.
 

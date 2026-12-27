@@ -42,7 +42,7 @@ export function AccessUpdated() {
           }
         >
           <p>
-            {messageOf(connections.error)} The change on GitHub stands; INCEPTIQ checks it again
+            {messageOf(connections.error)} The change on GitHub stands; InceptIQ checks it again
             next time.
           </p>
         </Banner>

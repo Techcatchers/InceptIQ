@@ -4,7 +4,7 @@
 
 ## Context
 
-Many changes start as a ticket. INCEPTIQ should pick them up within a minute, keep the reporter as the requester, and give each ticket one CR however often it is read.
+Many changes start as a ticket. InceptIQ should pick them up within a minute, keep the reporter as the requester, and give each ticket one CR however often it is read.
 
 **What Atlassian documents:** each refresh returns a new refresh token and ends the old one, after a 10-minute grace; an unused refresh token expires after 90 days; one sign-in may cover several sites; and an OAuth app's webhooks need a public address, expire after 30 days and run without a user.
 
@@ -15,7 +15,7 @@ Many changes start as a ticket. INCEPTIQ should pick them up within a minute, ke
 - **Scopes:** `read:jira-work`, `read:jira-user` and `offline_access`. **No write scope.**
 - **It uses the same connect flow as every OAuth plugin** (ADR 0003). The scope step lists every project on every site the user granted, grouped by site.
 - **Reads are GET only, on an allow-list** in the plugin. Nothing else reaches Atlassian.
-- Two projects with the same key on different sites can't both be in one INCEPTIQ project.
+- Two projects with the same key on different sites can't both be in one InceptIQ project.
 - Requests run one at a time per project, and wait when Atlassian says to.
 
 ### 2. What is read, and what never is

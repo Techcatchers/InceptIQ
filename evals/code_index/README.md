@@ -1,6 +1,6 @@
 # E4 code-index eval
 
-E4 (PRD 08 §2) asks: given an issue's text, does INCEPTIQ find where the fix lands? This folder holds the dev split, how it was built, and a runner that scores the **shipped** retrieval (`core.indexer` → `core.codetext` → `core.knowledge.impact.what_it_touches`, ADR 0005 §4). No model calls.
+E4 (PRD 08 §2) asks: given an issue's text, does InceptIQ find where the fix lands? This folder holds the dev split, how it was built, and a runner that scores the **shipped** retrieval (`core.indexer` → `core.codetext` → `core.knowledge.impact.what_it_touches`, ADR 0005 §4). No model calls.
 
 ## Results on the dev split
 

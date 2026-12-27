@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """``make demo``: a sample project to try, on the local stack (``make up``).
 
-It starts the sample business database, then does through INCEPTIQ's own API what an admin
+It starts the sample business database, then does through InceptIQ's own API what an admin
 does in the app: name the company, make a project, connect the database. Last it loads the
 sample's decisions, glossary and people. Every value is invented. Run it again whenever
 you like: what is already there is kept.

@@ -21,7 +21,7 @@ STEP_NAMES: dict[StageStep, str] = {
 LOGIQ_WHY = {
     "TimeoutError": "The model didn't answer in time",
     "timeout": "The model didn't answer in time",
-    "model_auth": "INCEPTIQ's sign-in to its AI models has expired",
+    "model_auth": "InceptIQ's sign-in to its AI models has expired",
     "provider_error": "A model didn't answer",
     "schema_invalid": "LOGIQ's answer didn't pass its checks",
 }
@@ -30,7 +30,7 @@ PROTOLAB_WHY = {
     "frame_invalid": "PROTOLAB's record definition didn't pass its checks",
     "runs_failed": "None of PROTOLAB's runs finished",
     "no_scenarios": "No scenario held up when it ran",
-    "model_auth": "INCEPTIQ's sign-in to its AI models has expired",
+    "model_auth": "InceptIQ's sign-in to its AI models has expired",
     "provider_error": "A model didn't answer",
     "execution": "The sandbox couldn't run the code",
     "timeout": "It took too long and was stopped",

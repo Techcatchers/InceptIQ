@@ -1,4 +1,4 @@
-// HeroUI's Alert as INCEPTIQ's banner (the shared ErrorAlert of PRD 12 §5): a tint, an icon, a title,
+// HeroUI's Alert as InceptIQ's banner (the shared ErrorAlert of PRD 12 §5): a tint, an icon, a title,
 // what still works, and the recovery. No side borders (DESIGN.md). `danger` and `warning` announce
 // themselves (role="alert"); `neutral` and `success` don't. `row` puts the actions on the right, for a
 // standing banner under the top bar (the project banner): it's a labelled region, not an alert, so it

@@ -26,7 +26,7 @@ const OPTIONS: { id: Tls; title: string; hint: string }[] = [
   {
     id: "off",
     title: "Off",
-    hint: "Not encrypted. Only for a database on a network INCEPTIQ's operator has allow-listed, such as the demo database; anywhere else, saving refuses it.",
+    hint: "Not encrypted. Only for a database on a network InceptIQ's operator has allow-listed, such as the demo database; anywhere else, saving refuses it.",
   },
 ];
 

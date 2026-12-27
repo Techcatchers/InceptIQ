@@ -7,8 +7,8 @@ import { Button } from "@/ui/button";
 import { Check, Copy } from "@/ui/icons";
 
 const NOTE =
-  "GitHub sent you a request to approve the INCEPTIQ app. It asks for read-only access to code " +
-  "and repository details, so INCEPTIQ can see what a change touches and who owns it. It never " +
+  "GitHub sent you a request to approve the InceptIQ app. It asks for read-only access to code " +
+  "and repository details, so InceptIQ can see what a change touches and who owns it. It never " +
   "writes to GitHub. Could you approve it?";
 
 export function OwnerNote() {

@@ -1,6 +1,6 @@
 "use client";
 
-// Built-in sign-in, on INCEPTIQ's ui/ components.
+// Built-in sign-in, on InceptIQ's ui/ components.
 import { useState, type SubmitEvent } from "react";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";

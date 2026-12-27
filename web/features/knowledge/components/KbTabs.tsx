@@ -36,7 +36,7 @@ export function KbTabs({
         project={project}
         meta={
           <p className="text-body text-ink max-w-[64ch]">
-            What INCEPTIQ has stored from {project.name}&apos;s systems and requests: the index
+            What InceptIQ has stored from {project.name}&apos;s systems and requests: the index
             LOGIQ and PROTOLAB read, the signed contracts, and the org&apos;s decisions they reuse.
             Admins only.
           </p>

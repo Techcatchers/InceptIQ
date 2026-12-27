@@ -324,9 +324,9 @@ describe("the exploration card's words", () => {
 
   it("names an expired model sign-in, from the reason or the stage's own kind", () => {
     const failed = explorationCopy({ ...impact("lqfail"), reading_reason: "model_auth" }, ctx);
-    expect(failed.body).toMatch(/^The run stopped: INCEPTIQ's sign-in to its AI models/);
+    expect(failed.body).toMatch(/^The run stopped: InceptIQ's sign-in to its AI models/);
     const stage = { ...impact("done"), state: "failed" as const, reading: "not_run" as const };
     const copy = explorationCopy(stage, { ...ctx, errorKind: "model_auth" });
-    expect(copy.body).toContain(": INCEPTIQ's sign-in to its AI models has expired or was refused");
+    expect(copy.body).toContain(": InceptIQ's sign-in to its AI models has expired or was refused");
   });
 });

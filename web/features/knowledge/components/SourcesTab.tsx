@@ -31,7 +31,7 @@ export function SourcesTab({ projectId, projectName }: { projectId: string; proj
           </ButtonLink>
         }
       >
-        {projectName} has no system connected. Connect one in Integrations, and what INCEPTIQ reads
+        {projectName} has no system connected. Connect one in Integrations, and what InceptIQ reads
         from it shows here after its first sync.
       </EmptyState>
     );

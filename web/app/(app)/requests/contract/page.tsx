@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ContractPage } from "@/features/contract/components/ContractPage";
 import { ContractPageSkeleton } from "@/features/contract/components/ContractPage.skeleton";
 
-export const metadata: Metadata = { title: "Contract · INCEPTIQ" };
+export const metadata: Metadata = { title: "Contract · InceptIQ" };
 
 // /requests/contract/?cr=CR-1061&tab=overview: useSearchParams needs a Suspense boundary in a static
 // export.

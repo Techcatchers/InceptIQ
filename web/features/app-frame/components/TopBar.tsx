@@ -27,7 +27,7 @@ export function TopBar() {
   if (org.data === null) {
     return (
       <div className="flex min-h-13 items-center gap-3 pr-3 pl-4">
-        <OrgHome name="INCEPTIQ" logo={null} />
+        <OrgHome name="InceptIQ" logo={null} />
         <Badge>Setting up</Badge>
         <div className="ml-auto">{account}</div>
       </div>
@@ -36,7 +36,7 @@ export function TopBar() {
   return (
     <div className="flex min-h-13 items-center gap-3 pr-3 pl-4">
       <div className="flex min-w-0 items-center">
-        <OrgHome name={org.data?.name ?? "INCEPTIQ"} logo={logo} />
+        <OrgHome name={org.data?.name ?? "InceptIQ"} logo={logo} />
       </div>
       <MainNav />
       <div className="ml-auto flex items-center gap-1">

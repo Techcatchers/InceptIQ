@@ -29,7 +29,7 @@ const REASON: Record<NonNullable<Impact["reading_reason"]>, string> = {
   timeout: "the model call timed out",
   cancelled: "the run was cancelled",
   reply_invalid: "its reply didn't hold up against the functions it was given, twice",
-  model_auth: "INCEPTIQ's sign-in to its AI models has expired or was refused",
+  model_auth: "InceptIQ's sign-in to its AI models has expired or was refused",
 };
 
 const words = (kind: string | null) =>
@@ -53,11 +53,11 @@ function staleLine(impact: Impact): string {
 
 /** What every finished exploration says it does (ADR 0016). */
 const HOW =
-  "LOGIQ turns your words into the code's own words, the index ranks the code, and LOGIQ reads what ranks highest. Only paths and line numbers show here: INCEPTIQ never shows or stores the source.";
+  "LOGIQ turns your words into the code's own words, the index ranks the code, and LOGIQ reads what ranks highest. Only paths and line numbers show here: InceptIQ never shows or stores the source.";
 
 /** With a planning model chosen (ADR 0016 §7): the line items beside the functions. */
 const PLAN_HOW =
-  "LOGIQ turns your words into each system's own words, the index ranks the functions and line items, and LOGIQ reads what ranks highest. Only paths, line numbers and a formula's start show here: INCEPTIQ never shows the source or a model's cells.";
+  "LOGIQ turns your words into each system's own words, the index ranks the functions and line items, and LOGIQ reads what ranks highest. Only paths, line numbers and a formula's start show here: InceptIQ never shows the source or a model's cells.";
 
 /** What was explored, in words: the code, the models, or both. */
 export function explored(impact: Impact): { noun: string; things: string; title: string } {
@@ -75,7 +75,7 @@ export function explored(impact: Impact): { noun: string; things: string; title:
 /** The Linker's words for how it works; a snapshot from before the Linker keeps its own. */
 /** Planning only: the models' words alone. */
 const MODELS_HOW =
-  "LOGIQ turns your words into each model's own words, the index ranks the line items, and LOGIQ reads what ranks highest. Only a formula's start shows here: INCEPTIQ never shows a model's cells.";
+  "LOGIQ turns your words into each model's own words, the index ranks the line items, and LOGIQ reads what ranks highest. Only a formula's start shows here: InceptIQ never shows a model's cells.";
 
 const how = (impact: Impact) =>
   !showsPlanning(impact) ? HOW : showsCode(impact) ? PLAN_HOW : MODELS_HOW;
@@ -123,7 +123,7 @@ export function explorationCopy(
     no_code: { title: "No code system is connected", body: "", logiq: idle("Not run") },
     syncing: {
       title: `Exploring ${explored(impact).noun}`,
-      body: `INCEPTIQ syncs each connected repo, then finds where ${ctx.crId} lands. A first index takes about a minute. This page updates by itself.`,
+      body: `InceptIQ syncs each connected repo, then finds where ${ctx.crId} lands. A first index takes about a minute. This page updates by itself.`,
       logiq: idle("Waiting: reads once the syncs finish", "Waiting"),
     },
     linking: {
@@ -147,7 +147,7 @@ export function explorationCopy(
       title: explored(impact).title,
       body: howOr(
         impact,
-        "Found in the index by code, then read by LOGIQ. Only paths and line numbers show here: INCEPTIQ never shows or stores the source.",
+        "Found in the index by code, then read by LOGIQ. Only paths and line numbers show here: InceptIQ never shows or stores the source.",
       ),
       logiq: { tone: "ok", status: "Done", detail: `Read ${read}` },
     },

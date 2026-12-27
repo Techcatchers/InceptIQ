@@ -1,6 +1,6 @@
 // "Changed in Jira, not re-read" under a project (ADR 0011 §5–6): an
 // edit or a comment stored on a CR after its questions had closed, so LOGIQ didn't read it. The same
-// words as the Conversation's mark, so nobody thinks INCEPTIQ re-read it. Never a button: Reopen is
+// words as the Conversation's mark, so nobody thinks InceptIQ re-read it. Never a button: Reopen is
 // parked.
 import { formatClock } from "@/lib/dates";
 import { StatusLabel } from "@/ui/status-label";

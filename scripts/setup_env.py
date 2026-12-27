@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the settings file (.env) INCEPTIQ starts from: random passwords, and your model keys.
+"""Write the settings file (.env) InceptIQ starts from: random passwords, and your model keys.
 
     python3 scripts/setup_env.py                          on your own machine
     python3 scripts/setup_env.py --domain iq.example.com  on a server (docs/deployment.md)
@@ -53,7 +53,7 @@ def users(*, sample: bool) -> dict[str, dict[str, str]]:
 
 
 def ask_models() -> str:
-    print("Which AI models should INCEPTIQ use?")
+    print("Which AI models should InceptIQ use?")
     for number, (_, label) in enumerate(CHOICES, 1):
         print(f"  {number}. {label}")
     while True:
@@ -118,7 +118,7 @@ def render(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Write INCEPTIQ's settings file (.env)."
+        description="Write InceptIQ's settings file (.env)."
     )
     parser.add_argument("--models", choices=sorted(MODELS))
     parser.add_argument(

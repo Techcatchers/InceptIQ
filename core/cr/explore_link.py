@@ -378,8 +378,8 @@ def final_state(
 
 
 def not_linked_text(linked: Linked) -> str:
-    """Written by code, never a question: what INCEPTIQ searched and looked at."""
-    text = "INCEPTIQ couldn't link this to the connected code."
+    """Written by code, never a question: what InceptIQ searched and looked at."""
+    text = "InceptIQ couldn't link this to the connected code."
     if linked.stored is None:
         return text
     found = tried_of(linked.stored, "code")

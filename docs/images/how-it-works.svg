@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 432" width="920" height="432" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="t">How INCEPTIQ works</title>
-  <desc id="d">INCEPTIQ knows your systems, read only (code, planning models and databases), and every decision so far. 1: you ask for a change in plain business words. 2: LOGIQ finds the rules, then asks what only people know. 3: PROTOLAB simulates today beside after, with the edge cases it found. 4: the business approves, or adds a case or changes a rule and goes round again. 5: each department involved signs the contract PACTIQ built. 6: developers make the change in your systems. 7: the contract's checks run on what was built. 8: the decision joins what INCEPTIQ knows, so the next change starts from it.</desc>
+  <title id="t">How InceptIQ works</title>
+  <desc id="d">InceptIQ knows your systems, read only (code, planning models and databases), and every decision so far. 1: you ask for a change in plain business words. 2: LOGIQ finds the rules, then asks what only people know. 3: PROTOLAB simulates today beside after, with the edge cases it found. 4: the business approves, or adds a case or changes a rule and goes round again. 5: each department involved signs the contract PACTIQ built. 6: developers make the change in your systems. 7: the contract's checks run on what was built. 8: the decision joins what InceptIQ knows, so the next change starts from it.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8A837A"/></marker>
   </defs>

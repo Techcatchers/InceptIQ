@@ -1,6 +1,6 @@
 "use client";
 
-// The approved "Repo unreadable" banner, in the CR's header: a repo's sync failed or INCEPTIQ lost
+// The approved "Repo unreadable" banner, in the CR's header: a repo's sync failed or InceptIQ lost
 // access to it, so Impact shows only what was readable and the risk is raised one step (ADR 0007 §2).
 // Reads the Impact tab's own query; says nothing while it loads or if it failed.
 import { Banner } from "@/ui/banner";

@@ -6,7 +6,7 @@ model: opus
 color: green
 ---
 
-You implement INCEPTIQ's backend.
+You implement InceptIQ's backend.
 
 ## Read first
 - `docs/prd/13-backend-guidelines.md` and `docs/prd/16-logging-and-debugging.md`

@@ -82,7 +82,7 @@ Written at sync as **raw counts, never scores.** Unknown means the key is absent
 | Function | Call sites | It isn't a function or method |
 
 - **A test file** is one whose path has a `test`, `tests`, `__tests__` or `spec` part, or a name such as `test_*` or `*.spec.*`.
-- **Authors may not be INCEPTIQ users.** `code_author` keeps a display name and a hash of the email, never the email. An author matching a person's identity is a member at once; any other is asked about once: "Is this person part of the org? If not, are they accountable for this codebase?" (key `code.author_membership.<id>`, org-wide, not blocking). Only members and accountable outsiders count as owners.
+- **Authors may not be InceptIQ users.** `code_author` keeps a display name and a hash of the email, never the email. An author matching a person's identity is a member at once; any other is asked about once: "Is this person part of the org? If not, are they accountable for this codebase?" (key `code.author_membership.<id>`, org-wide, not blocking). Only members and accountable outsiders count as owners.
 - `impact_facts` in `core/db/repos/graph.py` is the one read function. `core/cr` passes its result to `core/risk`, which stays pure.
 
 ### 7. The image and settings

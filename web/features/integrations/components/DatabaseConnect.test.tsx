@@ -285,7 +285,7 @@ describe("The database's connection page", () => {
     });
     at("/integrations/?connection=con_db");
     renderApp(<IntegrationsPage />, { role: "editor", user: "aisha.karim" });
-    const banner = (await screen.findByText("INCEPTIQ can't read the database")).closest(
+    const banner = (await screen.findByText("InceptIQ can't read the database")).closest(
       "[role=alert]",
     );
     await waitFor(() => {
@@ -327,7 +327,7 @@ describe("The database's connection page", () => {
     at("/integrations/?connection=con_db");
     const user = userEvent.setup();
     renderApp(<IntegrationsPage />);
-    const banner = (await screen.findByText("INCEPTIQ can't read the database")).closest(
+    const banner = (await screen.findByText("InceptIQ can't read the database")).closest(
       "[role=alert]",
     );
     expect(banner).toHaveTextContent("The database refused iq_reader's password at the");

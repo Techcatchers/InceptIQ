@@ -4,7 +4,7 @@
 
 ## Context
 
-Every business is organised differently, so a fixed list of roles in code fits nobody. The business should say which people and departments exist and who may sign for each. INCEPTIQ then works out which department a question belongs to, and who has to approve the result.
+Every business is organised differently, so a fixed list of roles in code fits nobody. The business should say which people and departments exist and who may sign for each. InceptIQ then works out which department a question belongs to, and who has to approve the result.
 
 ## Decision
 

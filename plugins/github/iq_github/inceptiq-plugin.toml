@@ -4,7 +4,7 @@
 id = "github"
 name = "GitHub"
 version = "0.1.0.dev1"
-publisher = "INCEPTIQ"
+publisher = "InceptIQ"
 description = "The repositories a GitHub user can read through the app: their metadata now, their code through core's checkout."
 icon = "github.svg"
 homepage = "https://docs.github.com/en/apps"

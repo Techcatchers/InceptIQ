@@ -121,7 +121,7 @@ export const ConnectionSchema = declared<Omit<Schemas["ConnectionOut"], "sync">>
     /** Admins only: everything the sign-in can read. */
     resources: z.array(ResourceSchema).nullable(),
     resources_at: z.string().nullable(),
-    /** The INCEPTIQ login that connected it. */
+    /** The InceptIQ login that connected it. */
     created_by: z.string(),
     created_at: z.string(),
     /** Where the sign-in reads: the tenant, or the accounts a GitHub app is installed on

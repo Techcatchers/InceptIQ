@@ -4,7 +4,7 @@ import { IntegrationsPage } from "@/features/integrations/components/Integration
 import { OverviewSkeleton } from "@/features/integrations/components/Overview.skeleton";
 import { Page } from "@/ui/page";
 
-export const metadata: Metadata = { title: "Integrations · INCEPTIQ" };
+export const metadata: Metadata = { title: "Integrations · InceptIQ" };
 
 // useSearchParams needs a Suspense boundary in a static export (PRD 12 §5).
 export default function Integrations() {

@@ -3,7 +3,7 @@
 [project]
 name = "iq-anaplan"
 version = "0.2.0.dev1"
-description = "INCEPTIQ anaplan plugin"
+description = "InceptIQ anaplan plugin"
 requires-python = ">=3.14,<3.15"
 dependencies = ["inceptiq-sdk"]
 

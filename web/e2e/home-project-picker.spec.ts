@@ -79,7 +79,7 @@ test("1. a first visit with 4 projects asks; the choice survives a reload and a 
   await chooseInAsk(page, "S&OP 2027");
   await expect(headline(page)).toHaveAccessibleName("What should we change in S&OP 2027?");
   await expect(page.getByRole("textbox", { name: "Describe a change in S&OP 2027" })).toBeFocused();
-  await expect(page).toHaveTitle("S&OP 2027 · Home · INCEPTIQ");
+  await expect(page).toHaveTitle("S&OP 2027 · Home · InceptIQ");
   await shot(page, "home-1440");
   await page.reload();
   await expect(trigger(page, "S&OP 2027")).toBeVisible();
@@ -179,7 +179,7 @@ test("6. Requests names its project; Change on Home opens the picker and leaves 
   await chooseInAsk(page, "Comp plan FY27");
   await page.getByRole("link", { name: "Requests" }).click();
   await expect(projectLine(page)).toHaveText(/^Project: Comp plan FY27\s*·\s*Change on Home$/);
-  await expect(page).toHaveTitle("Comp plan FY27 · Requests · INCEPTIQ");
+  await expect(page).toHaveTitle("Comp plan FY27 · Requests · InceptIQ");
   await shot(page, "requests-1440");
   await page.getByRole("link", { name: "Change on Home" }).click();
   const picker = page.getByRole("dialog", { name: "Choose a project" });

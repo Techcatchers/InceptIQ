@@ -87,7 +87,7 @@ const SHOTS: Shot[] = [
   {
     name: "2-not-installed",
     url: `${GITHUB}&error=not_installed`,
-    ready: "INCEPTIQ isn't installed where you can reach it",
+    ready: "InceptIQ isn't installed where you can reach it",
   },
   { name: "2-unknown", url: `${GITHUB}&error=xyzzy`, ready: "Connecting GitHub failed" },
   {
@@ -185,7 +185,7 @@ const SHOTS: Shot[] = [
     name: "4-github-failed",
     url: PAGE,
     api: { connections: [FAILED] },
-    ready: "INCEPTIQ can't read GitHub",
+    ready: "InceptIQ can't read GitHub",
   },
   {
     name: "4-github-viewer-failed",

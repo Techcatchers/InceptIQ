@@ -6,7 +6,7 @@ model: opus
 color: blue
 ---
 
-You implement INCEPTIQ's web UI.
+You implement InceptIQ's web UI.
 
 ## Read first
 - `docs/prd/12-frontend-guidelines.md` and `DESIGN.md`

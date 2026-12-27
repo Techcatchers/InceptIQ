@@ -30,7 +30,7 @@ function readOnly(user: string, credentials: Credentials): ReactNode {
     return (
       <WarningLine lead="Reads only, with one exception:">
         {code(user)} can create tables in schema {code("public")}, as everyone can before Postgres
-        15. INCEPTIQ never does; to remove it, run{" "}
+        15. InceptIQ never does; to remove it, run{" "}
         {code("REVOKE CREATE ON SCHEMA public FROM PUBLIC;")}
       </WarningLine>
     );
@@ -78,7 +78,7 @@ function rows({ connection: c, credentials, people, variant }: Props) {
     const file = credentials.file ? fileRows(credentials.file, people) : [];
     return [
       ...file,
-      { term: "Read-only", value: "INCEPTIQ reads a copy in memory; your file isn't changed." },
+      { term: "Read-only", value: "InceptIQ reads a copy in memory; your file isn't changed." },
     ];
   }
   if (engineOf(credentials) === "bigquery") {
@@ -91,7 +91,7 @@ function rows({ connection: c, credentials, people, variant }: Props) {
       {
         term: "Read-only",
         value:
-          "INCEPTIQ only builds SELECT queries. Grant this identity BigQuery Data Viewer on the dataset and BigQuery Job User on the project.",
+          "InceptIQ only builds SELECT queries. Grant this identity BigQuery Data Viewer on the dataset and BigQuery Job User on the project.",
       },
     ];
   }

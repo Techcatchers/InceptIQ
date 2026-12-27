@@ -39,7 +39,7 @@ Every table has `org_id`; text IDs are prefixed; times are `timestamptz`; money 
 | `agent_run` | Each model run: agent, version, model, tokens, cost in integer micro-dollars, outcome |
 | `example` | A project's worked examples, each with its inputs and the readings it can have |
 
-`decision.cr_id` has no foreign key, because a decision may come from before INCEPTIQ. The bell is a query over open questions, and People is computed when read, so neither has a table.
+`decision.cr_id` has no foreign key, because a decision may come from before InceptIQ. The bell is a query over open questions, and People is computed when read, so neither has a table.
 
 ### 3. Lifecycle
 

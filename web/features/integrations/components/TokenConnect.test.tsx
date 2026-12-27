@@ -155,7 +155,7 @@ describe("Connect Azure DevOps with a personal access token", () => {
     at("/integrations/?connect=azure_devops&project=prj_comp&error=unverified");
     renderApp(<IntegrationsPage />);
     expect(
-      await screen.findByText(/If your organization needs an administrator to approve INCEPTIQ,/),
+      await screen.findByText(/If your organization needs an administrator to approve InceptIQ,/),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "use a personal access token instead" }),
@@ -251,7 +251,7 @@ describe("A connection made with Microsoft sign-in", () => {
     expect(
       await screen.findByRole("button", { name: "Reconnect Azure DevOps" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("INCEPTIQ can't read Azure DevOps");
+    expect(screen.getByRole("alert")).toHaveTextContent("InceptIQ can't read Azure DevOps");
     expect(screen.queryByText(/refused the token/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Paste a new token" })).toBeNull();
   });

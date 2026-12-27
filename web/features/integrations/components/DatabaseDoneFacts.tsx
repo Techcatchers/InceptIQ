@@ -40,13 +40,13 @@ interface Props {
 }
 
 function accessFact(file: boolean, bigquery: boolean, user: ReactNode) {
-  if (file) return "Read-only. INCEPTIQ reads a copy in memory; your file isn't changed.";
+  if (file) return "Read-only. InceptIQ reads a copy in memory; your file isn't changed.";
   if (bigquery) {
-    return "Read-only by construction. INCEPTIQ only builds SELECT queries; IAM must grant Data Viewer on the dataset and Job User on the project.";
+    return "Read-only by construction. InceptIQ only builds SELECT queries; IAM must grant Data Viewer on the dataset and Job User on the project.";
   }
   return (
     <>
-      Read-only. {user} can only read: checked now and at every health check. INCEPTIQ also opens
+      Read-only. {user} can only read: checked now and at every health check. InceptIQ also opens
       every session read-only.
     </>
   );

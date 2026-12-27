@@ -56,7 +56,7 @@ class BusinessUserTable(Base):
     )
     person_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("person.id"))
     added_by: Mapped[str] = mapped_column(Text)
-    """The INCEPTIQ login that added them."""
+    """The InceptIQ login that added them."""
     added_at: Mapped[datetime] = _now()
 
 

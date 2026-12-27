@@ -1,4 +1,4 @@
-# INCEPTIQ on GCP (Terraform)
+# InceptIQ on GCP (Terraform)
 
 > **Not applied from this repo yet.** CI validates these files, but nobody has run them end to end in this form, so read the plan closely. The tested way to deploy is one server with Docker: [docs/deployment.md](../../../docs/deployment.md).
 

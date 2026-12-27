@@ -62,7 +62,7 @@ Everything read from a system keeps the system, the reference, the version (a co
 | "Where does this land in the code?" | Text search (BM25) picks the files, then the functions inside them. LOGIQ's Linker adds words from the code itself, and each answer is searched for too (ADR 0016). Then the graph lists what those functions call and what calls them. |
 | "Which planning line items?" | The Linker picks the models. Inside them, text search, the Linker's list and embeddings are combined (ADR 0016 §7). Then the formulas say what reads what. |
 | "What does it do today?" | The source itself, for the functions that were chosen |
-| "What has INCEPTIQ stored?" | The Knowledge base, for admins (ADR 0017) |
+| "What has InceptIQ stored?" | The Knowledge base, for admins (ADR 0017) |
 
 **Similar isn't the same.** Decisions and contracts are looked up exactly, never by similarity. A model adds words to search with, but never ranks.
 

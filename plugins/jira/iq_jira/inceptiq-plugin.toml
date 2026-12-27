@@ -5,7 +5,7 @@
 id = "jira"
 name = "Jira"
 version = "0.1.0.dev1"
-publisher = "INCEPTIQ"
+publisher = "InceptIQ"
 description = "The issues of the Jira projects in scope: summaries, descriptions, comments, links and components; never attachments, worklogs or emails."
 icon = "jira.svg"
 homepage = "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"

@@ -2,7 +2,7 @@
 id = "toy"
 name = "Toy"
 version = "0.1.0"
-publisher = "INCEPTIQ tests"
+publisher = "InceptIQ tests"
 description = "A toy CRM with two accounts, one deal and one recorded probe."
 icon = "toy.svg"
 homepage = "https://example.com/toy"

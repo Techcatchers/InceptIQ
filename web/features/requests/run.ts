@@ -44,7 +44,7 @@ export function draftError(text: string): string | null {
 /** What a failed save says. The text is always kept. */
 export function saveError(error: unknown, owner: string): string {
   if (!(error instanceof ApiError))
-    return "Not saved: INCEPTIQ couldn't be reached. Your text is still here, so try again.";
+    return "Not saved: InceptIQ couldn't be reached. Your text is still here, so try again.";
   if (error.status === 403) return `Only ${owner} or an admin can edit this request.`;
   // edit_cr's 409 while waiting on clarification, when the text is unchanged.
   if (error.status === 409 && error.message.startsWith("The request reads the same"))

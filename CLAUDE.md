@@ -1,4 +1,4 @@
-# INCEPTIQ: Claude Code instructions
+# InceptIQ: Claude Code instructions
 
 @AGENTS.md
 

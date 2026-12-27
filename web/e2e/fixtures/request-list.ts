@@ -180,7 +180,7 @@ export async function serveRequestList(
     asked.push(params);
     if (o.hold?.()) return;
     if (o.fail?.())
-      return route.fulfill({ status: 503, json: { detail: "INCEPTIQ didn't respond." } });
+      return route.fulfill({ status: 503, json: { detail: "InceptIQ didn't respond." } });
     return route.fulfill({ json: answer(all, params) });
   });
   return asked;

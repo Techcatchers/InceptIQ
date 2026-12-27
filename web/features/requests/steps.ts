@@ -126,14 +126,14 @@ export type TimelineSteps = z.infer<typeof TimelineSteps>;
 
 /** Why a step or a call stopped, in plain words (the design's notes table). */
 const KIND: Record<string, string> = {
-  model_auth: "the model service refused INCEPTIQ's sign-in",
+  model_auth: "the model service refused InceptIQ's sign-in",
   Timeout: "the model didn't answer in time",
   TimeoutError: "the model didn't answer in time",
   InternalServerError: "the model service had an error",
   ServiceUnavailableError: "the model service had an error",
-  APIConnectionError: "INCEPTIQ couldn't reach the model service",
+  APIConnectionError: "InceptIQ couldn't reach the model service",
   RateLimitError: "the model service was busy",
-  EmbedError: "INCEPTIQ couldn't read the code index",
+  EmbedError: "InceptIQ couldn't read the code index",
   schema_invalid: "its reply couldn't be read",
   frame_invalid: "PROTOLAB's plan didn't pass its checks",
   runs_failed: "neither run finished",

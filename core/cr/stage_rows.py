@@ -241,7 +241,7 @@ def _sim_failed(ctx: Ctx, sim: SimulationRow) -> CrStage:
     )
 
 
-UNLINKED = "INCEPTIQ couldn't link this to the connected code"
+UNLINKED = "InceptIQ couldn't link this to the connected code"
 UNLINKED_HINT = (
     "Say what people should see change: what a customer gets, what a report shows"
 )

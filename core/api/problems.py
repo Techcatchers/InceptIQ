@@ -88,14 +88,14 @@ type RefusedReason = Literal[
 REFUSED_WORDS: dict[str, str] = {
     "invalid_field": "A field isn't one this connection takes, or isn't valid.",
     "address_refused": (
-        "INCEPTIQ won't connect to that host: it's private, one of ours, or not"
+        "InceptIQ won't connect to that host: it's private, one of ours, or not"
         " allowed for databases."
     ),
     "auth_refused": "The database refused that user or password.",
     "role_can_write": "That user can change data: connect a read-only user.",
     "tls_failed": "The encrypted connection failed, or its certificate didn't check.",
     "unreachable": "The database didn't answer.",
-    "bad_file": "That file isn't a database INCEPTIQ can read.",
+    "bad_file": "That file isn't a database InceptIQ can read.",
 }
 
 

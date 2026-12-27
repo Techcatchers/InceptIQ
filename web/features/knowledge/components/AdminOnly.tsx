@@ -7,7 +7,7 @@ export function AdminOnly({ projectName }: { projectName?: string | null }) {
   return (
     <EmptyState title="For admins only" action={<TextLink href="/">Back to Home</TextLink>}>
       <p className="text-body text-ink">
-        The knowledge base shows everything INCEPTIQ has stored from
+        The knowledge base shows everything InceptIQ has stored from
         {projectName ? ` ${projectName}'s` : " a project's"} systems. Ask an admin if you need
         something from it.
       </p>

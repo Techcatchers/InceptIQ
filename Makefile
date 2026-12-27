@@ -9,7 +9,7 @@ setup:            ## install everything and the git hooks
 quickstart:       ## first run: write .env if there is none, then start the local stack (needs only Docker and Python 3)
 	@test -f .env || python3 scripts/setup_env.py
 	docker compose up -d --build --wait
-	@echo "INCEPTIQ is at http://localhost:3000. For the sample project: make demo"
+	@echo "InceptIQ is at http://localhost:3000. For the sample project: make demo"
 demo:             ## the sample project, on the running local stack
 	python3 scripts/demo.py
 

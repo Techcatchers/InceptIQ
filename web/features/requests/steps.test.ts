@@ -43,10 +43,10 @@ describe("a Timeline step", () => {
   it("says why a step stopped, what failed, and what the reader can do", () => {
     const sim = failedSim();
     expect(stopWords(sim, { admin: true, owner: "Sofia Lindqvist", stoppedBy: null })).toBe(
-      "Stopped: the model service refused INCEPTIQ's sign-in, so its last 3 calls failed. Check the model credentials, then Try again.",
+      "Stopped: the model service refused InceptIQ's sign-in, so its last 3 calls failed. Check the model credentials, then Try again.",
     );
     expect(stopWords(sim, { admin: false, owner: "Sofia Lindqvist", stoppedBy: null })).toBe(
-      "Stopped: the model service refused INCEPTIQ's sign-in, so its last 3 calls failed. Sofia Lindqvist, who raised it, can try again from the stage bar.",
+      "Stopped: the model service refused InceptIQ's sign-in, so its last 3 calls failed. Sofia Lindqvist, who raised it, can try again from the stage bar.",
     );
     const timeout = { ...sim, error_kind: "Timeout", models: must(sim.models).slice(1, 2) };
     expect(stopWords(timeout, { admin: true, owner: null, stoppedBy: null })).toBe(
@@ -104,7 +104,7 @@ describe("a Timeline step", () => {
 
   it("puts every error kind in plain words, an unknown one with its underscores spaced", () => {
     expect(kindWords("RateLimitError")).toBe("the model service was busy");
-    expect(kindWords("APIConnectionError")).toBe("INCEPTIQ couldn't reach the model service");
+    expect(kindWords("APIConnectionError")).toBe("InceptIQ couldn't reach the model service");
     expect(kindWords("runs_failed")).toBe("neither run finished");
     expect(kindWords("sandbox_down")).toBe("sandbox down");
   });

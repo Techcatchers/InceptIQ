@@ -45,7 +45,7 @@ describe("ProjectHeadline", () => {
       screen.getByRole("textbox", { name: "Describe a change in Comp plan FY27" }),
     ).toBeVisible();
     await waitFor(() => {
-      expect(document.title).toBe("Comp plan FY27 · Home · INCEPTIQ");
+      expect(document.title).toBe("Comp plan FY27 · Home · InceptIQ");
     });
   });
 

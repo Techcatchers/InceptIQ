@@ -8,7 +8,7 @@ const REASONS: Record<string, string> = {
   runs_failed: "None of PROTOLAB's runs finished.",
   no_scenarios: "No scenario held up when it ran, so there's nothing to compare.",
   model_auth:
-    "INCEPTIQ's sign-in to its AI models has expired or was refused, so no model could answer. Whoever runs INCEPTIQ needs to renew it, then run it again.",
+    "InceptIQ's sign-in to its AI models has expired or was refused, so no model could answer. Whoever runs InceptIQ needs to renew it, then run it again.",
   provider_error: "A model didn't answer.",
   execution: "The sandbox couldn't run the code.",
   timeout: "It took too long and was stopped.",

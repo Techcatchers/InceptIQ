@@ -7,7 +7,7 @@
 #   IQ_MODELS=vertex   models.vertex.yaml   Google Cloud (Vertex AI), no API key
 #
 # To use other models, copy a file to models.<name>.yaml and set IQ_MODELS=<name>. Every alias
-# below must be there. Prices are the providers' list prices in dollars per token: INCEPTIQ
+# below must be there. Prices are the providers' list prices in dollars per token: InceptIQ
 # uses them to show what a run cost. There are no silent fallbacks: a missing key stops the
 # app at start, by name.
 model_list:

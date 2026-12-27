@@ -2,7 +2,7 @@
 
 // Disconnect (approved OAuth delta, screen 4): an inline confirmation, not a modal. The card turns into
 // the question and focus moves to it; Cancel sits beside the action, and no button is blue. It says
-// what everyone loses, what stays, and where to revoke at the vendor: INCEPTIQ revokes nothing
+// what everyone loses, what stays, and where to revoke at the vendor: InceptIQ revokes nothing
 // (DisconnectConfirm).
 import { useRouter } from "next/navigation";
 import { useState } from "react";

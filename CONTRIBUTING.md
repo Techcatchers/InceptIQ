@@ -58,4 +58,4 @@ Copy `plugins/jira`, and read [ADR 0001](docs/adr/0001-plugin-sdk-and-registry.m
 
 ## Licence
 
-INCEPTIQ is under the [Apache License 2.0](LICENSE). By contributing, you agree that your contribution is too.
+InceptIQ is under the [Apache License 2.0](LICENSE). By contributing, you agree that your contribution is too.

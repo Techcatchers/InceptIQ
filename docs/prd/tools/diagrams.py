@@ -1,4 +1,4 @@
-# Stdlib SVG generator for the two INCEPTIQ architecture diagrams (light theme, one accent).
+# Stdlib SVG generator for the two InceptIQ architecture diagrams (light theme, one accent).
 # PROTOLAB is drawn as ADR 0012 §12's two runs only: no k = 3 anywhere.
 import sys
 from xml.sax.saxutils import escape
@@ -65,10 +65,10 @@ class SVG:
                f'{defs}<rect width="100%" height="100%" fill="#ffffff"/>{"".join(s.out)}</svg>')
         open(path, "w", encoding="utf-8").write(svg)
 
-COLS, CW = (360, 641, 922), 258  # the INCEPTIQ panel's three columns (high level)
+COLS, CW = (360, 641, 922), 258  # the InceptIQ panel's three columns (high level)
 
 def high_level(path):
-    s = SVG(1600, 1190, "INCEPTIQ · high-level architecture",
+    s = SVG(1600, 1190, "InceptIQ · high-level architecture",
             "Business logic conformance & simulation · a request → LOGIQ → PROTOLAB's two runs → PACTIQ's signed contract")
     # People
     s.panel(40, 100, 240, 820, "People")
@@ -76,8 +76,8 @@ def high_level(path):
     s.box(56, 258, 208, 120, "Departments · people", ["Answer rule questions", "Decide a close call", "Sign the contract"])
     s.box(56, 394, 208, 84, "Developers", ["Contract + conformance"])
     s.box(56, 494, 208, 102, "Admin", ["Connects systems (OAuth)", "Knowledge base"])
-    # INCEPTIQ
-    s.panel(340, 100, 860, 820, "INCEPTIQ", accent=True, note="GCP: Cloud CDN + Cloud Run")
+    # InceptIQ
+    s.panel(340, 100, 860, 820, "InceptIQ", accent=True, note="GCP: Cloud CDN + Cloud Run")
     s.box(360, 140, 820, 116, "Web · Next.js")
     s.chips(372, 178, 796, ["Home · Requests", "CR page: Impact · Simulate · Contract · Timeline", "For you · notices",
                             "Integrations store", "Knowledge base (admins)", "Business profile · people"])
@@ -113,7 +113,7 @@ def high_level(path):
         bw = s.badge(1290, y + 28, b)
         if detail: s.text(1290 + bw + 8, y + 43, detail, 12, MUTED)
     s.text(1276, 760, "Systems of record are read-only", 12, MUTED)
-    s.text(1276, 778, "INCEPTIQ never writes to them", 12, MUTED)
+    s.text(1276, 778, "InceptIQ never writes to them", 12, MUTED)
     # Arrows: people, the request path, the stages
     s.arrow([(280, 198), (360, 198)], both=True); s.step(310, 198, 1)
     s.text(310, 178, "ask", 12, MUTED, anchor="middle")
@@ -160,7 +160,7 @@ def high_level(path):
     s.save(path)
 
 def low_level(path):
-    s = SVG(1800, 1620, "INCEPTIQ · low-level architecture",
+    s = SVG(1800, 1620, "InceptIQ · low-level architecture",
             "Components, facades and the flow: request → event → job → LOGIQ → PROTOLAB's two runs → PACTIQ's contract")
     # Row 1: web
     s.panel(40, 100, 1720, 150, "web/ · Next.js · React · HeroUI")

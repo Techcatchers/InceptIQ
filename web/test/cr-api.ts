@@ -363,7 +363,7 @@ const ROUTES: Route[] = [
     "POST",
     /^\/api\/projects\/[^/]+\/crs$/,
     (w) => {
-      if (w.failCreate) return problem(503, "INCEPTIQ didn't respond.");
+      if (w.failCreate) return problem(503, "InceptIQ didn't respond.");
       w.stage = "running";
       return { status: 202, body: { id: CR_ID, status: "received" } };
     },

@@ -51,17 +51,17 @@ function addressRefused(code: string | null, f: DbForm): Refusal {
         "This host is on a private network",
         [
           host,
-          " points to a private address. INCEPTIQ connects to a private network only when its operator allow-lists it. Use the address the database is reached at from outside, or ask your INCEPTIQ operator to allow-list its network.",
+          " points to a private address. InceptIQ connects to a private network only when its operator allow-lists it. Use the address the database is reached at from outside, or ask your InceptIQ operator to allow-list its network.",
           SAVED,
         ],
         ["host"],
       );
     case "own_service":
       return banner(
-        "This is one of INCEPTIQ's own services",
+        "This is one of InceptIQ's own services",
         [
           { code: `${f.host}:${f.port}` },
-          " is where INCEPTIQ keeps its own data, so it's refused. Connect your business's database instead.",
+          " is where InceptIQ keeps its own data, so it's refused. Connect your business's database instead.",
           SAVED,
         ],
         ["host", "port"],
@@ -80,16 +80,16 @@ function addressRefused(code: string | null, f: DbForm): Refusal {
     case "tls_off":
       return banner("Off is only for allow-listed networks", [
         host,
-        " isn't on a network INCEPTIQ's operator allow-listed, so the connection must be encrypted. Choose Verify, or Require.",
+        " isn't on a network InceptIQ's operator allow-listed, so the connection must be encrypted. Choose Verify, or Require.",
         SAVED,
       ]);
     default:
       // loopback, metadata, link_local, unspecified, multicast, reserved, and any code added later.
       return banner(
-        "INCEPTIQ won't connect to this address",
+        "InceptIQ won't connect to this address",
         [
           host,
-          " points to an address INCEPTIQ never connects to: its own machine, a link-local address or the cloud's metadata server.",
+          " points to an address InceptIQ never connects to: its own machine, a link-local address or the cloud's metadata server.",
           ...ADDRESS_ANYWHERE,
         ],
         ["host"],
@@ -159,7 +159,7 @@ export function refusalCopy(problem: Problem, f: DbForm): Refusal {
         ...banner(
           "This user can change data, so nothing was saved",
           [
-            "INCEPTIQ connects only as a user that can read. ",
+            "InceptIQ connects only as a user that can read. ",
             { code: f.user },
             " holds these privileges on ",
             { code: f.database },
@@ -182,11 +182,11 @@ export function refusalCopy(problem: Problem, f: DbForm): Refusal {
       );
     case "unreachable":
       return banner(
-        "INCEPTIQ couldn't reach the database",
+        "InceptIQ couldn't reach the database",
         [
           "Nothing answered at ",
           { code: `${f.host}:${f.port}` },
-          " within 5 seconds. Check the host and port, that the database accepts connections from outside its network, and that its firewall lets INCEPTIQ in; your INCEPTIQ operator can tell you the address it connects from.",
+          " within 5 seconds. Check the host and port, that the database accepts connections from outside its network, and that its firewall lets InceptIQ in; your InceptIQ operator can tell you the address it connects from.",
           SAVED,
         ],
         ["host", "port"],
@@ -230,7 +230,7 @@ export function healthCopy(
         { code: user },
         " could change data in ",
         { code: database },
-        ", so INCEPTIQ stopped using it: a stored user that can write is refused. Remove these privileges, or enter a read-only user. Until then, simulations use generated records.",
+        ", so InceptIQ stopped using it: a stored user that can write is refused. Remove these privileges, or enter a read-only user. Until then, simulations use generated records.",
       ],
       privileges: true,
     };
@@ -247,10 +247,10 @@ export function healthCopy(
         : code === "tls_failed"
           ? [`The encrypted connection failed at the ${at} check.`]
           : code === "address_refused"
-            ? ["The host now points to an address INCEPTIQ won't connect to."]
+            ? ["The host now points to an address InceptIQ won't connect to."]
             : [`The database stopped answering at the ${at} check.`];
   return {
-    title: "INCEPTIQ can't read the database",
+    title: "InceptIQ can't read the database",
     body: [
       ...why,
       " Until then, simulations in ",
@@ -264,10 +264,10 @@ export function healthCopy(
 /** A save that failed without a refusal, in fixed words by its status: never the server's text. */
 export function failureCopy(error: unknown): string {
   if (error instanceof ZodError) {
-    return "INCEPTIQ didn't understand the answer. Reload the page to see whether the details were saved.";
+    return "InceptIQ didn't understand the answer. Reload the page to see whether the details were saved.";
   }
   if (!(error instanceof ApiError)) {
-    return "INCEPTIQ couldn't be reached. Check your connection and try again; nothing was saved.";
+    return "InceptIQ couldn't be reached. Check your connection and try again; nothing was saved.";
   }
   switch (error.status) {
     case 404:

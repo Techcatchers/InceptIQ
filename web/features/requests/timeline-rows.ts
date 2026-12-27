@@ -32,7 +32,7 @@ export type TimelineRow =
 
 /** How close one person's messages are to fold into one row. */
 const BURST_MS = 60_000;
-/** Stages where INCEPTIQ itself works; any other stage's work is a step running inside it. */
+/** Stages where InceptIQ itself works; any other stage's work is a step running inside it. */
 const WORK = new Set(["received", "understanding", "ready_to_explore", "exploring"]);
 
 const time = (iso: string) => new Date(iso).getTime();

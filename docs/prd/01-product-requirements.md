@@ -16,14 +16,14 @@ A change to a business rule usually goes wrong in three ways:
 | Finance | "Was a customer credit applied?" | The ledger |
 | Compensation | "Which policy applied?" | The plan's rules |
 
-What is missing is one shared version of the rule that everyone can see working before it goes live. INCEPTIQ is that. Commission is only the example: it works for any rule it can read in code or in a planning formula.
+What is missing is one shared version of the rule that everyone can see working before it goes live. InceptIQ is that. Commission is only the example: it works for any rule it can read in code or in a planning formula.
 
 ## 2. Principles
 
 1. **Ask before building.** What is unclear is settled with the business before a developer sees the change, and nothing is asked twice.
 2. **No model states a figure.** Every number comes from code that ran.
 3. **Impact and risk are worked out and explained,** not guessed.
-4. **INCEPTIQ never changes the systems it reads.** It suggests changes, and people make them.
+4. **InceptIQ never changes the systems it reads.** It suggests changes, and people make them.
 5. **Measure it.** The agents have evals with baselines ([08](08-evals.md)).
 
 ## 3. Who uses it

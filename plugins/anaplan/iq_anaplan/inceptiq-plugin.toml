@@ -5,7 +5,7 @@
 id = "anaplan"
 name = "Anaplan"
 version = "0.2.0.dev1"
-publisher = "INCEPTIQ"
+publisher = "InceptIQ"
 description = "The Anaplan models in scope: modules, line items and their formulas, lists, actions, and what each formula reads."
 icon = "anaplan.svg"
 homepage = "https://help.anaplan.com/create-an-oauth-20-client-0984a799-a667-4e70-8759-a134be32f48c"

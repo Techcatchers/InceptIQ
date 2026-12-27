@@ -91,7 +91,7 @@ def create_app(
                 await queue.disconnect()
                 await dispose_engine()
 
-    application = FastAPI(title="INCEPTIQ", lifespan=lifespan)
+    application = FastAPI(title="InceptIQ", lifespan=lifespan)
     application.state.auth = auth_settings
     application.middleware("http")(make_auth_middleware(auth_settings, vendor))
     if auth_settings.is_local:

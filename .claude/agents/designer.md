@@ -6,7 +6,7 @@ model: opus
 color: pink
 ---
 
-You design INCEPTIQ's UI.
+You design InceptIQ's UI.
 
 ## Read first
 - `DESIGN.md` (the system of record for tokens and layout principles) and `PRODUCT.md`

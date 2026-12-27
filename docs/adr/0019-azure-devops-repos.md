@@ -20,7 +20,7 @@ GitHub was the only code host. Azure DevOps signs in through Microsoft Entra, an
 |---|---|---|
 | Renewal | Refreshed on use | By hand, when it expires |
 | When access ends | The connection asks to be reconnected | The next check fails and asks for a new token |
-| Scope | Read-only by the grant | Can't be checked. INCEPTIQ only reads, but a broader token is accepted. |
+| Scope | Read-only by the grant | Can't be checked. InceptIQ only reads, but a broader token is accepted. |
 
 ### 2. The reference is `org/project/repo`
 
@@ -50,7 +50,7 @@ Azure DevOps has no CODEOWNERS file, so none is read. Impact shows recent author
 
 ### 11. On the screen
 
-The connect step offers Microsoft sign-in, with a quiet link to use a token. The token's page says who set it, and offers to paste a new one or to move to Microsoft sign-in. Refusals are worded by INCEPTIQ, never copied from the service.
+The connect step offers Microsoft sign-in, with a quiet link to use a token. The token's page says who set it, and offers to paste a new one or to move to Microsoft sign-in. Refusals are worded by InceptIQ, never copied from the service.
 
 ## Rejected
 
@@ -65,4 +65,4 @@ The connect step offers Microsoft sign-in, with a quiet link to use a token. The
 
 - A second code host with no change to exploration, simulation or checks.
 - A reference is not always `owner/name`: the core treats it as opaque text.
-- The Entra app's secret expires and has to be renewed by whoever runs INCEPTIQ.
+- The Entra app's secret expires and has to be renewed by whoever runs InceptIQ.

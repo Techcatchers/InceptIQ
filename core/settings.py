@@ -138,7 +138,7 @@ class Settings(BaseSettings):
     """``IQ_DB_ALLOWED_NETWORKS``: CIDRs, comma-separated, where a database an admin
     connects may be although it isn't globally routable (ADR 0013 §4); empty by
     default. Boot fails when it is malformed, overlaps link-local or a metadata
-    address, or lists loopback outside ``ENVIRONMENT=development``. INCEPTIQ's own
+    address, or lists loopback outside ``ENVIRONMENT=development``. InceptIQ's own
     services stay refused inside it."""
 
     # A field validator, not a model one: a model error would print every input,
@@ -174,7 +174,7 @@ class Settings(BaseSettings):
     @property
     def guard(self) -> Guard:
         """The network guard for a database host an admin types (ADR 0013 §4): the
-        allow-list, and INCEPTIQ's own services (the database, Redis and the sandbox),
+        allow-list, and InceptIQ's own services (the database, Redis and the sandbox),
         always refused by address and port."""
         own = (self.database_url, self.redis_url, self.sandbox_url)
         return Guard(self.db_allowed_networks, tuple(url for url in own if url))

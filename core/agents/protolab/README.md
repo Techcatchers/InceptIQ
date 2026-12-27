@@ -1,6 +1,6 @@
 # PROTOLAB
 
-**Purpose:** simulate a change request from the logic INCEPTIQ already syncs (ADR 0012 §3). PROTOLAB writes a **frame** (what a record is, the outputs, every parameter with its source, sample records, the scenarios, any proposed structure) and then **two independent derivations** of each system's as-is and to-be logic as small Python programs. The sandbox runs them; code compares the runs cell by cell. PROTOLAB never states a figure: every result is a sandbox output (`AGENTS.md` rule 3).
+**Purpose:** simulate a change request from the logic InceptIQ already syncs (ADR 0012 §3). PROTOLAB writes a **frame** (what a record is, the outputs, every parameter with its source, sample records, the scenarios, any proposed structure) and then **two independent derivations** of each system's as-is and to-be logic as small Python programs. The sandbox runs them; code compares the runs cell by cell. PROTOLAB never states a figure: every result is a sandbox output (`AGENTS.md` rule 3).
 
 | | |
 |---|---|
