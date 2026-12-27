@@ -126,7 +126,7 @@ The settings are in 06 §5. In the browser:
 
 ## 10. Logging
 
-`lib/log.ts` only; `no-console` is an error. It sends the error with the page's path, never its query. The API doesn't collect them yet (16 §6).
+`lib/log.ts` only; `no-console` is an error. It sends the error's class, the page and the place in our scripts, never the message, which can quote someone's data (16 §6).
 
 ## 11. Before a pull request
 

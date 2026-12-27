@@ -16,6 +16,7 @@ from core.api.auth.gate import make_auth_middleware
 from core.api.auth.router import make_auth_router
 from core.api.auth.vendor import VendorAuth
 from core.api.business_users import router as business_users_router
+from core.api.client_logs import make_client_logs_router
 from core.api.connect import router as connect_router
 from core.api.contracts import router as contracts_router
 from core.api.cr_control import router as cr_control_router
@@ -108,6 +109,7 @@ def create_app(
     application.middleware("http")(log_requests)  # added last, so it runs first
     for router in (
         make_auth_router(auth_settings, vendor),
+        make_client_logs_router(),
         profile_router,
         business_users_router,
         integrations_router,

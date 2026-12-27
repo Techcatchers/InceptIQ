@@ -34,10 +34,12 @@ ANY_ROLE_POSTS = re.compile(
     r"|^/api/questions/[^/]+/(answers|assign|department|resolution)$"
     r"|^/api/crs/[^/]+/(contract/signatures|messages)$"
     r"|^/api/notices/(seen|\d+/(dismiss|restore))$"
+    r"|^/api/client-logs$"
 )
-"""POSTs any signed-in role may make. Three change no data: asking an admin to
-reconnect, Simulate's stateless what-if (Finance runs it as a viewer), and Try your
-own (ADR 0012 §9: any project member; nothing stored). The rest are authorized by the
+"""POSTs any signed-in role may make. Four change no data: asking an admin to
+reconnect, Simulate's stateless what-if (Finance runs it as a viewer), Try your own
+(ADR 0012 §9: any project member; nothing stored), and reporting an error in one's
+browser (PRD 16 §6). The rest are authorized by the
 business, not the app role: answering, assigning and signing what
 one's department is asked (``may_answer``, ``assign_to``, ``open_to``), and the
 requester's own routes on their CR (the department ask, a reply, settling a dispute;
