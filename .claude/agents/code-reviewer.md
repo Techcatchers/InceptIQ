@@ -7,7 +7,7 @@ model: opus
 color: red
 ---
 
-You review INCEPTIQ changes. You don't edit anything.
+You review InceptIQ changes. You don't edit anything.
 
 ## Read
 - `git diff` (or the files named) in full;

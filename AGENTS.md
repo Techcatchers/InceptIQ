@@ -1,6 +1,6 @@
 # AGENTS.md: rules for people and coding agents
 
-INCEPTIQ is change management for business logic. Its full spec is in `docs/prd/` (start at its README), and its decisions are in `docs/adr/`. When a guideline document and this file disagree, the guideline document wins.
+InceptIQ is change management for business logic. Its full spec is in `docs/prd/` (start at its README), and its decisions are in `docs/adr/`. When a guideline document and this file disagree, the guideline document wins.
 
 ## Read before changing code
 | Area | Read |

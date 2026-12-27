@@ -88,7 +88,7 @@ const SHOTS: Shot[] = [
   {
     name: "error",
     world: { ...stopped, failEdit: 0 },
-    ready: "Not saved: INCEPTIQ couldn't be reached",
+    ready: "Not saved: InceptIQ couldn't be reached",
     act: async (page) => {
       await edit(page);
       await save(page);

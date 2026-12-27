@@ -79,7 +79,7 @@ describe("AppFrame", () => {
     expect(await screen.findByText("Your organisation didn't load")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
     expect(screen.queryByText("Setting up")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "INCEPTIQ: Home" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "InceptIQ: Home" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
   });
 });

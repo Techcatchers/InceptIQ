@@ -137,7 +137,7 @@ export function ConnectionView(props: Props) {
       )}
       {updated && !stale && (
         <Banner tone="success" title="Repository access changed on GitHub">
-          <p>INCEPTIQ re-checked it just now: below is what the sign-in can read today.</p>
+          <p>InceptIQ re-checked it just now: below is what the sign-in can read today.</p>
         </Banner>
       )}
       {failingBanner(props, { people, admins, edit, editToken: token.edit })}

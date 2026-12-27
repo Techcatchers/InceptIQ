@@ -7,7 +7,7 @@ still verifies the name the admin typed.
 
 - **Always refused:** unspecified, multicast, reserved and link-local addresses (the
   metadata server included) and ``fd00:ec2::254``, in any IPv4-mapped, 6to4 or NAT64
-  form; and **INCEPTIQ's own services** by address and port (``DATABASE_URL``,
+  form; and **InceptIQ's own services** by address and port (``DATABASE_URL``,
   ``REDIS_URL``, the sandbox's URL), re-resolved at each check, even inside an
   allow-listed network.
 - **Refused unless allow-listed:** loopback and any other address that isn't globally
@@ -183,7 +183,7 @@ class Guard:
 
     allowed: tuple[Network, ...]
     own: tuple[str, ...]
-    """URLs of INCEPTIQ's own services, re-resolved at each check."""
+    """URLs of InceptIQ's own services, re-resolved at each check."""
 
     def allow_listed(self, address: str) -> bool:
         ip = normalise(ipaddress.ip_address(address))

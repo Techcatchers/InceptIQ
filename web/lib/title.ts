@@ -2,13 +2,13 @@
 
 // The browser tab's title, set from the client: a static export can't give each project its own
 // metadata. Home and the project-scoped pages lead with the project ("Comp plan FY27 · Home ·
-// INCEPTIQ"); with no parts the route's static title stands. Next streams a route's metadata after the
+// InceptIQ"); with no parts the route's static title stands. Next streams a route's metadata after the
 // page mounts, so a later title from the route is noted and replaced while mounted, and put back on
 // unmount, unless something else has set the title since.
 import { useEffect } from "react";
 
 export function useDocumentTitle(parts: string[] | null): void {
-  const title = parts ? [...parts, "INCEPTIQ"].join(" · ") : null;
+  const title = parts ? [...parts, "InceptIQ"].join(" · ") : null;
   useEffect(() => {
     if (!title) return undefined;
     let route = document.title;

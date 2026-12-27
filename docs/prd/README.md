@@ -1,6 +1,6 @@
-# INCEPTIQ product spec
+# InceptIQ product spec
 
-INCEPTIQ is a rule book for a business's logic: the rules that live in its code, databases, planning models and people's heads. When someone wants to change a rule, INCEPTIQ:
+InceptIQ is a rulebook for a business's logic: the rules that live in its code, databases, planning models and people's heads. When someone wants to change a rule, InceptIQ:
 1. works out what is unclear, and asks the right people only what it can't find out itself;
 2. finds where the change lands in the systems the business already runs;
 3. rates the risk, and brings in the departments it affects;
@@ -13,7 +13,7 @@ Three agents do the work:
 - **PROTOLAB** simulates the change and suggests what to change where.
 - **PACTIQ** builds the contract, rates the risk, collects the signatures and runs the checks. It is plain code, with no model.
 
-**New here?** Read [How INCEPTIQ works](../how-it-works.md) first.
+**New here?** Read [How InceptIQ works](../how-it-works.md) first.
 
 ## Documents
 
@@ -53,7 +53,7 @@ There is no 09 or 10. The numbers stay as they are because the code points at th
 
 ## Glossary
 
-- **Change request (CR):** a request to change a business rule, typed in INCEPTIQ or read from Jira.
+- **Change request (CR):** a request to change a business rule, typed in InceptIQ or read from Jira.
 - **Requirement card:** LOGIQ's structured reading of a request.
 - **Decision:** a confirmed answer, with a key, a scope and an optional end date.
 - **Impact set:** the files and formulas a change touches.

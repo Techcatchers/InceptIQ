@@ -150,7 +150,7 @@ async def test_the_list_filters_and_pages(api: Api, db: Sessions) -> None:
     assert row["reuses"] == 1
     assert row["project"] == {"id": s.project, "name": "Comp"}
     assert row["by"]["display_name"]
-    assert first["items"][0]["project"] is None  # CR-0991 is from before INCEPTIQ
+    assert first["items"][0]["project"] is None  # CR-0991 is from before InceptIQ
     statuses = {"status": ["superseded", "stated"]}
     picked = (await s.http.get(URL, params=statuses, headers=s.ada)).json()
     assert {d["id"] for d in picked["items"]} == {"D-0302", "D-0303"}

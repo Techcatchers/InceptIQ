@@ -86,7 +86,7 @@ class ConnectionOut(BaseModel):
     each with its ref (already in ``scope``), name and only the ``SHOWN`` attrs."""
     resources_at: AwareDatetime | None
     created_by: str
-    """The INCEPTIQ login that connected it."""
+    """The InceptIQ login that connected it."""
     created_at: AwareDatetime
     tenant: str | None
     """The account or tenant the user signed in to, when the system has one; admins

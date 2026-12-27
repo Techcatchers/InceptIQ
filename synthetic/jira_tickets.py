@@ -1,10 +1,10 @@
 """The sample company's tickets, for a Jira site of your own (ADR 0011 §10; PRD 07 §1),
-created **by hand**: INCEPTIQ never writes to Jira.
+created **by hand**: InceptIQ never writes to Jira.
 Standard library only.
 
 ``python -m synthetic.jira_tickets`` prints the checklist in creation order. The site
 assigns the keys (``REQ-1``, ``DISP-1``…: projects ``REQ`` and ``DISP``, so a Jira key
-never looks like INCEPTIQ's own CR IDs); each ticket's PRD name leads its summary, so
+never looks like InceptIQ's own CR IDs); each ticket's PRD name leads its summary, so
 the story still reads CR-1042. Every person is an env user mapped in Business profile
 (their account ID under ``identities``), so a reporter maps to an owner. All of it is
 synthetic: no real company, person or deal.

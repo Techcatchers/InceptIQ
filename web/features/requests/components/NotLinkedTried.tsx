@@ -1,6 +1,6 @@
 "use client";
 
-// What INCEPTIQ tried when it couldn't link a request (the approved impact-areas design):
+// What InceptIQ tried when it couldn't link a request (the approved impact-areas design):
 // ruled definition rows (stacked under a 30rem card): the repos it searched, the request's words, the
 // code's words the Linker kept, and each area LOGIQ looked at, with its state and Show the code, as
 // an area row. The code opens under the rows, inside the same card.

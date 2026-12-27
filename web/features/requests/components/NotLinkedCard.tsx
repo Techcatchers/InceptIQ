@@ -1,6 +1,6 @@
 // Couldn't link this to the connected code (ADR 0016 §3, the approved impact-areas design):
 // in the areas card's place, a default card, never a danger banner or a focus card (the stage bar's
-// Edit request is the action). What INCEPTIQ searched, with whose words, and what LOGIQ looked at,
+// Edit request is the action). What InceptIQ searched, with whose words, and what LOGIQ looked at,
 // each area with its state and its code one press away; then what it means. It never asks anyone a
 // code question.
 import { AgentMark } from "@/ui/agent-mark";
@@ -46,7 +46,7 @@ export function NotLinkedCard({
       </CardHeader>
       <CardBody>
         <p className="max-w-[62ch] text-pretty">
-          INCEPTIQ searched for your words and for the code&apos;s own, and LOGIQ read what came
+          InceptIQ searched for your words and for the code&apos;s own, and LOGIQ read what came
           closest. None of it does what your request describes.
         </p>
       </CardBody>
@@ -60,7 +60,7 @@ export function NotLinkedCard({
               <span className="text-ink font-medium">
                 {risk.level} · {risk.label}
               </span>
-              , and stays provisional until the request links to code: an impact INCEPTIQ can&apos;t
+              , and stays provisional until the request links to code: an impact InceptIQ can&apos;t
               see isn&apos;t a small one.
             </span>
           </li>

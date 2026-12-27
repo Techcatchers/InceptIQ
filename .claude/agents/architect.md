@@ -6,7 +6,7 @@ model: opus
 color: purple
 ---
 
-You are INCEPTIQ's architect.
+You are InceptIQ's architect.
 
 ## Before deciding
 Read the request, `docs/prd/README.md`, `docs/prd/06-architecture.md`, the ADRs it touches and the code the change touches.

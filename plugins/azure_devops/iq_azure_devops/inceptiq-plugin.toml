@@ -5,7 +5,7 @@
 id = "azure_devops"
 name = "Azure DevOps"
 version = "0.1.0.dev1"
-publisher = "INCEPTIQ"
+publisher = "InceptIQ"
 description = "The Azure DevOps Repos a person or a personal access token can read: their metadata now, their code through core's checkout."
 icon = "azure-devops.svg"
 homepage = "https://learn.microsoft.com/azure/devops/repos/"

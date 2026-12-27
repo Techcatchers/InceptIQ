@@ -68,7 +68,7 @@ function footer(data: TimelineSteps) {
       <Info aria-hidden="true" className="text-ink-muted mt-0.5 size-3.5 shrink-0" />
       <p className="text-meta text-ink-muted max-w-[72ch] text-pretty">
         Model work counts the time any model was answering, so calls side by side count once. The
-        other <Duration seconds={data.totals.other_seconds} /> was INCEPTIQ&apos;s own work between
+        other <Duration seconds={data.totals.other_seconds} /> was InceptIQ&apos;s own work between
         calls: code checks, the sandbox and the queue.
         {untimed &&
           " Steps whose calls weren't timed one by one count their whole time as model work."}

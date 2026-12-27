@@ -5,7 +5,7 @@
 
 ## Context
 
-A business creates its profile, connects a system such as GitHub, and chooses what INCEPTIQ may read. Real logins must map to people and departments. Systems of record are read-only, and `core/` names no vendor.
+A business creates its profile, connects a system such as GitHub, and chooses what InceptIQ may read. Real logins must map to people and departments. Systems of record are read-only, and `core/` names no vendor.
 
 ## Decision
 

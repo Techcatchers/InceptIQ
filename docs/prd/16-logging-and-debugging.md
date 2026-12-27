@@ -6,7 +6,7 @@
 - **Logs say what happened. Traces say how long it took and what it cost.**
 - **No secrets, and nothing that names a person.** No prompt, reply, request text or record either.
 
-Logs go to standard output: `IQ_LOG_FORMAT=json` for one JSON object per line, or `console` to read them yourself. Your platform collects them. INCEPTIQ sends them nowhere.
+Logs go to standard output: `IQ_LOG_FORMAT=json` for one JSON object per line, or `console` to read them yourself. Your platform collects them. InceptIQ sends them nowhere.
 
 ## 2. What a line has
 

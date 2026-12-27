@@ -26,7 +26,7 @@ People are **business users of a project**, each in one or more of the org's dep
 - Each signature is pinned to the contract's fingerprint. A change to any decision or scenario makes a new version and resets every signature; so does a newly involved department or tag during sign-off.
 
 ## Product Purpose
-INCEPTIQ, *business logic conformance & simulation*, makes intended behaviour explicit before code is built:
+InceptIQ, *business logic conformance & simulation*, makes intended behaviour explicit before code is built:
 1. It exposes ambiguity in a change request.
 2. It simulates the competing interpretations and shows their business impact.
 3. It records the approved decisions, with evidence, in an executable behavior contract that's enforced across systems.
@@ -35,7 +35,7 @@ INCEPTIQ, *business logic conformance & simulation*, makes intended behaviour ex
 
 ## Positioning
 - An intelligence layer, not another agent that answers questions about business data.
-- LLMs answer questions, and comp platforms calculate payouts. INCEPTIQ validates the business logic behind them, across CRM, comp and finance, before go-live, and complements the comp platform.
+- LLMs answer questions, and comp platforms calculate payouts. InceptIQ validates the business logic behind them, across CRM, comp and finance, before go-live, and complements the comp platform.
 
 ## Operating Context
 - **Change requests** arrive as Jira tickets, or through the Home box "What should we change in <project>?".
@@ -51,7 +51,7 @@ INCEPTIQ, *business logic conformance & simulation*, makes intended behaviour ex
 - **Integrations are separate plugins,** grouped by project namespace and listed in the app's store.
 
 ## Brand Commitments
-- **Names:** INCEPTIQ; the agent names LOGIQ, PROTOLAB and PACTIQ.
+- **Names:** InceptIQ; the agent names LOGIQ, PROTOLAB and PACTIQ.
 - **Promise:** "Enter the logic. Explore the possibilities. Return with the truth."
 - **Visual direction:** light, minimal and calm, in the spirit of nextjs.org. One accent; Geist (see DESIGN.md).
 
@@ -64,7 +64,7 @@ INCEPTIQ, *business logic conformance & simulation*, makes intended behaviour ex
 2. **Evidence for every number.** Each figure links to its source or to the engine's computation.
 3. **The business decides; the system proves.** Approvals are explicit, pinned to a version, and enforced by conformance checks.
 4. **Ask once.** Answered decisions are reused until something they relied on changes.
-5. **Read-only.** INCEPTIQ never writes to a system of record.
+5. **Read-only.** InceptIQ never writes to a system of record.
 
 ## Accessibility & Inclusion
 WCAG 2.2 AA: keyboard-complete, visible focus, never colour alone, respect for reduced motion, and zero axe violations in end-to-end tests.

@@ -135,17 +135,17 @@ export const CATALOG: CatalogEntry[] = [
       one: "repo",
       many: "repos",
       what: "code",
-      revoke: "To revoke it there too, remove INCEPTIQ under your GitHub settings, Applications.",
+      revoke: "To revoke it there too, remove InceptIQ under your GitHub settings, Applications.",
       grants: [
-        { icon: Lock, text: "Read-only: INCEPTIQ reads the repos you pick and changes nothing." },
+        { icon: Lock, text: "Read-only: InceptIQ reads the repos you pick and changes nothing." },
         {
           icon: Building2,
-          text: "You'll pick repositories on GitHub. If INCEPTIQ is already installed, choose Configure, then Save.",
+          text: "You'll pick repositories on GitHub. If InceptIQ is already installed, choose Configure, then Save.",
         },
       ],
       account: {
         where: { label: "Installed on", prefix: "on" },
-        unknown: "GitHub didn't say where INCEPTIQ is installed. Sign in again.",
+        unknown: "GitHub didn't say where InceptIQ is installed. Sign in again.",
         wrong: "Wrong account?",
       },
       checklist: "list",
@@ -157,7 +157,7 @@ export const CATALOG: CatalogEntry[] = [
         },
         all: (n) => ({
           title: `All ${String(n)}, and any granted later`,
-          hint: "Follows what GitHub lets INCEPTIQ read.",
+          hint: "Follows what GitHub lets InceptIQ read.",
         }),
       },
       empty: "Sign in again with an account that can read the project's repos.",
@@ -180,9 +180,9 @@ export const CATALOG: CatalogEntry[] = [
       many: "repos",
       what: "code",
       revoke:
-        "To revoke it there too, remove INCEPTIQ under your Microsoft account, Apps, or revoke the token in Azure DevOps.",
+        "To revoke it there too, remove InceptIQ under your Microsoft account, Apps, or revoke the token in Azure DevOps.",
       grants: [
-        { icon: Lock, text: "Read-only: INCEPTIQ reads the repos you pick and changes nothing." },
+        { icon: Lock, text: "Read-only: InceptIQ reads the repos you pick and changes nothing." },
         {
           icon: Building2,
           text: "One sign-in reaches every organization your account can read; you pick the repos next.",
@@ -209,14 +209,14 @@ export const CATALOG: CatalogEntry[] = [
         hint: "Create one under User settings, Personal access tokens, with Code (Read) only.",
       },
       intro: [
-        "For when Microsoft sign-in isn't available. INCEPTIQ reads as the person who made the token, and can't renew it: paste a new one before it expires.",
-        "Read-only: INCEPTIQ reads the repos you pick and changes nothing.",
+        "For when Microsoft sign-in isn't available. InceptIQ reads as the person who made the token, and can't renew it: paste a new one before it expires.",
+        "Read-only: InceptIQ reads the repos you pick and changes nothing.",
       ],
       refused:
         "Azure DevOps refused this token. Check it's for this organization, has Code (Read) and hasn't expired.",
       unknownAccount: "No organization by that name.",
       unreachable: "Azure DevOps didn't answer. Try again.",
-      failed: "If your organization needs an administrator to approve INCEPTIQ,",
+      failed: "If your organization needs an administrator to approve InceptIQ,",
       dead: {
         refused: {
           title: "Azure DevOps refused the token",
@@ -227,7 +227,7 @@ export const CATALOG: CatalogEntry[] = [
           body: "The token wasn't refused. Check again; what was read stays, marked out of date.",
         },
         unknown: {
-          title: "INCEPTIQ can't read Azure DevOps",
+          title: "InceptIQ can't read Azure DevOps",
           body: "The token was refused or Azure DevOps didn't answer. Ask an admin to paste a new token.",
         },
       },
@@ -248,7 +248,7 @@ export const CATALOG: CatalogEntry[] = [
       what: "models",
       revoke: "To revoke it there too, ask your Anaplan administrator.",
       grants: [
-        { icon: Lock, text: "Read-only: INCEPTIQ reads the models you pick and changes nothing." },
+        { icon: Lock, text: "Read-only: InceptIQ reads the models you pick and changes nothing." },
       ],
       account: {
         where: { label: "Tenant", prefix: "tenant" },
@@ -274,11 +274,11 @@ export const CATALOG: CatalogEntry[] = [
       many: "projects",
       what: "issues",
       revoke:
-        "To revoke it there too, remove INCEPTIQ under your Atlassian account settings, Connected apps.",
+        "To revoke it there too, remove InceptIQ under your Atlassian account settings, Connected apps.",
       grants: [
         {
           icon: Lock,
-          text: "Read-only: INCEPTIQ reads the projects you pick and changes nothing.",
+          text: "Read-only: InceptIQ reads the projects you pick and changes nothing.",
         },
       ],
       account: {
@@ -311,7 +311,7 @@ export const CATALOG: CatalogEntry[] = [
       grants: [
         {
           icon: Lock,
-          text: "INCEPTIQ reads the tables' structure now, and rows only when PROTOLAB simulates. It never writes.",
+          text: "InceptIQ reads the tables' structure now, and rows only when PROTOLAB simulates. It never writes.",
         },
         {
           icon: KeyRound,
@@ -326,7 +326,7 @@ export const CATALOG: CatalogEntry[] = [
       checklist: "grouped",
       item: { icon: Table2, name: null, where: "schema" },
       empty:
-        "This user can't read any tables. Grant it SELECT on the tables INCEPTIQ should read, then change the details to test it again.",
+        "This user can't read any tables. Grant it SELECT on the tables InceptIQ should read, then change the details to test it again.",
     },
   },
   {

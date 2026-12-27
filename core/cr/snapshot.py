@@ -139,7 +139,7 @@ def link(row: ExplorationRow | None) -> Link | None:
 
 
 class Tried(_Model):
-    """What INCEPTIQ searched with and looked at (ADR 0016 §3)."""
+    """What InceptIQ searched with and looked at (ADR 0016 §3)."""
 
     query_terms: list[str]
     terms: list[str]

@@ -4,7 +4,7 @@ import { AnswerViewSkeleton } from "@/features/requests/components/AnswerView.sk
 import { InboxPage } from "@/features/requests/components/InboxPage";
 import { Page } from "@/ui/page";
 
-export const metadata: Metadata = { title: "Questions for you · INCEPTIQ" };
+export const metadata: Metadata = { title: "Questions for you · InceptIQ" };
 
 // /inbox/ and /inbox/?q=Q-1042-05: useSearchParams needs a Suspense boundary in a static export.
 export default function Inbox() {

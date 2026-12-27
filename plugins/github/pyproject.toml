@@ -3,7 +3,7 @@
 [project]
 name = "iq-github"
 version = "0.1.0.dev1"
-description = "INCEPTIQ github plugin"
+description = "InceptIQ github plugin"
 requires-python = ">=3.14,<3.15"
 dependencies = ["inceptiq-sdk"]
 

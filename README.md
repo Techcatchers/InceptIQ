@@ -1,6 +1,6 @@
-<h1 align="center">INCEPTIQ</h1>
+<h1 align="center">InceptIQ</h1>
 
-<p align="center"><b>One rule book for all your business logic.</b><br>
+<p align="center"><b>One rulebook for all your business logic.</b><br>
 It brings the rules in your connected systems together. Simulate any change, see what it touches and what it risks,<br>
 and get it signed before anyone builds it.</p>
 
@@ -39,7 +39,7 @@ So *"pay commission on the amended deal amount"* sounds clear, until Sales, Fina
 
 Then people move on. Someone works out a rule in March and leaves. In October a colleague needs the same change, and starts again from nothing.
 
-INCEPTIQ brings those rules together, gets each department's answer and signature on a change before it's built, and keeps the whole story for whoever comes next.
+InceptIQ brings those rules together, gets each department's answer and signature on a change before it's built, and keeps the whole story for whoever comes next.
 
 ## How it works
 
@@ -50,7 +50,7 @@ INCEPTIQ brings those rules together, gets each department's answer and signatur
 3. **Simulate.** PROTOLAB shows today's result beside the new one, on everyday records and the edge cases it found.
 4. **Decide.** Approve the behaviour, add a case of your own, or change an answer. Then it goes round again: more questions if they're needed, and a new simulation.
 5. **Sign.** PACTIQ turns the approved behaviour into a contract: the decisions, the scenarios, the risk and the checks. Every department involved signs it.
-6. **Build.** Developers make the change in your own systems. INCEPTIQ only ever reads from them.
+6. **Build.** Developers make the change in your own systems. InceptIQ only ever reads from them.
 7. **Check.** The new code or planning model is tested against the contract, so you know that what was built is what was signed.
 8. **Learn.** Every question, answer and signature is kept, with who and when. A later request reuses those decisions, and is checked against the contracts already signed.
 
@@ -91,7 +91,7 @@ make demo
 
 `make quickstart` asks which AI models to use, takes your keys, makes random passwords, and starts everything. The first run takes about ten minutes, mostly downloads. `make demo` adds a sample project: an invented company's people, decisions and sales database.
 
-Then open **http://localhost:3000** and sign in as `admin`, with the password the first command printed (it's also in `.env`). Ask for a change, such as *"Pay commission on the amended deal amount"*, and see what INCEPTIQ makes of it and asks back.
+Then open **http://localhost:3000** and sign in as `admin`, with the password the first command printed (it's also in `.env`). Ask for a change, such as *"Pay commission on the amended deal amount"*, and see what InceptIQ makes of it and asks back.
 
 **To see a change simulated,** connect the code or the planning model that holds the rules: a simulation runs your real logic, and the sample has only data. For a quick try, put a copy of [`evals/logiq/fixtures/commission_repo`](evals/logiq/fixtures/commission_repo) (a small, invented commission engine) in a repository of your own, and [connect that](docs/connectors.md).
 
@@ -119,7 +119,7 @@ Databases (Postgres, MySQL, SQLite, BigQuery), Azure DevOps Repos, GitHub, Jira 
 
 <sub>Measured in November 2026 with Claude and Gemini on Google Cloud, on small sets of cases we put together.</sub>
 
-**What it still misses:** when a request is wrong about how things work today, INCEPTIQ catches it in 5 of our 6 cases, short of the 90% we aim for. Every result is in [LOGIQ's](core/agents/logiq/README.md#eval-results) and [PROTOLAB's](core/agents/protolab/README.md#eval-results) notes, and [how we test](docs/prd/08-evals.md) has the method.
+**What it still misses:** when a request is wrong about how things work today, InceptIQ catches it in 5 of our 6 cases, short of the 90% we aim for. Every result is in [LOGIQ's](core/agents/logiq/README.md#eval-results) and [PROTOLAB's](core/agents/protolab/README.md#eval-results) notes, and [how we test](docs/prd/08-evals.md) has the method.
 
 ## Put it on a server
 
@@ -134,7 +134,7 @@ docker compose -f docker-compose.prod.yml up -d --build --wait
 
 ## Status
 
-INCEPTIQ is **pre-1.0**. It works end to end, and interfaces and data formats can still change between versions. The [commit history](https://github.com/Techcatchers/inceptiq/commits/main) is the change log, and a commit you need to act on says so under `Deploy notes:`.
+InceptIQ is **pre-1.0**. It works end to end, and interfaces and data formats can still change between versions. The [commit history](https://github.com/Techcatchers/inceptiq/commits/main) is the change log, and a commit you need to act on says so under `Deploy notes:`.
 
 **Planned, not built yet:**
 - replaying past records, to prove that the simulation of today's logic is right;
@@ -159,7 +159,7 @@ INCEPTIQ is **pre-1.0**. It works end to end, and interfaces and data formats ca
 
 Issues and pull requests are welcome: [fork the repo](https://github.com/Techcatchers/inceptiq/fork) and start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas go in [Discussions](https://github.com/Techcatchers/inceptiq/discussions). Taking part means following the [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
 
-If INCEPTIQ is useful to you, a ⭐ helps other people find it.
+If InceptIQ is useful to you, a ⭐ helps other people find it.
 
 ## Author
 

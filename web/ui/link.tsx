@@ -1,4 +1,4 @@
-// HeroUI's Link as INCEPTIQ's text link: accent, a 1px underline offset 0.2em, deep accent on hover.
+// HeroUI's Link as InceptIQ's text link: accent, a 1px underline offset 0.2em, deep accent on hover.
 // Internal hrefs go through the router (ui/providers.tsx).
 import { LinkRoot } from "@heroui/react";
 import type { ReactNode } from "react";

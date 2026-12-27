@@ -137,7 +137,7 @@ describe("a call's input and output", () => {
       call: "Run 1 · logic, workhorse",
     });
     expect(
-      await within(dialog).findByText(/the model service refused INCEPTIQ's sign-in/),
+      await within(dialog).findByText(/the model service refused InceptIQ's sign-in/),
     ).toBeInTheDocument();
     expect(within(dialog).getByText(/Nothing came back/)).toBeInTheDocument();
   });

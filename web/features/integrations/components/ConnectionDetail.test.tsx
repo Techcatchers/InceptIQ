@@ -141,7 +141,7 @@ describe("The connection", () => {
     });
     at(PAGE);
     renderApp(<IntegrationsPage />, VIEWER);
-    expect(await screen.findByText("INCEPTIQ can't read GitHub")).toBeInTheDocument();
+    expect(await screen.findByText("InceptIQ can't read GitHub")).toBeInTheDocument();
     expect(
       await screen.findByText("Only an admin can reconnect it: Sofia Lindqvist."),
     ).toBeInTheDocument();
@@ -166,7 +166,7 @@ describe("The connection", () => {
       screen.getByRole("heading", { name: "Disconnect GitHub from Commission FY27?" }),
     ).toHaveFocus();
     expect(screen.getByText(/new requests can't read these 2 repos/)).toBeInTheDocument();
-    expect(screen.getByText(/remove INCEPTIQ under your GitHub settings/)).toBeInTheDocument();
+    expect(screen.getByText(/remove InceptIQ under your GitHub settings/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     await user.click(screen.getByRole("button", { name: "Disconnect" }));
     await user.click(screen.getByRole("button", { name: "Disconnect GitHub" }));

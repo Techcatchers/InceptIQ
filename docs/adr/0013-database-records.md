@@ -4,7 +4,7 @@
 
 ## Context
 
-A simulation is only convincing on the business's own records, and those are usually in a database. Connecting one has two risks. INCEPTIQ must never be able to change it. And an address an admin types could point at INCEPTIQ's own services, or at a cloud provider's metadata server.
+A simulation is only convincing on the business's own records, and those are usually in a database. Connecting one has two risks. InceptIQ must never be able to change it. And an address an admin types could point at InceptIQ's own services, or at a cloud provider's metadata server.
 
 ## Decision
 
@@ -36,7 +36,7 @@ The form shows a script that makes a read-only role.
 ### 4. Any host, safely
 
 `core/integrations/netguard.py` checks every address a name resolves to, then the plugin connects to exactly the address that was checked, so a name can't change in between. TLS still verifies the name.
-- **Always refused:** loopback, link-local (the metadata server), multicast and reserved addresses in every form, and INCEPTIQ's own services.
+- **Always refused:** loopback, link-local (the metadata server), multicast and reserved addresses in every form, and InceptIQ's own services.
 - **Private addresses are refused** unless `IQ_DB_ALLOWED_NETWORKS` lists them. A bad list stops the boot.
 - **TLS:** `verify` by default; `require` is encrypted but shows a warning; `off` only inside an allowed network. There is no "prefer", which would downgrade silently.
 
@@ -100,5 +100,5 @@ The `dbs` Compose profile starts a MySQL server and `demo-erpdb`, a MariaDB with
 
 ## Consequences
 
-- In the cloud, a customer's firewall needs INCEPTIQ's outgoing address.
+- In the cloud, a customer's firewall needs InceptIQ's outgoing address.
 - One database per project, with no connection pool.

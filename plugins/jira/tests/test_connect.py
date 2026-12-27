@@ -194,7 +194,7 @@ async def test_health_fails_when_no_site_grants_us(jira: FakeJira) -> None:
     health = await connection.health()
     assert (health.ok, health.detail) == (
         False,
-        "INCEPTIQ isn't granted on any Jira site",
+        "InceptIQ isn't granted on any Jira site",
     )
 
 

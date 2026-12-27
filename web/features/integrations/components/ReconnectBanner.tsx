@@ -26,7 +26,7 @@ export function ReconnectBanner({ connection: c, project, isAdmin, people }: Pro
   return (
     <Banner
       tone={ended ? "warning" : "danger"}
-      title={ended ? `${name} needs reconnecting` : `INCEPTIQ can't read ${name}`}
+      title={ended ? `${name} needs reconnecting` : `InceptIQ can't read ${name}`}
       actions={
         isAdmin ? (
           <>
@@ -44,7 +44,7 @@ export function ReconnectBanner({ connection: c, project, isAdmin, people }: Pro
     >
       <p>
         {ended
-          ? `${name} ended INCEPTIQ's access, and it couldn't refresh by itself.`
+          ? `${name} ended InceptIQ's access, and it couldn't refresh by itself.`
           : c.health_detail || `${name} stopped answering for this sign-in.`}{" "}
         Requests in {project.name} can&apos;t read {reads.what} until it&apos;s reconnected. Nothing
         is lost: what was already read stays, marked out of date.

@@ -165,15 +165,15 @@ export function connectError(plugin: string, code: string): ConnectErrorCopy {
       };
     case "not_installed":
       return {
-        title: `INCEPTIQ isn't installed where you can reach it`,
-        body: `${name} signed you in, but none of the accounts you can reach has INCEPTIQ installed. Nothing was stored. Start again, and install it when ${name} asks.`,
+        title: `InceptIQ isn't installed where you can reach it`,
+        body: `${name} signed you in, but none of the accounts you can reach has InceptIQ installed. Nothing was stored. Start again, and install it when ${name} asks.`,
         retry: "Start again",
       };
     default:
       // An unknown code isn't echoed: it's text from the URL, and naming it helps nobody here.
       return {
         title: `Connecting ${name} failed`,
-        body: `${name} returned an error INCEPTIQ doesn't recognise. Nothing was stored; try again.`,
+        body: `${name} returned an error InceptIQ doesn't recognise. Nothing was stored; try again.`,
         retry: `Try again on ${name}`,
       };
   }

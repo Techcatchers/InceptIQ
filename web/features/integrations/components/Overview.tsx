@@ -54,7 +54,7 @@ export function Overview({ filter }: { filter: Category | "all" }) {
         meta={
           <>
             What {project ? "it" : "a project"} reads. An integration belongs to the project:
-            everyone in it uses it, and only admins connect or disconnect. INCEPTIQ only reads.
+            everyone in it uses it, and only admins connect or disconnect. InceptIQ only reads.
           </>
         }
       />

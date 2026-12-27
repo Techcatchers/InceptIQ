@@ -106,7 +106,7 @@ async def keys(session: AsyncSession, org_id: uuid.UUID) -> list[str]:
 
 
 async def set_decided_at(session: AsyncSession, decision_id: str, at: datetime) -> None:
-    """Seeding only: a decision recorded before INCEPTIQ keeps its own date."""
+    """Seeding only: a decision recorded before InceptIQ keeps its own date."""
     await session.execute(
         update(DecisionTable)
         .where(DecisionTable.id == decision_id)
@@ -188,7 +188,7 @@ async def deciding_question(
     session: AsyncSession, decision: DecisionRow
 ) -> Holder | None:
     """The question of the decision's own CR on its key, when that CR is stored (a
-    seeded decision names a CR from before INCEPTIQ)."""
+    seeded decision names a CR from before InceptIQ)."""
     if decision.cr_id is None:
         return None
     found = await session.execute(

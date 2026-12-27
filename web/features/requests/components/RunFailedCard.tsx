@@ -31,7 +31,7 @@ export function RunFailedCard({ card, owner, archived }: Props) {
       <CardBody>
         <p className="max-w-[62ch]">
           {card.error_kind === "model_auth"
-            ? "INCEPTIQ's sign-in to its AI models has expired or was refused, so no model could answer. Whoever runs INCEPTIQ needs to renew it."
+            ? "InceptIQ's sign-in to its AI models has expired or was refused, so no model could answer. Whoever runs InceptIQ needs to renew it."
             : `The run stopped (${card.error_kind.replaceAll("_", " ")}).`}{" "}
           Your request is kept as it was, and nothing was sent to anyone.
         </p>

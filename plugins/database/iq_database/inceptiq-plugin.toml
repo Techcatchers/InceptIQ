@@ -6,7 +6,7 @@
 id = "database"
 name = "Database"
 version = "0.2.0.dev1"
-publisher = "INCEPTIQ"
+publisher = "InceptIQ"
 description = "The tables and columns of Postgres, MySQL, SQLite or BigQuery, read without writes; rows are read fresh only when a change is simulated."
 icon = "database.svg"
 homepage = "https://www.postgresql.org/docs/current/predefined-roles.html"
@@ -30,7 +30,7 @@ description = "The engine: MySQL covers MariaDB; BigQuery uses the deployment id
 
 [config_schema.properties.host]
 type = "string"
-description = "The server's host name or address, as reached from INCEPTIQ."
+description = "The server's host name or address, as reached from InceptIQ."
 
 [config_schema.properties.port]
 type = "integer"

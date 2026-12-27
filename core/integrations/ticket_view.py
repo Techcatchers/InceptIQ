@@ -80,7 +80,7 @@ class TicketOut(BaseModel):
     updated: AwareDatetime
     """When it last changed in the system: the order this list is in."""
     synced_at: AwareDatetime
-    """When INCEPTIQ last read it."""
+    """When InceptIQ last read it."""
 
 
 class TicketsOut(BaseModel):

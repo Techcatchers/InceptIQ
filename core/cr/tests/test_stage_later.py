@@ -139,7 +139,7 @@ def test_row_12_when_nothing_in_the_code_linked() -> None:
     assert (sofia.state, sofia.agent, sofia.label, sofia.detail) == (
         "action",
         "LOGIQ",
-        "INCEPTIQ couldn't link this to the connected code",
+        "InceptIQ couldn't link this to the connected code",
         "Say what people should see change: what a customer gets, what a report shows",
     )
     assert sofia.action is not None

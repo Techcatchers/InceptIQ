@@ -41,7 +41,7 @@ function stageMark(row: TimelineRow & { kind: "stage" }) {
       </span>
     );
   return (
-    <span role="img" aria-label="INCEPTIQ working">
+    <span role="img" aria-label="InceptIQ working">
       <AgentMark agent={row.agent} size="sm" />
     </span>
   );

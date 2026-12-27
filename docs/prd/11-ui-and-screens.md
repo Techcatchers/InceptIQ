@@ -57,7 +57,7 @@ An approved CR has **Request a change**, which starts a follow-up (ADR 0015).
 ## 4. Integrations
 
 - Your project's connections, each with its health, account, what it may read and its last sync. Then what else can be connected.
-- **Connecting:** sign in (a database has a form), choose what INCEPTIQ may read, and a health check. Only admins connect.
+- **Connecting:** sign in (a database has a form), choose what InceptIQ may read, and a health check. Only admins connect.
 - **Reconnect needed** shows when a service refused access. Anyone can ask an admin.
 - **Jira** also has the filter for issues that become CRs, and those waiting for an owner.
 - **A database** lists its tables. Admins can open one to see its columns and five sample rows, and mark personal data.

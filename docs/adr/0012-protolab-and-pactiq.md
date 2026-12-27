@@ -4,7 +4,7 @@
 
 ## Context
 
-A business rule change should be seen working on real cases before anyone builds it. A hand-written engine does that for one rule (the commission example, ADR 0004 §6), but a request can be about any rule. PROTOLAB reads the logic INCEPTIQ has already indexed (code functions, planning formulas), and **writes small programs that a sandbox runs**: one for today, one for after the change. Every figure comes from running code.
+A business rule change should be seen working on real cases before anyone builds it. A hand-written engine does that for one rule (the commission example, ADR 0004 §6), but a request can be about any rule. PROTOLAB reads the logic InceptIQ has already indexed (code functions, planning formulas), and **writes small programs that a sandbox runs**: one for today, one for after the change. Every figure comes from running code.
 
 Two things follow. Code written by a model is untrusted, so it needs a sandbox. And two models may read one rule differently, so differences are shown and settled, not hidden.
 

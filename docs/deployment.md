@@ -1,6 +1,6 @@
-# Put INCEPTIQ on a server
+# Put InceptIQ on a server
 
-This guide runs INCEPTIQ on one Linux server with Docker, on your own domain, with automatic HTTPS. The whole app is on that server: the site, the API, the worker, Postgres, Redis and the sandbox. Only ports 80 and 443 are open.
+This guide runs InceptIQ on one Linux server with Docker, on your own domain, with automatic HTTPS. The whole app is on that server: the site, the API, the worker, Postgres, Redis and the sandbox. Only ports 80 and 443 are open.
 
 Two other ways in: to try it on your own machine, use the [README](../README.md#try-it). For Google Cloud with managed services, there's Terraform in [`infra/terraform/gcp`](../infra/terraform/gcp/README.md), which CI validates but nobody has yet applied from this repo.
 

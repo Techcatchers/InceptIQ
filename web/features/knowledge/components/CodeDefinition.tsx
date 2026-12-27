@@ -13,7 +13,7 @@ export function CodeDefinition({ entry }: { entry: KbEntry }) {
       {entry.signature && <MonoBlock label="Signature" text={entry.signature} />}
       <p>{entry.docstring ?? <span className="text-ink-muted">No docstring.</span>}</p>
       <p className="text-meta text-ink-muted">
-        INCEPTIQ keeps no source text in the index.
+        InceptIQ keeps no source text in the index.
         {source.url && where && (
           <>
             {" "}

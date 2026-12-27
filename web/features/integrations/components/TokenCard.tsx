@@ -65,7 +65,7 @@ export function TokenCard({ connection: c, project, isAdmin, edit }: Props) {
       </CardHeader>
       <CardBody>
         <p className="max-w-[62ch]">
-          INCEPTIQ reads {pluginName(c.plugin_id)} as the person who made this {label}. It
+          InceptIQ reads {pluginName(c.plugin_id)} as the person who made this {label}. It
           can&apos;t renew the token or see when it expires: paste a new one before it does
           {signIn ? (
             <>, or sign in with {signInName(c.plugin_id)} instead, which refreshes by itself.</>

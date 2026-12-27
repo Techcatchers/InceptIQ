@@ -3,7 +3,7 @@
 [project]
 name = "iq-database"
 version = "0.2.0.dev1"
-description = "INCEPTIQ database plugin"
+description = "InceptIQ database plugin"
 requires-python = ">=3.14,<3.15"
 # The drivers SQLAlchemy loads from the URL the plugin builds (ADR 0013 §1): declared here,
 # never imported by the plugin (import contract "Plugins reach databases through the SDK").
@@ -12,7 +12,7 @@ dependencies = [
     "psycopg[binary]>=3.3.10",
     "pymysql>=1.2",
     # Google's maintained dialect keeps BigQuery behind the SDK's SQLAlchemy facade;
-    # application default credentials avoid storing a service-account key in INCEPTIQ.
+    # application default credentials avoid storing a service-account key in InceptIQ.
     "sqlalchemy-bigquery>=1.19.0,<2",
 ]
 

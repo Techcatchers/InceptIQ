@@ -237,7 +237,7 @@ class ConnectionTable(Base):
     resources: Mapped[list[JsonValue] | None] = mapped_column(JSONB)
     resources_at: Mapped[datetime | None] = _when()
     created_by: Mapped[str] = mapped_column(Text)
-    """The INCEPTIQ login that connected it."""
+    """The InceptIQ login that connected it."""
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

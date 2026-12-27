@@ -1,4 +1,4 @@
-# INCEPTIQ on one server with your own domain: docs/deployment.md has the steps.
+# InceptIQ on one server with your own domain: docs/deployment.md has the steps.
 #
 #   docker compose -f docker-compose.prod.yml up -d --build
 #

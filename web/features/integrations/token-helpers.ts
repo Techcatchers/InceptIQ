@@ -53,7 +53,7 @@ export type TokenField = "account" | "secret";
 /** What a failed save says: inline under a field, or in the form's banner. */
 export type TokenRefusal = { at: TokenField; message: string } | { at: "banner"; message: string };
 
-const OTHER = "INCEPTIQ couldn't save the token. Reload the page and try again; nothing was saved.";
+const OTHER = "InceptIQ couldn't save the token. Reload the page and try again; nothing was saved.";
 
 /** A refused save in the catalog's words: never the server's text. */
 export function tokenRefusal(error: unknown, copy: TokenCopy): TokenRefusal {
@@ -62,7 +62,7 @@ export function tokenRefusal(error: unknown, copy: TokenCopy): TokenRefusal {
     if (error instanceof ApiError) return { at: "banner", message: OTHER };
     return {
       at: "banner",
-      message: "INCEPTIQ couldn't be reached. Check your connection and try again.",
+      message: "InceptIQ couldn't be reached. Check your connection and try again.",
     };
   }
   if (problem.reason === "auth_refused") return { at: "banner", message: copy.refused };

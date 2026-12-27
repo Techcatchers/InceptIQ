@@ -1,4 +1,4 @@
-# The local stack (`make up`): for trying INCEPTIQ and for working on it, on your own machine
+# The local stack (`make up`): for trying InceptIQ and for working on it, on your own machine
 # only. To put it on a server, use docker-compose.prod.yml. Settings come from .env
 # (python3 scripts/setup_env.py). Every port is open to this machine alone.
 # The api and worker share one image (docker/api.Dockerfile) and reload from the bind-mounted source.

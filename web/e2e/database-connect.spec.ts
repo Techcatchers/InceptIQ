@@ -194,7 +194,7 @@ const SHOTS: Shot[] = [
         { User: "erp_app" },
       ],
       ["err-auth", { reason: "auth_refused" }, "The database refused the user or password", {}],
-      ["err-unreachable", { reason: "unreachable" }, "INCEPTIQ couldn't reach the database", {}],
+      ["err-unreachable", { reason: "unreachable" }, "InceptIQ couldn't reach the database", {}],
       ["err-tls", { reason: "tls_failed" }, "The encrypted connection failed", {}],
       [
         "err-private",
@@ -205,7 +205,7 @@ const SHOTS: Shot[] = [
       [
         "err-internal",
         { reason: "address_refused", code: "loopback" },
-        "INCEPTIQ won't connect to this address",
+        "InceptIQ won't connect to this address",
         { Host: "127.0.0.1" },
       ],
       [
@@ -313,7 +313,7 @@ const SHOTS: Shot[] = [
     name: "page-cant-read",
     url: PAGE,
     api: api([CANT_READ]),
-    ready: "INCEPTIQ can't read the database",
+    ready: "InceptIQ can't read the database",
   },
   {
     name: "page-write",

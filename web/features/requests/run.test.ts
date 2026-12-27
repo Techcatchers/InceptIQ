@@ -80,7 +80,7 @@ describe("saving an edit", () => {
       "Not saved: Read-only since approvals were requested",
     );
     expect(saveError(new TypeError("Failed to fetch"), "S")).toBe(
-      "Not saved: INCEPTIQ couldn't be reached. Your text is still here, so try again.",
+      "Not saved: InceptIQ couldn't be reached. Your text is still here, so try again.",
     );
   });
 

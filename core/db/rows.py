@@ -93,7 +93,7 @@ class IntakeRule(Row):
     """How many issues in scope the filter matched when saved (at most 5,000 per
     project)."""
     saved_by: str | None = None
-    """The INCEPTIQ login that saved the filter."""
+    """The InceptIQ login that saved the filter."""
 
 
 class Mark(Row):
@@ -119,7 +119,7 @@ class IntegrationScope(Row):
 
 class SetBy(Row):
     by: str
-    """The INCEPTIQ login."""
+    """The InceptIQ login."""
     at: AwareDatetime
 
 

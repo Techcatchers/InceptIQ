@@ -198,7 +198,7 @@ class DecisionTable(Base):
     org_id: Mapped[uuid.UUID] = _org_id()
     cr_id: Mapped[str | None] = mapped_column(Text)
     """The CR that decided it. No foreign key: a decision outlives its CR, and a seeded
-    one names a CR from before INCEPTIQ (``CR-0991``)."""
+    one names a CR from before InceptIQ (``CR-0991``)."""
     key: Mapped[str] = mapped_column(Text)
     scope: Mapped[dict[str, JsonValue]] = _json()
     value: Mapped[str] = mapped_column(Text)

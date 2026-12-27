@@ -1,6 +1,6 @@
 # 07 · The sample company and the contract
 
-The sample is an invented company that changes how it pays sales commission. **Commission is the example, not the product:** INCEPTIQ works on any rule it can read. Everything here is made up, and generated from one seed, so it is the same each time.
+The sample is an invented company that changes how it pays sales commission. **Commission is the example, not the product:** InceptIQ works on any rule it can read. Everything here is made up, and generated from one seed, so it is the same each time.
 
 ## 1. The company
 

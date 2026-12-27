@@ -3,7 +3,7 @@
 [project]
 name = "iq-jira"
 version = "0.1.0.dev1"
-description = "INCEPTIQ jira plugin"
+description = "InceptIQ jira plugin"
 requires-python = ">=3.14,<3.15"
 dependencies = ["inceptiq-sdk"]
 

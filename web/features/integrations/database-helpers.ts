@@ -206,7 +206,7 @@ export function scriptText(engine: Engine, database: string): string {
       "GRANT USAGE ON SCHEMA public TO iq_reader;",
       "GRANT SELECT ON ALL TABLES IN SCHEMA public TO iq_reader;",
       "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO iq_reader;",
-      "-- Repeat the last three lines for each schema INCEPTIQ should read.",
+      "-- Repeat the last three lines for each schema InceptIQ should read.",
     ].join("\n");
   }
   if (engine === "bigquery") return "";

@@ -1,6 +1,6 @@
 "use client";
 
-// HeroUI's Dropdown (React Aria's MenuTrigger) as INCEPTIQ's menu: the avatar menu and the phone nav. Arrow keys, Home, End and typeahead come from React Aria. Floating shadow (its ring
+// HeroUI's Dropdown (React Aria's MenuTrigger) as InceptIQ's menu: the avatar menu and the phone nav. Arrow keys, Home, End and typeahead come from React Aria. Floating shadow (its ring
 // the edge, no border), md radius (DESIGN.md). An optional header (who's signed in) sits above the items.
 import {
   DropdownItem,

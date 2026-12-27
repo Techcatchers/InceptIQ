@@ -79,7 +79,7 @@ ADR 0016 adds the Linker's areas to this ranking.
 Full fusion finds more lines, but it always names some model, even for a request that touches none. The sets are `evals/plan_search/cases.yaml` and `held_out.yaml`.
 
 - **Embeddings** are one vector per line item in `chunk`, made at sync only for text that changed, through the `embed` alias. A failure fails the sync. `IQ_PLAN_EMBEDDINGS=false` turns them off. There is no vector index: an exact scan is enough below about 10,000 rows.
-- An embedding orders a list. No figure INCEPTIQ reports comes from one.
+- An embedding orders a list. No figure InceptIQ reports comes from one.
 - **Risk facts:** `plan_facts` counts a line item's direct and transitive dependents and the modules they sit in, by walking the links at read time to a depth of 10.
 
 ### 7. The sandbox models

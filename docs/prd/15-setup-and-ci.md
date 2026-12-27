@@ -1,6 +1,6 @@
 # 15 · Setup, CI and versioning
 
-How the repo is put together, the checks every change passes, and how versions move. To run INCEPTIQ, start with the [README](../../README.md); to put it on a server, read [the deployment guide](../deployment.md).
+How the repo is put together, the checks every change passes, and how versions move. To run InceptIQ, start with the [README](../../README.md); to put it on a server, read [the deployment guide](../deployment.md).
 
 ## 1. Get it running
 

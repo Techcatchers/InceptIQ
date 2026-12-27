@@ -153,7 +153,7 @@ describe("every refusal, in our words", () => {
       ["user"],
     ],
     [problem("auth_refused"), "The database refused the user or password", ["user", "password"]],
-    [problem("unreachable"), "INCEPTIQ couldn't reach the database", ["host", "port"]],
+    [problem("unreachable"), "InceptIQ couldn't reach the database", ["host", "port"]],
     [problem("tls_failed"), "The encrypted connection failed", []],
     [
       problem("address_refused", { code: "private" }),
@@ -162,7 +162,7 @@ describe("every refusal, in our words", () => {
     ],
     [
       problem("address_refused", { code: "own_service" }),
-      "This is one of INCEPTIQ's own services",
+      "This is one of InceptIQ's own services",
       ["host", "port"],
     ],
     [problem("address_refused", { code: "unresolved" }), "This host wasn't found", ["host"]],
@@ -170,7 +170,7 @@ describe("every refusal, in our words", () => {
     ...["loopback", "metadata", "link_local", "unspecified", "multicast", "reserved"].map(
       (code): [Problem, string, string[]] => [
         problem("address_refused", { code }),
-        "INCEPTIQ won't connect to this address",
+        "InceptIQ won't connect to this address",
         ["host"],
       ],
     ),

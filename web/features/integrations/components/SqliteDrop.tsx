@@ -15,7 +15,7 @@ const ACCEPT = ".sqlite,.sqlite3,.db,application/vnd.sqlite3,application/x-sqlit
 
 interface Props {
   file: File | null;
-  /** Editing: the file INCEPTIQ keeps now. */
+  /** Editing: the file InceptIQ keeps now. */
   stored: { name: string; size: number } | null;
   onFile: (file: File | null) => void;
   error: Parts | null;
@@ -119,7 +119,7 @@ export function SqliteDrop({ file, stored, onFile, error, disabled, errorRef }: 
         </label>
       </div>
       <p id="db-file-hint" className="text-meta text-ink-muted">
-        Up to 20 MB. INCEPTIQ keeps a copy and reads it in memory; your file isn&apos;t changed.
+        Up to 20 MB. InceptIQ keeps a copy and reads it in memory; your file isn&apos;t changed.
       </p>
       {error && errorLine(error, errorRef)}
     </div>

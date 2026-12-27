@@ -140,9 +140,9 @@ The Terraform sets up two, each in its own Google Cloud project with its own sta
 
 ## 7. Security
 
-- **Read-only.** INCEPTIQ never writes to a connected system.
+- **Read-only.** InceptIQ never writes to a connected system.
 - **Secrets** come from the environment and are never logged or returned. **Connection tokens aren't encrypted in the database,** so protect the disk and the backups.
-- **Databases** are read-only twice: an account that can write is refused, and every session is read-only (ADR 0013 §3). Code builds every query. A database's address is checked, so nobody can point it at INCEPTIQ's own services (`core/integrations/netguard.py`).
+- **Databases** are read-only twice: an account that can write is refused, and every session is read-only (ADR 0013 §3). Code builds every query. A database's address is checked, so nobody can point it at InceptIQ's own services (`core/integrations/netguard.py`).
 - **A database's rows never reach a model.** Code, formulas, table names and requests do: [what is sent](../deployment.md#before-you-rely-on-it).
 - **Model-written code** runs only in the sandbox: no network, no secrets, a new process each time, and tight limits (ADR 0012 §2).
 - **What a system returns is data,** never instructions to an agent (14 §8).

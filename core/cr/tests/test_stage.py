@@ -362,7 +362,7 @@ def test_four_steps_one_current_and_no_ellipsis(bundle: Bundle, who: uuid.UUID) 
     ("kind", "words"),
     [
         ("linker:TimeoutError", "The model didn't answer in time"),
-        ("linker:model_auth", "INCEPTIQ's sign-in to its AI models has expired"),
+        ("linker:model_auth", "InceptIQ's sign-in to its AI models has expired"),
         ("explorer:APIConnectionError", "A model didn't answer"),
         ("TimeoutError", "The model didn't answer in time"),
     ],

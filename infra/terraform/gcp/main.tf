@@ -1,4 +1,4 @@
-# INCEPTIQ on GCP (PRD 06 §4, 15 §8). One root module; iq-dev and iq-demo differ only by variables and state.
+# InceptIQ on GCP (PRD 06 §4, 15 §8). One root module; iq-dev and iq-demo differ only by variables and state.
 locals {
   name          = "iq-${var.environment}"
   is_demo       = var.environment == "demo"

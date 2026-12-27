@@ -310,9 +310,9 @@ async def test_nothing_linked_raises_the_level_and_asks_nobody(
     assert stored is not None
     assert stored.state == "not_linked"
     texts = [e.reason or "" for e in store.events if e.type == "finding"]
-    message = next(t for t in texts if t.startswith("INCEPTIQ couldn't link"))
+    message = next(t for t in texts if t.startswith("InceptIQ couldn't link"))
     assert message == (
-        "INCEPTIQ couldn't link this to the connected code. It searched acme/lyrics"
+        "InceptIQ couldn't link this to the connected code. It searched acme/lyrics"
         " for your words (rename, deal, stages, sales, board) and for the code's"
         " (lyrics), and looked at Finding the lyrics page."
     )

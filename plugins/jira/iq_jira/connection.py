@@ -21,7 +21,7 @@ from iq_jira import mapping, source
 from iq_jira.mapping import KEY, CommentPage, Site
 from iq_jira.source import Source
 
-NO_SITE = "INCEPTIQ isn't granted on any Jira site"
+NO_SITE = "InceptIQ isn't granted on any Jira site"
 SITE_GONE = "site_gone"
 """The ref's site is no longer in the grant: ``service.missing`` reports its projects."""
 

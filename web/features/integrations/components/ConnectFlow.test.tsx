@@ -43,10 +43,10 @@ describe("Connect GitHub", () => {
       expect.stringContaining("Repos for Commission FY27"),
       expect.stringContaining("Connected"),
     ]);
-    expect(screen.getByText(/Read-only: INCEPTIQ reads the repos you pick/)).toBeVisible();
+    expect(screen.getByText(/Read-only: InceptIQ reads the repos you pick/)).toBeVisible();
     // GitHub's install hop is part of signing in, not a step of its own.
     expect(
-      screen.getByText(/You'll pick repositories on GitHub\. If INCEPTIQ is already installed/),
+      screen.getByText(/You'll pick repositories on GitHub\. If InceptIQ is already installed/),
     ).toBeVisible();
     expect(screen.getByText(/sign in with the account the project should read as/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Sign in with GitHub" }));
@@ -258,7 +258,7 @@ describe("Connect GitHub", () => {
     ["denied", "You declined on GitHub", "Try again on GitHub"],
     ["state", "The sign-in couldn't finish", "Start again"],
     ["unverified", "The sign-in couldn't finish", "Start again"],
-    ["not_installed", "INCEPTIQ isn't installed where you can reach it", "Start again"],
+    ["not_installed", "InceptIQ isn't installed where you can reach it", "Start again"],
   ])("explains error=%s and starts again", async (code, title, retry) => {
     at(`${RETURN}&error=${code}`);
     const user = userEvent.setup();
@@ -303,7 +303,7 @@ describe("Connect GitHub — account card variants", () => {
     expect(
       await screen.findByRole("heading", { name: "Connected as sofia-kestrel" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/didn't say where INCEPTIQ is installed/)).toBeInTheDocument();
+    expect(screen.getByText(/didn't say where InceptIQ is installed/)).toBeInTheDocument();
   });
 
   it("shows tenant directly when the new connection sets it (new mapping.py path)", async () => {

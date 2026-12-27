@@ -125,7 +125,7 @@ const manifest = (
   id,
   name,
   version: "1.0.0",
-  publisher: "INCEPTIQ",
+  publisher: "InceptIQ",
   description: `${name}, read-only.`,
   icon: "code",
   homepage: "https://example.com",

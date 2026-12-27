@@ -46,7 +46,7 @@ class KbDecisionRow(Schema):
     at: AwareDatetime
     valid_until: AwareDatetime | None
     cr: str | None
-    """The CR that decided it; a seeded one names a CR from before INCEPTIQ."""
+    """The CR that decided it; a seeded one names a CR from before InceptIQ."""
     project: ProjectRef | None
     """The deciding CR's project; null when that CR isn't stored."""
     reuses: int

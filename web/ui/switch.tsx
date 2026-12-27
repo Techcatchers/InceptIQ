@@ -1,6 +1,6 @@
 "use client";
 
-// HeroUI's Switch (React Aria's) in INCEPTIQ's house style: a
+// HeroUI's Switch (React Aria's) in InceptIQ's house style: a
 // 2rem by 1.125rem track, the card tone with a border-strong ring when off and the accent when on; the knob
 // ink-subtle when off and the card tone when on. When on, a check shows beside the label, so "on" is never
 // colour alone. The label is meta at 500. The knob's slide stops under reduced motion.

@@ -118,7 +118,7 @@ describe("editing the request", () => {
     await user.type(field, EDITED);
     await user.click(screen.getByRole("button", { name: "Save and run" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Not saved: INCEPTIQ couldn't be reached. Your text is still here, so try again.",
+      "Not saved: InceptIQ couldn't be reached. Your text is still here, so try again.",
     );
     expect(field).toHaveValue(EDITED);
     expect(field).toHaveAttribute("aria-invalid", "true");

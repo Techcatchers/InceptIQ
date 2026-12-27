@@ -28,7 +28,7 @@ class DecisionOut(Schema):
     """``D-0143``."""
     value: str
     by: PersonRef | None
-    """Null for a decision recorded before INCEPTIQ (a seeded one)."""
+    """Null for a decision recorded before InceptIQ (a seeded one)."""
     at: AwareDatetime
     reused_from: CrId | None
     """The CR that first decided it, when this CR reuses the decision."""

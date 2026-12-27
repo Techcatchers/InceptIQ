@@ -8,7 +8,7 @@ Reports are read as soon as a maintainer can. Fixes are released on `main` and d
 
 ## Supported versions
 
-INCEPTIQ is pre-1.0. Only the latest version on `main` gets security fixes.
+InceptIQ is pre-1.0. Only the latest version on `main` gets security fixes.
 
 ## Running it safely
 

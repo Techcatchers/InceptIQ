@@ -1,4 +1,4 @@
-// HeroUI's text field parts with INCEPTIQ's house style: a 2.25rem field with a border-strong edge (from
+// HeroUI's text field parts with InceptIQ's house style: a 2.25rem field with a border-strong edge (from
 // tokens.css) and no field shadow. HeroUI's own sizes and colours already come from the tokens (label
 // text-sm in --foreground, help text-xs in --muted, errors in --danger), so only what differs is passed:
 // HeroUI merges a slot's className with its default theme, which drops a size next to a colour.

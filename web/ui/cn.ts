@@ -1,4 +1,4 @@
-// Class merging that knows INCEPTIQ's theme names. HeroUI's `cn` and `tv` merge with Tailwind's default
+// Class merging that knows InceptIQ's theme names. HeroUI's `cn` and `tv` merge with Tailwind's default
 // theme, so they treat `text-title` (a size) and `text-ink` (a colour) as one group and drop the first.
 // Every ui/ component merges with these instead. HeroUI's slot components merge their className a
 // second time with the default theme, so never pass a size and a colour together through one: drop

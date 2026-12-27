@@ -4,10 +4,10 @@ How to connect each system, step by step, is in [the connector guide](../connect
 
 ## 1. Principles
 
-- **Read-only.** INCEPTIQ never writes to a connected system. Each connector asks for the fewest permissions that let it read.
+- **Read-only.** InceptIQ never writes to a connected system. Each connector asks for the fewest permissions that let it read.
 - **Everything says where it came from:** the system, the reference, the version and the time it was read.
 - **No vendor's name in `core/`.** Everything about a vendor is in its plugin.
-- **Only what is needed.** A plugin returns the fields INCEPTIQ uses, and an admin picks which repos, models, projects or tables it may read.
+- **Only what is needed.** A plugin returns the fields InceptIQ uses, and an admin picks which repos, models, projects or tables it may read.
 
 ## 2. Plugins and projects
 

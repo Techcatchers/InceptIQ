@@ -1,10 +1,10 @@
-# 0017 · The Knowledge base: see what INCEPTIQ has stored, and maintain it
+# 0017 · The Knowledge base: see what InceptIQ has stored, and maintain it
 
 **Status:** accepted · **PRD:** 01 FR-5, FR-15, FR-16, FR-19; 02 §6; 05 §1, §2, §5, §6; 11 §1, §7; 13 §4, §7; 16 §3 · **Builds on** ADR 0003, 0005, 0006, 0007, 0010, 0012 to 0016
 
 ## Context
 
-INCEPTIQ stores a lot: the index of each repo and planning model, decisions, signed contracts. An admin needs to see it, judge whether each source was read properly, and clean up. It can hold tens of thousands of entries, so it has to be searched and paged on the server.
+InceptIQ stores a lot: the index of each repo and planning model, decisions, signed contracts. An admin needs to see it, judge whether each source was read properly, and clean up. It can hold tens of thousands of entries, so it has to be searched and paged on the server.
 
 ## Decision
 

@@ -1,6 +1,6 @@
 "use client";
 
-// HeroUI's Button with INCEPTIQ's house style (DESIGN.md button-primary / button-secondary / ghost):
+// HeroUI's Button with InceptIQ's house style (DESIGN.md button-primary / button-secondary / ghost):
 // HeroUI renders its own classes, and these utilities override them. Brand it here, never at call
 // sites. ButtonLink is the same look on a link (React Aria's, so internal hrefs use the router).
 import { Button as HeroButton, buttonVariants, type ButtonProps } from "@heroui/react";

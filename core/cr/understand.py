@@ -225,7 +225,7 @@ def _plural(count: int, one: str, many: str) -> str:
 
 
 NOT_A_CHANGE = (
-    "This isn't a change request, so INCEPTIQ won't act on it. Describe a change to"
+    "This isn't a change request, so InceptIQ won't act on it. Describe a change to"
     " how the business or a system works: what happens today and what should happen."
 )
 """Code's words when LOGIQ reads a request that asks for no change (

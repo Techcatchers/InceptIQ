@@ -1,6 +1,6 @@
 "use client";
 
-// HeroUI's Modal (React Aria's Dialog in a ModalOverlay) in INCEPTIQ's house style:
+// HeroUI's Modal (React Aria's Dialog in a ModalOverlay) in InceptIQ's house style:
 // the card tone, radius lg, the Floating shadow (its ring the edge, no border), over
 // a scrim of ink at 32%. min(36rem, 100% - 2rem) wide; below 40rem a full-screen sheet. `size="sm"` is a confirm (the
 // cr-stage-cta design's Archive and Unarchive): 30rem, a floating card on phones too. The header (a headline title

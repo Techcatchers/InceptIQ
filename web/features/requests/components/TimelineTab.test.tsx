@@ -46,7 +46,7 @@ describe("the Timeline", () => {
     expect(text(screen.getByText("Open for").closest("dl"))).toBe(
       "Open for8 h 29 min8 hours 29 minutesModel work26 min 41 s26 minutes 41 secondsWaiting on people8 h 2 min8 hours 2 minutesEst. model cost$4.46 at list prices",
     );
-    expect(screen.getByText(/INCEPTIQ's own work between calls/)).toBeInTheDocument();
+    expect(screen.getByText(/InceptIQ's own work between calls/)).toBeInTheDocument();
   });
 
   it("says Took once the clock stopped (approved for development), not Open for", async () => {
@@ -87,7 +87,7 @@ describe("the Timeline", () => {
       "PROTOLAB didn't finish · 11 minutes 34 seconds · est. $1.68",
     );
     expect(text(step)).toContain(
-      "Stopped: the model service refused INCEPTIQ's sign-in, so its last 3 calls failed. Check the model credentials, then Try again.",
+      "Stopped: the model service refused InceptIQ's sign-in, so its last 3 calls failed. Check the model credentials, then Try again.",
     );
     expect(screen.getByText("1 reply refused, the run went on")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Show 7 earlier events" })).toBeInTheDocument();

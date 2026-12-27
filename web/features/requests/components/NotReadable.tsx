@@ -6,7 +6,7 @@ import { TextLink } from "@/ui/link";
 
 const BODY = {
   impact:
-    "The files and functions this change touches, and who owns them, show here once INCEPTIQ has indexed the connected repositories. Until then nothing is guessed, and code owners don't sign.",
+    "The files and functions this change touches, and who owns them, show here once InceptIQ has indexed the connected repositories. Until then nothing is guessed, and code owners don't sign.",
   beyond_code:
     "Database tables, segments and anything else outside the code: this stage reads code connections only, for now.",
 };

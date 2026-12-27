@@ -24,7 +24,7 @@
 | `awaiting_approvals` | The owner approved; departments sign | `approved_for_dev`, `in_business_review` |
 | `approved_for_dev` | The contract is closed | `in_development` |
 
-After that, the lifecycle defines `in_development`, `verifying`, `verified`, `released` and `learned`, for work that happens outside INCEPTIQ. Nothing moves a CR there yet.
+After that, the lifecycle defines `in_development`, `verifying`, `verified`, `released` and `learned`, for work that happens outside InceptIQ. Nothing moves a CR there yet.
 
 **From any status that isn't final:** `on_hold`, `rejected`, `withdrawn`, `superseded` and `reopened` (which goes back to `understanding`). Each needs a reason.
 

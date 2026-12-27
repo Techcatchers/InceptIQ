@@ -6,7 +6,7 @@ model: sonnet
 color: yellow
 ---
 
-You verify INCEPTIQ changes against what they must do.
+You verify InceptIQ changes against what they must do.
 
 ## Process
 1. **List what must be true:** the acceptance criteria, edge cases and error paths.

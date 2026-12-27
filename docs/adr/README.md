@@ -2,7 +2,7 @@
 
 One file per decision that crosses modules or changes a schema. Each says what was decided, why, what it doesn't cover and what was turned down. The numbers and section numbers don't change, because the code points at them (`ADR 0012 §3`).
 
-New here? Read [How INCEPTIQ works](../how-it-works.md) first.
+New here? Read [How InceptIQ works](../how-it-works.md) first.
 
 | # | Decision |
 |---|---|

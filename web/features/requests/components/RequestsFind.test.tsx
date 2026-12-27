@@ -60,7 +60,7 @@ function serveList(reply: Reply) {
       const body = await reply(params);
       return body
         ? HttpResponse.json(body)
-        : HttpResponse.json({ detail: "INCEPTIQ didn't respond." }, { status: 503 });
+        : HttpResponse.json({ detail: "InceptIQ didn't respond." }, { status: 503 });
     }),
   );
   return asked;

@@ -1,6 +1,6 @@
 # Connect your systems
 
-INCEPTIQ reads the systems a change would land in, and never writes to them. An admin connects them per project: **Integrations → Connect**, then choose what's in scope.
+InceptIQ reads the systems a change would land in, and never writes to them. An admin connects them per project: **Integrations → Connect**, then choose what's in scope.
 
 | System | What it reads | What it needs first |
 |---|---|---|
@@ -18,7 +18,7 @@ The systems a deployment offers are listed in `IQ_PLUGINS_ENABLED` in `.env`. Th
 
 Create a user that can only read, then enter its details in the app. The connect form offers a script for each database, and a user that can write is refused.
 
-A database on a private network must be allowed first, so nobody can point INCEPTIQ at something internal. List its network in `IQ_DB_ALLOWED_NETWORKS`, such as `10.20.0.0/16`. Databases on public addresses need no entry.
+A database on a private network must be allowed first, so nobody can point InceptIQ at something internal. List its network in `IQ_DB_ALLOWED_NETWORKS`, such as `10.20.0.0/16`. Databases on public addresses need no entry.
 
 ## Azure DevOps Repos
 
