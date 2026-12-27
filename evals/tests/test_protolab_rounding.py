@@ -204,7 +204,7 @@ async def test_a_frame_without_its_rule_misses_the_rounding_gates(
 
 
 def test_the_result_is_found_by_role_when_the_frame_names_it_its_own_way() -> None:
-    """25 Nov: a frame named the margin ``margin_pct`` where the case says
+    """A frame named the margin ``margin_pct`` where the case says
     ``margin_percent``, and every rounding score read 0 on the name alone."""
     rule = {"places": "margin_places", "mode": "margin_mode"}
     own = Frame.model_validate(

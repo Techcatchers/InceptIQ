@@ -221,7 +221,7 @@ def test_an_amount_of_money_is_its_whole_cents_too() -> None:
     run had to multiply by 100, a literal the sandbox lint refuses. A prose amount's
     cents hold as its source, as ``8%`` holds as 0.08; the dollars still do. Only after
     a currency symbol, or beside a currency the frame's money is in, and never in a
-    cited line, which keeps its own units (the 24 Nov review)."""
+    cited line, which keeps its own units."""
     request = "Cap commission at $50,000, or 12.5 EUR; refund -$500 on NET 30 terms."
     sources = Sources(request=request)
 
@@ -253,7 +253,7 @@ def test_an_amount_of_money_is_its_whole_cents_too() -> None:
 
 
 def test_a_figure_is_never_an_options_code() -> None:
-    """The 24 Nov review: PROTOLAB's own questions have numeric option IDs (a guess's
+    """PROTOLAB's own questions have numeric option IDs (a guess's
     "0" to "5", a close call's "1" and "2"), so "1" as a code would let a figure the
     source never states through check 1."""
     sources = Sources(request=REQUEST, options={"Q3": {"0": "0.08", "1": "0.05"}})
@@ -268,7 +268,7 @@ def test_a_figure_is_never_an_options_code() -> None:
 
 
 def test_no_currency_is_assumed_in_what_the_frame_reads() -> None:
-    """24 Nov (CR-1055, CR-1064): the frame's only example was 'USD cents', so it
+    """CR-1055 and CR-1064: the frame's only example was 'USD cents', so it
     declared USD for local currencies and for a model that states none. The frame
     prompt and the money check name no currency, and 'XXX cents' is money."""
     text = prompts.render("protolab", "frame", schema="", max_records="", imports="",

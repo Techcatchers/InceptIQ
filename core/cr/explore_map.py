@@ -256,7 +256,7 @@ def explorer_card(bundle: Bundle, slots: Sequence[SlotRow]) -> Card:
     decided = [(q.key, d.value) for q, d in in_force]
     # A premise question answered (LOGIQ 0.9.0): the request's claim about today was
     # wrong, so its echoes (the understood text, ``change.from``) leave the card; the
-    # requester's answer, in the decisions, says what changes (CR-1062, 23 Nov).
+    # requester's answer, in the decisions, says what changes (CR-1062).
     if any(k == explore_read.PREMISE_KEY for k, _ in decided):
         understood = None
         slots = [s for s in slots if s.slot != "change.from"]

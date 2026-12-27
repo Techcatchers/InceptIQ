@@ -1,6 +1,5 @@
-"""``GET …/projects/{id}/tickets`` (ADR 0011 §5; ADR 0004 §10 row 13, amended 26 Nov
-2026): the composer's Attach picker. The project's synced tickets that aren't a
-request yet, newest change first, with the text a CR made from one would hold; the
+"""``GET …/projects/{id}/tickets`` (ADR 0011 §5; ADR 0004 §10 row 13): the
+composer's Attach picker. The project's synced tickets that aren't a request yet, newest change first, with the text a CR made from one would hold; the
 three states the web words; and editors and admins only.
 
 ``acme`` stands in for a ticket system, as it does in ``test_cr_tickets``.

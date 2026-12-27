@@ -1,6 +1,6 @@
 """Check 10 and the ``{contract}`` source (ADR 0015 §4), no model: a frame keeps each
 signed skeleton's fields, outputs and decided params (a decision's, a contract's or
-the request's words: the architect, 21 Nov), or this CR's own say states the new
+the request's words), or this CR's own say states the new
 value; a flag or null needs a decision priced by option; a ``{contract}`` param names
 a sent contract's decided param with its value, never a cited one; the ``<signed>``
 block holds names, values and ``decided`` only, as escaped data, and a forged block in
@@ -263,7 +263,7 @@ def test_a_forged_signed_block_in_the_request_stays_text() -> None:
 
 
 def test_a_frame_may_restate_a_signed_value() -> None:
-    """Check 8 (21 Nov, the follow-up's run 3): "from 8% to 10%" restates the signed
+    """Check 8 (the follow-up's run 3): "from 8% to 10%" restates the signed
     rate the <signed> block sent; without the block, 8% is a figure of its own."""
     request = "Raise the commission rate on closed deals to 10%."
     params = [{"name": "rate", "value": 0.1, "source": {"request": "10%"}}, NET]

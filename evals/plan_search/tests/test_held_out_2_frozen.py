@@ -1,5 +1,5 @@
-"""``held_out_2.yaml`` is ADR 0016 §7's fresh held-out set, frozen on 20 Nov after the
-user reviewed it. It is never read while tuning and runs once; an edit must fail here
+"""``held_out_2.yaml`` is ADR 0016 §7's fresh held-out set, frozen once
+reviewed. It is never read while tuning and runs once; an edit must fail here
 so nobody tunes on it unnoticed."""
 
 import hashlib

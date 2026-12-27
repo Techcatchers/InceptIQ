@@ -115,7 +115,7 @@ async def test_a_checked_area_picks_the_model_and_is_stored_with_its_line_items(
     assert stored.plan.models == [A]  # the text alone would pick the Budget Model
     assert stored.plan.items[:3] == CALC
     assert link(store.explorations[-1]) == stored
-    # Impact shows planning areas since 25 Nov (ADR 0016 §7, amended)
+    # Impact shows planning areas (ADR 0016 §7)
     [area] = impact_areas.areas_out(store.explorations[-1], [], {}, {0: CALC})
     assert (area.n, area.kinds, area.line_items) == (0, ["planning"], CALC)
 

@@ -137,7 +137,7 @@ test("send on Home, land on For you, answer on the phone, see it answered", asyn
     await browser.newContext({ ...LONDON, viewport: { width: 1440, height: 900 } })
   ).newPage();
   // The fixture asked its question on 13 Nov: pin the page's date two days on, so "asked … ago"
-  // never ages into a plain date (formatRelative's 7 days; 20 Nov). Only Date: timers run.
+  // never ages into a plain date (formatRelative's 7 days). Only Date: timers run.
   await desk.clock.setFixedTime(new Date("2026-11-15T12:00:00Z"));
   await mockRequests(desk, world);
   await desk.goto("/");

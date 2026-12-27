@@ -212,7 +212,7 @@ def figures_problems(
     found, said = refused(text, allowed)
     # a param's own value written as a percent (a 3 the code divides by 100, as "3%"):
     # only a percent is refused while its figure is allowed. Say that, rather than "3
-    # isn't a param", which no retry can act on (24 Nov, pricing-rule, 0.7.0)
+    # isn't a param", which no retry can act on (pricing-rule, 0.7.0)
     as_percent = [f for f in found if f in allowed]
     return (
         [

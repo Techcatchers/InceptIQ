@@ -1,7 +1,7 @@
 """Check 9 (ADR 0012 §3): the proposed structure is typed, points only at what was sent
 or proposed, clashes with nothing, and the record schema and the scenarios use it as
 declared, and database structure is proposed only where a database or a data model
-was sent (CR-1061, 21 Nov). Pure."""
+was sent (CR-1061). Pure."""
 
 import re
 from collections import Counter

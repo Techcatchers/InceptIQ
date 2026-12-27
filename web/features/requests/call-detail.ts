@@ -1,5 +1,5 @@
-// One model call's input and output, for an admin (25 Nov, built without an artifact as a minimal
-// change): what it was given, by reference (no source text), and what it returned, as stored. The
+// One model call's input and output, for an admin:
+// what it was given, by reference (no source text), and what it returned, as stored. The
 // output is the stored JSON for the call's purpose; the shapes the dialog reads are parsed here,
 // and anything else is shown as a plain outline. Code wrote every figure; the web formats them.
 import { z } from "zod";

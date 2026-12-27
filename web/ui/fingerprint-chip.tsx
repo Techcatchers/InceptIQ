@@ -1,4 +1,4 @@
-// A contract's fingerprint (the 13 Nov notes): its first 7 characters in mono on a muted chip, the full
+// A contract's fingerprint: its first 7 characters in mono on a muted chip, the full
 // value in the title and copied by the button beside it, which announces "Copied".
 import { CopyButton } from "./copy-button";
 

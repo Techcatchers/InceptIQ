@@ -1,4 +1,4 @@
-"""QA for planning on Impact (ADR 0016 §7, amended 25 Nov), against Postgres: what a
+"""QA for planning on Impact (ADR 0016 §7), against Postgres: what a
 model's line items may show (never a list item, a cell, an attr the map doesn't send,
 or a formula past its masked excerpt), the states after a re-sync, a dropped line item
 and a dropped model, a connection that needs a reconnect, and the same body for every

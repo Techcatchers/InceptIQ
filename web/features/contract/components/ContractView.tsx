@@ -2,7 +2,7 @@
 
 // One CR's behaviour contract (ADR 0012 §9): the header and tab
 // bar on a card band, the selected tab's cards on the surface below, in the CR page's frame (centred
-// on one axis: the header at 52rem on every tab, the data tabs' cards at the 80rem shell; 17 Nov). The
+// on one axis: the header at 52rem on every tab, the data tabs' cards at the 80rem shell). The
 // tab, the open matrix cell, the version and the flow's view and trace are in the URL, so links and Back work. The
 // contract, the simulation, the CR and the people load together. Until PACTIQ builds a contract the
 // API answers 404: "No contract yet". The CR stage's Sign contract lands on the Sign card (`&at=sign`).

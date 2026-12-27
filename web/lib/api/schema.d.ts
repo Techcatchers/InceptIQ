@@ -573,8 +573,8 @@ export interface paths {
          *     than ``MAX_MENTIONS`` departments and people in all is 422 too. Text
          *     that is one ticket key or URL makes the CR from that ticket, owned by the caller,
          *     or gives the CR already made from it; 422 when the project's ticket scope doesn't
-         *     hold it (ADR 0011 §5). ``ticket`` (Attach, ADR 0004 §10 row 13 amended 26 Nov
-         *     2026) links the CR to that ticket while keeping the text as typed, and is a 422
+         *     hold it (ADR 0011 §5). ``ticket`` (Attach, ADR 0004 §10 row 13)
+         *     links the CR to that ticket while keeping the text as typed, and is a 422
          *     for a ticket the project hasn't synced; a ticket that already has a CR gives that
          *     CR back, as a second paste does, so no sync of it ever opens a second one.
          *     409 when it would make a CR on a project with no
@@ -6834,8 +6834,8 @@ export interface components {
         };
         /**
          * TicketIn
-         * @description The ticket the composer attached (ADR 0011 §5; ADR 0004 §10 row 13, amended 26
-         *     Nov 2026): the connection's plugin ID and the ticket's key there. No URL and no
+         * @description The ticket the composer attached (ADR 0011 §5; ADR 0004 §10 row 13):
+         *     the connection's plugin ID and the ticket's key there. No URL and no
          *     text, so a request can't be pointed at a page of the client's choosing: the CR
          *     takes both from the synced row.
          */

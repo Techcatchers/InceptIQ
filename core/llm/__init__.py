@@ -301,8 +301,8 @@ def deadline_s(alias: str) -> float:
     """One call's whole deadline on ``alias``: every try's timeout, then the slack, read
     from the router in use (its deployments' ``timeout``, else the router's). That
     timeout is httpx's, between two reads, never the call's: a reply whose bytes keep
-    coming (or a stall LiteLLM never times out) would wait forever without this (24 Nov:
-    three calls held a PROTOLAB eval for over an hour)."""
+    coming (or a stall LiteLLM never times out) would wait forever without this
+    (three calls held a PROTOLAB eval for over an hour)."""
     serving = router()
     found = serving.registry().deployments(
         model_name=alias

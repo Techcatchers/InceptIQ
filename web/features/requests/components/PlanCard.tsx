@@ -1,4 +1,4 @@
-// A planning model on Impact (ADR 0016 §7, as amended; the areas card's design, option A, with a
+// A planning model on Impact (ADR 0016 §7; the areas card's design, option A, with a
 // model in place of a repo and line items in place of functions): one card per model the exploration
 // chose. The header names the model, then "Planning model · version from 6 days ago · read by LOGIQ 2
 // hours ago". The body is one code-written line summing the rows (or, while LOGIQ reads, what it's

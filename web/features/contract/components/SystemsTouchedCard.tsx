@@ -1,6 +1,6 @@
 "use client";
 
-// Systems this change touches (DESIGN.md, 15 Nov): one row per system, then the connected systems the
+// Systems this change touches (DESIGN.md): one row per system, then the connected systems the
 // change doesn't touch, collapsed. Every word and count comes from the contract (ADR 0012 §9: the same
 // list risk reads), never model-stated.
 import { Card, CardFooter, CardHeader, CardTitle } from "@/ui/card";

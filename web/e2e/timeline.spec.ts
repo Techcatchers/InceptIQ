@@ -193,7 +193,7 @@ for (const size of [must(WIDTHS[0]), must(WIDTHS[2])]) {
 }
 
 // A param can hold a sentence (a decision's words): the Value column wraps inside itself, never runs
-// over Source or pushes the table sideways (CR-1073's frame, 25 Nov).
+// over Source or pushes the table sideways (CR-1073's frame).
 for (const size of [must(WIDTHS[0]), must(WIDTHS[2])]) {
   test(`12-call-params at ${size.label}: a long text value wraps inside its own column`, async ({
     page,

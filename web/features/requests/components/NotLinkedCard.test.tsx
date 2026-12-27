@@ -1,4 +1,4 @@
-// The not-linked card's words in its edge states (the review, 20 Nov): no "one step" at the top
+// The not-linked card's words in its edge states: no "one step" at the top
 // level, and a viewer who can't edit is told who can.
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";

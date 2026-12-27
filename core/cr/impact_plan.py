@@ -1,4 +1,4 @@
-"""Impact's planning side (ADR 0016 §7 P4, as amended 25 Nov: planning shows on Impact
+"""Impact's planning side (ADR 0016 §7 P4: planning shows on Impact
 the way code does). The snapshot's stored choice (``link.plan``) is read back by ref
 (``plan.by_ref``, as PROTOLAB and the Explorer read it), so Impact, Simulate and the
 premise check agree on the line items. Every figure is code's count over the graph;

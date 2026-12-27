@@ -64,7 +64,7 @@ async def from_ticket(
     """The ticket the request is attached to, and the text to record. Exactly one of
     the two paths runs, so they can never disagree:
 
-    - **Attach** (``body.ticket``, ADR 0004 §10 row 13 amended 26 Nov 2026): the
+    - **Attach** (``body.ticket``, ADR 0004 §10 row 13): the
       ticket is read back from the project's synced rows, and the text is the
       requester's own, as typed. The link is where the request came from, not where
       its words come from.
@@ -126,8 +126,8 @@ async def create_cr(  # noqa: PLR0913, PLR0917 - FastAPI dependencies
     than ``MAX_MENTIONS`` departments and people in all is 422 too. Text
     that is one ticket key or URL makes the CR from that ticket, owned by the caller,
     or gives the CR already made from it; 422 when the project's ticket scope doesn't
-    hold it (ADR 0011 §5). ``ticket`` (Attach, ADR 0004 §10 row 13 amended 26 Nov
-    2026) links the CR to that ticket while keeping the text as typed, and is a 422
+    hold it (ADR 0011 §5). ``ticket`` (Attach, ADR 0004 §10 row 13)
+    links the CR to that ticket while keeping the text as typed, and is a 422
     for a ticket the project hasn't synced; a ticket that already has a CR gives that
     CR back, as a second paste does, so no sync of it ever opens a second one.
     409 when it would make a CR on a project with no

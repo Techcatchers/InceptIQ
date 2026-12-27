@@ -1,7 +1,7 @@
 "use client";
 
 // The app frame (approved screen 2): the top bar on the card tone over the paper page, where the cards sit
-// (the card system, 12 Nov 2026). If the org or projects can't load, the bar says so and offers a retry.
+// (the card system). If the org or projects can't load, the bar says so and offers a retry.
 // `banner` is a project-wide notice under the top bar, passed in by the route layout (the integrations
 // feature's reconnect banner), so the frame doesn't reach into features it doesn't own.
 import type { ReactNode } from "react";

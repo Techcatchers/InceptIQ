@@ -3,7 +3,7 @@
    and gained the app screens' tokens. Light only: there is no dark
    theme, and nothing switches on prefers-color-scheme.
 
-   26 Nov 2026, "Design 3 · warm paper": the page
+   The page
    is warm paper, cards are a near-white paper tone on it, and the accent is green. `canvas` is now the
    page and `card` is the card's fill (one token split in two). Status and risk colours darkened to the
    danger colour's band, because the warm page and its muted tone are darker grounds than the old white
@@ -104,7 +104,7 @@
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: 0.875rem; /* the card radius (26 Nov 2026: 0.75rem before) */
+  --radius-lg: 0.875rem; /* the card radius */
 
   /* Elevation by layer (the warm-paper values):
      each level's edge is the 1px ring inside its shadow, never a border. 1 cards,

@@ -3,7 +3,7 @@ Postgres: visibility with canary requests seen by one or two people only (rows, 
 totals, the toggle's count, facets and snippets, as the requester, an asked person, an
 admin, a viewer and an unrelated editor); filters and facets following each other; and
 paging while a request arrives (search: test_request_search_qa). Their defects were
-fixed on 26 Nov; each test now holds the fix."""
+fixed; each test holds the fix."""
 
 import uuid
 from datetime import UTC, datetime, timedelta

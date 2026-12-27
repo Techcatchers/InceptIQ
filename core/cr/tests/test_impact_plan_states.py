@@ -1,4 +1,4 @@
-"""Impact's planning states (the 26 Nov review): an area's state per kind and per model,
+"""Impact's planning states: an area's state per kind and per model,
 Explore again for a model synced since or gone, the last run's planning while Explore
 again runs, the connected kinds before any exploration, a removed model with no
 connection, and ``downstream`` stopping at ten hops."""

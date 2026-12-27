@@ -228,8 +228,8 @@ def _by_area(link: RepoLink, ix: TextIndex, words: list[str]) -> dict[str, list[
 def _answered(
     ix: TextIndex, answers: Sequence[str], searched: set[str]
 ) -> dict[str, SymbolHit]:
-    """The functions the people's answers name, by ref, best first (ADR 0016 §2,
-    amended 27 Dec): each answer's words that nothing searched for yet, looked for on
+    """The functions the people's answers name, by ref, best first (ADR 0016 §2):
+    each answer's words that nothing searched for yet, looked for on
     their own, so many answers never outweigh the request. A function must hold two of
     them (or the only one), and an answer adds at most ``K_PER_ANSWER``."""
     found: dict[str, SymbolHit] = {}

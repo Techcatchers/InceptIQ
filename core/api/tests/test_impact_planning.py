@@ -1,4 +1,4 @@
-"""``GET /crs/{id}/impact`` on a planning-only project (ADR 0016 §7, amended 25 Nov),
+"""``GET /crs/{id}/impact`` on a planning-only project (ADR 0016 §7),
 against Postgres: a stored model and an exploration that chose its line items (as
 CR-1067's did, no code system) show the model, its line items by ref in the stored
 order and its area, with nothing said about code; the CR page's ``impact`` agrees and

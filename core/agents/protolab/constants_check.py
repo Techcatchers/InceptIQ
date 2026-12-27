@@ -1,7 +1,7 @@
 """Check 11 (PROTOLAB 0.5.0): the constants the cited code computes with are the frame's
 params. A Logic program may hold no number but 0, 1 and -1 (``core.sandbox.check``) and
 can't add a param, so a constant the frame leaves out refuses every run that reproduces
-it (``pricing-rule``'s tiers, 21 Nov). Pure: no model, no sandbox.
+it (``pricing-rule``'s tiers). Pure: no model, no sandbox.
 
 Only the pieces the frame rests on (``frame.cites``) are read. A ``.py`` slice is parsed
 (``textwrap.dedent``) and walked with the sandbox lint's own rule: an int or float other

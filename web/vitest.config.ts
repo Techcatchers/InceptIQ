@@ -11,7 +11,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     // A page-sized test (msw, the whole CR page, typing) takes 0.5 s alone and 2 s in a full
     // parallel run here; CI's hosted agent with coverage is slower still, and 5 s (the default)
-    // timed out tests that pass alone (CrEditWaiting, 20 Nov). A budget, never a retry.
+    // timed out tests that pass alone (CrEditWaiting). A budget, never a retry.
     testTimeout: 15_000,
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["e2e/**", "node_modules/**", ".next/**"],

@@ -1,4 +1,4 @@
-"""What the eval keeps to diagnose a paid run (the 21 Nov diagnosis), no model: every
+"""What the eval keeps to diagnose a paid run, no model: every
 refused reply's problems, first attempt and retry, with its agent and alias, only
 inside ``derive.watched`` (production keeps nothing); the claims check 5 dropped and
 why; and a line's ``when``/``params`` waived in ``derive.logic``, never refused."""

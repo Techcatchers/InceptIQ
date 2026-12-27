@@ -2,7 +2,7 @@
 
 // Combined: sections in
 // order, each a heading, a purpose line and its cards: Systems (one card per system, from its picked
-// run), Close calls (only while one is open), How the change flows (the 21 Nov rule, code path and
+// run), Close calls (only while one is open), How the change flows (the rule, code path and
 // trace, with whose trace each system's is), Scenarios (the union), a signed contract's cases, Try
 // your own, then Approve (the approve slot, untitled, since its section names it).
 import type { ReactNode } from "react";

@@ -57,7 +57,7 @@ class Project(Row):
     slug: str
     name: str
     owner: ProjectOwner | None = None
-    """Who created it; null where it wasn't recorded (before 27 Nov, unmatched)."""
+    """Who created it; null where it wasn't recorded (an older row, unmatched)."""
 
 
 class Person(Row):

@@ -178,7 +178,7 @@ export function TabPanel({
 }) {
   // Keyed by id: HeroUI's panel keeps the DOM id it first mounted with, so a page that renders
   // one panel for the selected tab left that tab's aria-controls naming no element after a switch
-  // (axe aria-valid-attr-value, 20 Nov). Its children change with the tab anyway.
+  // (axe aria-valid-attr-value). Its children change with the tab anyway.
   return (
     <HeroPanel
       key={id}

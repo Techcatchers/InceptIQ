@@ -1,4 +1,4 @@
-"""Impact's planning side (ADR 0016 §7, amended 25 Nov), pure: each chosen planning model
+"""Impact's planning side (ADR 0016 §7), pure: each chosen planning model
 with its line items read by ref in the stored order, the planning areas beside code's
 by the Linker's ``n``, the counts from the graph, the code-only boxes only when neither
 code nor planning was read, and never a list item, a cell or a note past its first

@@ -96,7 +96,7 @@ class CrIn(Schema):
     text: Text
     """The request, in the requester's words."""
     ticket: TicketIn | None = None
-    """Attach (ADR 0004 §10 row 13, amended 26 Nov 2026): the ticket it came from. The
+    """Attach (ADR 0004 §10 row 13): the ticket it came from. The
     text stays the requester's own, and the CR links back by ``(project, system, key)``
     as a synced ticket's does, so that ticket's next sync finds this CR instead of
     opening a second one. A ticket the project hasn't synced is a 422."""

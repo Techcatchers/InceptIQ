@@ -1,4 +1,4 @@
-"""The Timeline's steps (17 Nov; 25 Nov) against Postgres: every viewer gets each agent
+"""The Timeline's steps against Postgres: every viewer gets each agent
 step's time and outcome, the stages and the totals; only an admin gets models, calls
 and estimated costs (null for an editor and a viewer, never a figure). One call opens
 for an admin alone (403 for anyone else)."""

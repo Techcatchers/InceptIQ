@@ -28,8 +28,8 @@ from core.knowledge.system_map import SystemMap
 PLAN_MAP_CHARS = 96_000
 """Every planning map of one Linker call (about 24K tokens), split evenly across the
 models, with what one leaves passed on. On top of code's 96K, never inside it, so
-connecting a model never shrinks a repo's map (open question 3). Raised from 64K on
-20 Nov, measured on the local tenant (7 models, 3,158 line items): at 64K its
+connecting a model never shrinks a repo's map (open question 3). Raised from 64K,
+measured on the local tenant (7 models, 3,158 line items): at 64K its
 1,088-item model fell to ``modules``; at 96K every model reads at
 ``names`` or better (about 80K)."""
 MAX_MAP_CHARS = 192_000
@@ -238,7 +238,7 @@ def entry(found: SystemMap, ref: str) -> str | None:
     """The entry ``ref`` names, or None when ``found`` didn't send it. Exact, or a
     module line copied with its `` (…)`` suffix (applies to, or the count), or a line
     item whose module was copied with it (``Model / CALC Commission (Deals) / Comm
-    Basis``: the 0.8.0 recording's misreading, 20 Nov)."""
+    Basis``: the 0.8.0 recording's misreading)."""
     text = ref.strip()
     if text in found.entries:
         return text

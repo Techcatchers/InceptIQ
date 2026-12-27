@@ -3,7 +3,7 @@ import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
 
 // findBy and waitFor wait 1 s by default; a full parallel run (and CI with coverage) takes longer to
-// render a page, so a query that passes alone timed out (CrEditWaiting, 20 Nov). A budget, never a
+// render a page, so a query that passes alone timed out (CrEditWaiting). A budget, never a
 // retry: vitest's testTimeout (15 s) bounds each test.
 configure({ asyncUtilTimeout: 3000 });
 

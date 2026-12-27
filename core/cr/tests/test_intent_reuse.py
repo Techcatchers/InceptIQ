@@ -1,6 +1,6 @@
 """Intent is the requester's, for this CR alone (ADR 0010 decision 2): an intent question
 is never answered by another CR's decision, and the Clarifier can't take the Explorer's
-premise key. On 25 Nov, CR-1063, CR-1066 and CR-1070's intent questions, keyed
+premise key. Once, CR-1063, CR-1066 and CR-1070's intent questions, keyed
 ``request.premise``, were all answered by CR-1062's premise decision."""
 
 import json

@@ -1,4 +1,4 @@
-"""Check 9's database rule (CR-1061 / SIM-0027, 21 Nov): a frame proposes database tables
+"""Check 9's database rule (CR-1061 / SIM-0027): a frame proposes database tables
 or columns only where a database is connected (``<tables>`` sent) or a code slice holds
 a data model; otherwise it is refused, saying to put the change in the code instead.
 Planning structure is unaffected."""

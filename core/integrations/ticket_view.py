@@ -1,5 +1,5 @@
-"""The tickets a request can be attached to (ADR 0011 §5; ADR 0004 §10 row 13, amended
-26 Nov 2026), as the API sends them: the project's synced issues that no CR was made
+"""The tickets a request can be attached to (ADR 0011 §5; ADR 0004 §10 row 13),
+as the API sends them: the project's synced issues that no CR was made
 from yet, newest first, for the composer's Attach picker.
 
 Reads stored rows only: nothing here reaches the system, so the picker opens at once

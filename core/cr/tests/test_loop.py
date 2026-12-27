@@ -277,7 +277,7 @@ async def test_what_logiq_cant_tell_stops_the_cr(
 async def test_a_request_that_asks_for_no_change_is_rejected_asking_nothing(
     store: Store, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The user, 25 Nov (CR-1070, "List all models and formulas"): no change request,
+    """CR-1070, "List all models and formulas": no change request,
     so LOGIQ's reading closes it as rejected with code's words; no question is asked,
     even one the reply still carries, and nothing is explored."""
     cr_id = await understood(

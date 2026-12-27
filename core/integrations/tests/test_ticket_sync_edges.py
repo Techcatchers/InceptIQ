@@ -1,5 +1,5 @@
 # ruff: noqa: F811  (the imported `world` fixture is used as a test argument)
-"""A ticket project's sync at its edges (ADR 0011 §3, §4; the review of 15 Nov): no
+"""A ticket project's sync at its edges (ADR 0011 §3, §4): no
 suggestions after a ticket tick, a restricted issue's row deleted, no backlog through
 a project added under an old rule, the cursor kept on a transient failure, a filter
 that escapes its brackets, a rule removed, and a full read past the cap."""

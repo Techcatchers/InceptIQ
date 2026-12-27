@@ -1,4 +1,4 @@
-// Edit request while the request waits on clarification (the stage's rows 9 and 9b, 19 Nov 2026):
+// Edit request while the request waits on clarification (the stage's rows 9 and 9b):
 // `kind: "edit"` works as the stage's action or its secondary, primary or not, with or without a
 // primary beside it; it opens the editor in place, whose line says what saving does now; and an
 // unchanged text's 409 shows under the field.

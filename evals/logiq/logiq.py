@@ -104,7 +104,7 @@ def gap_recall(reply: str, expected: str) -> float:
 
 def what_if_quiet(reply: str, expected: str) -> float:
     """1 when a complete what-if draws no blocking question: when it would apply is
-    decided if it goes ahead (LOGIQ 0.11.2). ``false_alarms`` tolerates one; on 25 Nov
+    decided if it goes ahead (LOGIQ 0.11.2). ``false_alarms`` tolerates one;
     0.11.1 asked every one of them when it takes effect."""
     if not _spec(expected).get("what_if"):
         return 1.0

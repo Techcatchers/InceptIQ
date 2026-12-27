@@ -73,7 +73,7 @@ type Lint = Callable[[str, str], list[str]]
 ENTRY = "run"
 _TRACE = TypeAdapter(list[TraceStep])
 MAX_SHAPE = 3
-"""Shape problems per trace: a few lines the retry can act on (19 Nov, SIM-0026)."""
+"""Shape problems per trace: a few lines the retry can act on (SIM-0026)."""
 _STEP = "{step, label, node, value, uses}"
 _FIELDS = frozenset(TraceStep.model_fields)
 LINE_DROPPED = "line_dropped"
@@ -292,7 +292,7 @@ def _kept_line(line: Line, params: set[str], allowed: set[str]) -> Line:
 
 
 def lines_kept(logic: Logic, frame: Frame, inputs: Inputs) -> Logic:
-    """A line's ``when`` and ``params`` are waived, never refused (21 Nov, as a draft
+    """A line's ``when`` and ``params`` are waived, never refused (as a draft
     is dropped rather than the run): a ``when`` that states a figure check 8 refuses is
     dropped, and a ``params`` name that is no param of the frame is left out."""
     params = {p.name for p in frame.params}
@@ -319,7 +319,7 @@ def lines_dropped(
     number word check 8 refuses, its change's why without such a sentence (or, when
     each states one, without its number words), and what was dropped, for the run's
     failures (``LINE_DROPPED``). Both are display text, never a result, which comes
-    from execution: the last reply keeps its run (0.6.1, CR-1061's "one"; 23 Nov, the
+    from execution: the last reply keeps its run (0.6.1, CR-1061's "one"; the
     why's "one" in CR-1060 and a line's digit in ``pricing-rule``). A reply that passed
     check 8 in full drops nothing."""
     allowed = allowed_figures(frame, inputs.sources())

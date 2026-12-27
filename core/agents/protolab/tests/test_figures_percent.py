@@ -1,4 +1,4 @@
-"""Check 8's refusals say what to fix (24 Nov, run ``ev_98e91b6d``): ``pricing-rule``'s
+"""Check 8's refusals say what to fix (run ``ev_98e91b6d``): ``pricing-rule``'s
 frame holds today's ``discount_percentage = 3`` as the param 3, and both runs wrote
 "3%" in a today line, were told "3 isn't a param" (it is), and wrote it again: the
 case was lost. The rule stands (3% is the fraction 0.03, which no param holds); the

@@ -1,4 +1,4 @@
-"""The Timeline's steps (17 Nov; 25 Nov): runs grouped by the step that ran them, with
+"""The Timeline's steps: runs grouped by the step that ran them, with
 code's sums and times; spend for admins only."""
 
 import uuid
@@ -225,7 +225,7 @@ def test_windows_merge_into_their_union() -> None:
 
 
 def test_a_titler_failing_beside_a_read_that_held_never_fails_the_step() -> None:
-    """Review, 25 Nov: the step's outcome is its anchor's; the Titler's timeout stays
+    """The step's outcome is its anchor's; the Titler's timeout stays
     a failed call on its model, for admins."""
     read = run(0, "LOGIQ", "workhorse", 1, trace="t", end=30)
     late = run(1, TITLER, "fast", 1, trace="t", outcome="error", error_kind="Timeout")

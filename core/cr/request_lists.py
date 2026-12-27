@@ -3,8 +3,7 @@ requests, ``completed`` the ones approved for dev or closed (``DONE``) that the
 caller raised or is involved in, and ``archived`` the archived ones the caller raised
 or is involved in. An archived request is on no other list, Home's Recent (``all``)
 included. A row someone else raised says who raised it and its departments
-(``views.involved_summary``). Since 26 Nov (the approved requests-list design) one
-flat page: searched, filtered, counted, sorted and cut here, from the rows
+(``views.involved_summary``). Each list is one flat page: searched, filtered, counted, sorted and cut here, from the rows
 ``request_page`` loads. Pure."""
 
 import uuid

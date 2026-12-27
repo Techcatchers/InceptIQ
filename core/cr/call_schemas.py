@@ -21,7 +21,7 @@ class CallInfo(Schema):
     """The ``config/models.yaml`` alias, never a provider's model ID."""
     prompt_hash: str | None
     purpose: str | None
-    """As recorded, else inferred for a row before 25 Nov where the ledger says it
+    """As recorded, else inferred for an older row where the ledger says it
     (the agent, the evaluator's alias, a simulation's first call); null otherwise."""
     run: int | None
     started_at: AwareDatetime
@@ -122,14 +122,14 @@ class CallDetail(Schema):
     reasons; ``read`` ``{text, understood, questions}``; ``explore`` ``{notes,
     questions}``; ``link`` ``{state, systems}``; ``title`` ``{title}``."""
     missing: Missing | None
-    """Why ``output`` is null: ``not_recorded``, a row before 25 Nov whose purpose
-    the ledger can't tell ("not recorded for runs before 25 Nov"); ``not_stored``,
+    """Why ``output`` is null: ``not_recorded``, an older row whose purpose
+    the ledger can't tell; ``not_stored``,
     nothing kept for it (a re-derivation's call); ``refused`` or ``failed``, the
     call's own outcome; ``running``."""
     refused: list[str] | None
     """That call's refusal problems as stored, for every call: the stored piece's
     where it keeps them (PROTOLAB's frame ``simulation.refusals``, the cases' or the
-    run's failures, code's lines), else the call's own (``agent_run.refused``, from
-    25 Nov: each refused reply's problems, the last one's too, PROTOLAB's as plain
+    run's failures, code's lines), else the call's own (``agent_run.refused``:
+    each refused reply's problems, the last one's too, PROTOLAB's as plain
     lines). They can quote the model's reply, which is why only admins open a call.
     Null when none were kept."""

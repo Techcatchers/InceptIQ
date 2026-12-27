@@ -33,7 +33,7 @@ function waitReason(
   );
   const waits = [...new Set([...sim.asked, ...calls])];
   if (waits.length > 0) return `Approve waits for ${andList(waits)}.`;
-  // The user, 24 Nov: no contract until every rule the requester stated is approved.
+  // No contract until every rule the requester stated is approved.
   if (cr.unapproved.length > 0) {
     const names = [...new Set(cr.unapproved.map((u) => u.department?.name ?? "its department"))];
     const rules = andList(cr.unapproved.map((u) => u.label));

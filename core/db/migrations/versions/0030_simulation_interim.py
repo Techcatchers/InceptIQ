@@ -1,4 +1,4 @@
-"""Show the runs while the evaluator scores (ADR 0012 §12.15, accepted 25 Nov):
+"""Show the runs while the evaluator scores (ADR 0012 §12.15):
 ``simulation.interim``, the provisional view written once both runs and Run 2's cases
 are in and before the evaluator's calls, ``{frame, records, record_source, runs,
 cells, picks, cases, baselines}``. Null on older rows and on any row that never

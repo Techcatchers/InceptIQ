@@ -9,8 +9,8 @@ evaluator. Every program is executed in-process, as the sandbox would run it (ou
 scripted text, after the sandbox's AST lint), and must pass the real gates: the frame's
 checks, the logic's (cites, the lint, check 8), each trace's (check 4) and the draft's
 (check 6). Then ``eval_input.build`` makes order 0's ``EvalInput``, the exact input
-the simulate job would send. No stored two-run runs existed on 21 Nov, so there are no
-natural pairs yet (``stored_runs`` keeps them from the next simulate run).
+the simulate job would send. No stored two-run runs existed when this was written, so
+there are no natural pairs yet (``stored_runs`` keeps them from the next simulate run).
 """
 
 import hashlib

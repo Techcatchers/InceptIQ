@@ -1,6 +1,6 @@
 "use client";
 
-// A system's change (what View code opens, for everyone, since 17 Nov): the
+// A system's change (what View code opens, for everyone): the
 // change a run drafted, as a git-style diff. A formula change is the cited formula against the new
 // one, word by word; a code change is the run's patch with its hunks. No draft says why, with the
 // cited source as it is: PROTOLAB set it aside (check 6 refused it), "No change to <system>" (not a

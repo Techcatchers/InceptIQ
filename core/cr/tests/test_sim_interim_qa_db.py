@@ -104,7 +104,7 @@ async def test_archive_mid_evaluation_cancels_and_keeps_the_interims_calls(
     assert (row.outcome, row.error_kind) == ("error", "cancelled")
     assert len(row.agent_run_ids) == 4  # the frame, both runs, Run 2's cases
     assert set(row.agent_run_ids) == calls  # kept, each once
-    assert row.interim is None  # cleared at the finish (the review, 25 Nov)
+    assert row.interim is None  # cleared at the finish
     assert sim_phase.phase(row) == "done"
     assert sim_view.simulation_out(row).cells == []
     assert await _counts(world.cr.id) == (status, asked)  # no round, no move
@@ -259,7 +259,7 @@ async def test_the_interim_logs_counts_only_and_stores_what_the_finish_stores(
     with captured() as lines, scripted(monkeypatch, two_replies()):
         await prototype.simulate(cr_id=world.cr.id, fingerprint=FP)
     (row, *_), _ = await _rows(world.cr.id)
-    assert row.interim is None  # cleared at the finish (the review, 25 Nov)
+    assert row.interim is None  # cleared at the finish
     (interim,) = written_view
     assert set(interim) == INTERIM_KEYS  # nothing beyond §12.15 b's columns
     assert interim["records"] == row.records  # the same records, no more

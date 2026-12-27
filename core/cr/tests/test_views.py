@@ -123,7 +123,7 @@ def test_business_review_offers_the_behaviour() -> None:
 
 
 def test_what_to_do_comes_before_what_was_answered() -> None:
-    """The user, 17 Nov: the owner's Approve sits above the questions they answered."""
+    """The owner's Approve sits above the questions they answered."""
     answer = ANSWERS["Q-1042-01"][0].model_copy(update={"person_id": SOFIA.id})
     ready = bundle(
         cr=CR.model_copy(update={"status": "in_business_review"}),

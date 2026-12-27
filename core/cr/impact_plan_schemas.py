@@ -1,4 +1,4 @@
-"""The Impact tab's planning side (ADR 0016 §7 P4, as amended 25 Nov): each planning
+"""The Impact tab's planning side (ADR 0016 §7 P4): each planning
 model the exploration chose, its line items read back by ref in the stored order, what
 they read and what reads them, and how much of a change. Every figure is counted by
 code from the graph. Never a list item or a cell: a line item shows its module, name,

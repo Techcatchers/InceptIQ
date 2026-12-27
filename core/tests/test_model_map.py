@@ -268,7 +268,7 @@ def test_a_term_is_kept_only_in_the_models_own_words() -> None:
     )
 
 
-# The local scale (ADR 0016 §Planning, 19 Nov): 7 models, 367 modules, 3,158 line items,
+# The local scale (ADR 0016 §Planning): 7 models, 367 modules, 3,158 line items,
 # the largest 1,088; line-item names average 14 characters. Module names (16) and model
 # names (12) are assumed.
 _LOCAL = [(1088, 126), (580, 67), (580, 67), (580, 67), (327, 38), (2, 1), (1, 1)]

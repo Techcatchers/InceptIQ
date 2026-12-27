@@ -216,7 +216,7 @@ async def test_the_server_makes_slugs_and_names_are_unique(api: Api) -> None:
 
 
 async def test_whoever_creates_a_project_is_its_owner_for_everyone(api: Api) -> None:
-    """The user, 27 Nov: the business profile names whom to ask about a project. The
+    """The business profile names whom to ask about a project. The
     owner is the person who created it; a rename keeps them; every role reads it."""
     http, ada = await admin(api)
     await http.put("/api/org", json=ORG, headers=ada)

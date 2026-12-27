@@ -20,7 +20,7 @@ const toggle = (page: Page) => page.getByRole("checkbox", { name: "Needs you" })
 const status = (page: Page) => page.locator("section [role=status]").first();
 const rows = (page: Page) => page.locator("[data-cr]");
 
-// The fast-click race (fixed 26 Nov): two changes before the URL re-renders both stay, each landing
+// The fast-click race: two changes before the URL re-renders both stay, each landing
 // on the latest state asked for (RequestsIndex's `go`).
 test("two filters in quick succession both stay in the URL (toggle, then Sort)", async ({
   page,
@@ -37,7 +37,7 @@ test("two filters in quick succession both stay in the URL (toggle, then Sort)",
   await expect(toggle(page)).toBeChecked();
 });
 
-// The fast-click race (fixed 26 Nov): two changes before the URL re-renders both stay, each landing
+// The fast-click race: two changes before the URL re-renders both stay, each landing
 // on the latest state asked for (RequestsIndex's `go`).
 test("two filters in the same moment both stay in the URL (toggle, then Waiting on)", async ({
   page,
@@ -60,7 +60,7 @@ test("two filters in the same moment both stay in the URL (toggle, then Waiting 
   await expect(page).toHaveURL(/[?&]needs_you=1/);
 });
 
-// The fast-click race (fixed 26 Nov): two changes before the URL re-renders both stay, each landing
+// The fast-click race: two changes before the URL re-renders both stay, each landing
 // on the latest state asked for (RequestsIndex's `go`).
 test("a toggle set while the search is still pausing keeps both", async ({ page }) => {
   await serveRequestList(page, anaplanTest());
@@ -179,7 +179,7 @@ test("Show more by keyboard: focus moves to the first new row", async ({ page })
   await expect(page.getByRole("link", { name: /^Synthetic request 26:/ })).toBeFocused();
 });
 
-// Tab widths hold (fixed 26 Nov): the counts' skeleton is the counts' own 2ch of tabular figures
+// Tab widths hold: the counts' skeleton is the counts' own 2ch of tabular figures
 // (design §8.4).
 test("no layout shift from loading to loaded", async ({ page }) => {
   await page.addInitScript(() => {
@@ -227,7 +227,7 @@ test("no layout shift from loading to loaded", async ({ page }) => {
   expect(loaded.tabs, "the tabs keep their widths as the counts arrive").toEqual(loading.tabs);
 });
 
-// Fixed 26 Nov: offset paging repeats a row a new request pushed down a page; useCrList keeps the
+// Offset paging repeats a row a new request pushed down a page; useCrList keeps the
 // first.
 test("Show more keeps each row once when a request arrives between pages", async ({ page }) => {
   const all = many(30);
@@ -313,7 +313,7 @@ test("control: the same two filters with the URL awaited between them", async ({
   await expect(page).toHaveURL(/\?needs_you=1&sort=risk$/);
 });
 
-// Fixed 26 Nov: the names come from the tab read with no filter (useCrList's `useBase`), so a link
+// The names come from the tab read with no filter (useCrList's `useBase`), so a link
 // whose filter holds no row still names it.
 test("a shared link whose filter hides every row still names it", async ({ page }) => {
   await serveRequestList(page, anaplanTest());

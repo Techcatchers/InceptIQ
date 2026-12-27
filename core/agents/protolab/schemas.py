@@ -193,7 +193,7 @@ class Frame(Out):
                 msg = f"filters name scenarios it doesn't give: {', '.join(unknown)}"
                 raise ValueError(msg)
         # Missing ids first: a record without one isn't a duplicate, and saying "given
-        # more than once: None" sent the retry after the wrong fix (CR-1054, 18 Nov).
+        # more than once: None" sent the retry after the wrong fix (CR-1054).
         missing = [
             n for n, r in enumerate(self.records, 1) if not isinstance(r.get("id"), str)
         ]
@@ -269,7 +269,7 @@ class Line(Out):
         | None
     ) = None
     """The condition the line applies under, in business words; null for a line that
-    always applies (Simulate's "The rule", 21 Nov)."""
+    always applies (Simulate's "The rule")."""
     decisions: list[str] = Field(default_factory=list[str])
     params: list[Name] = Field(default_factory=list[Name])
     """The frame's params the line rests on, by name: code checks each is one."""

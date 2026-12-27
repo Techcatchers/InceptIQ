@@ -1,6 +1,6 @@
 """Check 11 (PROTOLAB 0.5.0): the constants the cited code computes with are the frame's
 ``cite`` params, else the frame gets one retry naming them, waived on the last reply.
-``pricing-rule``'s shape (the 21 Nov refusals): a tier's quantity, a percentage and its
+``pricing-rule``'s shape: a tier's quantity, a percentage and its
 divisor written as literals."""
 
 from dataclasses import replace

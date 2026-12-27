@@ -1,5 +1,5 @@
 """The frame's last reply, cleaned where only its display or a claim is wrong (0.6.3,
-CR-1061 on 23 Nov: both models' frames were refused twice, so nothing ran, on number
+CR-1061: both models' frames were refused twice, so nothing ran, on number
 words in the statement, the entity and scenario titles, a claim nothing can test, and
 an enum coded in digits). The first reply is refused for each as before, with the one
 retry; on the last (``derive.frame``) code cleans these rather than lose the

@@ -1,5 +1,5 @@
 """The stage's middle rows: the
-questions (and those held back, 19 Nov), PROTOLAB's simulation and the owner's approval
+questions (and those held back), PROTOLAB's simulation and the owner's approval
 (again, when no contract was built from it). Pure; ``core.cr.stage``
 runs the rows in order."""
 

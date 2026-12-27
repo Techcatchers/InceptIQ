@@ -47,7 +47,7 @@ def _labelled(want: dict[str, str], name: str, done: Outcome) -> float | None:
 def _result(frame: Frame, name: str) -> OutputSpec | None:
     """The request's result: the output the case names, else the frame's first output
     when it's a decimal with a rounding rule (0.7.0 asks for the result first). A frame
-    names it its own way (``margin_pct`` for ``margin_percent``, 25 Nov), and every
+    names it its own way (``margin_pct`` for ``margin_percent``), and every
     score read 0 on the name alone."""
     named = next((o for o in frame.outputs if o.name == name), None)
     if named is not None:

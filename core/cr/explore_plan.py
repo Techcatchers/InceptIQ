@@ -13,7 +13,7 @@ code ranks the line items (``plan.search(link=)``) and stores the choice as
    LOGIQ 0.8.0 names none) goes to ``plan.LINK_VARIANT``; no usable reply searches
    as before.
 
-**Model maps are on** (``SEND_MODEL_MAPS``, 21 Nov, after LOGIQ 0.8.0 and the paid
+**Model maps are on** (``SEND_MODEL_MAPS``, after LOGIQ 0.8.0 and the paid
 runs). Off, it is ADR 0016 §7's cut line 2: no map sent, no planning system stored,
 today's split (``link=None``) stored and read back by ref all the same.
 
@@ -45,7 +45,7 @@ from core.knowledge.system_map import SystemMap
 
 type Near = list[tuple[int, float]]
 SEND_MODEL_MAPS = True
-"""Whether the models' maps go into the Linker call. On since 21 Nov: LOGIQ 0.8.0's
+"""Whether the models' maps go into the Linker call. On, after LOGIQ 0.8.0's
 planning block and ``code_link`` re-record, then a paid run
 (``evals/plan_search``: dev, three runs, recall@20 0.997 and right-model@1 1.00 against
 today's 0.673 and 0.683; the fresh held-out set once, 1.00 and 0.90 against 0.667 and

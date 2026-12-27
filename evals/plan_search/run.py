@@ -51,7 +51,7 @@ from evals.plan_search.recorded import batches, graph_of
 
 CASES = Path(__file__).with_name("cases.yaml")
 DEV_SETS = frozenset({"cases", "held_out"})
-"""The dev sets (ADR 0016 §7 P5: the 13 Nov held-out set was read, so it is dev now);
+"""The dev sets (ADR 0016 §7 P5: the first held-out set was read, so it is dev now);
 ``held_out_2`` is never pooled with them."""
 THRESHOLD = {"recall@20": 0.85, "right_model@1": 0.90}
 type Near = Sequence[tuple[int, float]]

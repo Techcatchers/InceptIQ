@@ -1,5 +1,5 @@
 """A question no event names (an exploration before it named its questions: CR-1060's
-D5, 23 Nov) still shows in the Conversation, on the entry it was asked in, so the flow's
+D5) still shows in the Conversation, on the entry it was asked in, so the flow's
 decision tags can open it."""
 
 from datetime import timedelta
