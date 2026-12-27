@@ -24,6 +24,7 @@ from core.agents.protolab.eval_input import Basis
 from core.agents.protolab.inputs import Inputs
 from core.agents.protolab.pick import Candidate, Pick
 from core.agents.protolab.schemas import Frame, Run, Scenario, StoredRecord
+from core.agents.protolab.today_check import TODAY_GAP
 from core.cr import records
 from core.cr.prototype import derive, evaluate, inherited
 from core.cr.prototype import matrix as sim_matrix
@@ -113,17 +114,21 @@ def _candidates(
     first: Sequence[dict[str, bool]],
 ) -> list[Candidate]:
     """Each run on ``system``: its gates, the claims it holds on its own (check 5,
-    each run against itself) and whether its draft stood."""
+    each run against itself), whether its draft stood and whether its today uses all
+    that today's code reads (check 12)."""
     out: list[Candidate] = []
     for i, run in enumerate(runs):
         draft = not any(
             f.system == system and f.kind == DRAFT_REFUSED for f in run.failures
         )
+        whole = not any(
+            f.system == system and f.kind == TODAY_GAP for f in run.failures
+        )
         out.append(
             Candidate(
                 run=i,
                 passed=passed(run, system),
-                checks_passed=_claims(frame) - dropped[i, system] + draft,
+                checks_passed=_claims(frame) - dropped[i, system] + draft + whole,
                 first_refused=int(first[i].get(system, False)),
             )
         )

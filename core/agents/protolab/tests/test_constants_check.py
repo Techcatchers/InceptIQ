@@ -10,7 +10,8 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from core.agents.protolab import constants_check
-from core.agents.protolab.accept import frame_problems, hinted
+from core.agents.protolab.accept import frame_problems
+from core.agents.protolab.constants_check import hinted
 from core.agents.protolab.inputs import Piece, SystemIn
 from core.agents.protolab.tests.world import INPUTS, SYSTEM, frame, frame_dict
 

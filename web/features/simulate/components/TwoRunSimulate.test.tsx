@@ -139,6 +139,24 @@ describe("Simulate on a two-run row", () => {
     expect(screen.getAllByText("Not scored").length).toBeGreaterThan(0);
   });
 
+  it.each([
+    ["gap", "Run 1"],
+    ["gaps", "Both runs"],
+  ] as const)("says whose today may be incomplete (%s)", async (twoRun, whose) => {
+    show(serveSim({ twoRun }));
+    const lead = await screen.findByText(`${whose}: today may be incomplete.`);
+    expect(lead.closest("li")).toHaveTextContent(
+      "Today's code also reads is_paid, which this program never uses. Check today's figures before you approve.",
+    );
+    expect(screen.getAllByText(/today may be incomplete/)).toHaveLength(1);
+  });
+
+  it("says nothing of today when neither run leaves anything out", async () => {
+    show(serveSim({ twoRun: "ok" }));
+    await headline("Two runs · agree on 15 of 18 results · 1 close call, asked");
+    expect(screen.queryByText(/today may be incomplete/)).not.toBeInTheDocument();
+  });
+
   it("stands one run alone, with no close calls", async () => {
     show(serveSim({ twoRun: "one" }));
     await headline("One run, not cross-checked · Run 2 didn't finish");

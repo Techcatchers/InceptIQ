@@ -1,9 +1,11 @@
 """``run`` on ADK with a scripted model (PRD 14 §4): one structured reply, one retry on
 a schema failure with the error appended, then a ``SchemaInvalidError``."""
 
+from collections.abc import Callable
 from typing import Annotated
 
 import pytest
+from litellm.exceptions import AuthenticationError, RateLimitError
 from pydantic import BaseModel, StringConstraints
 
 from core import llm
@@ -89,6 +91,47 @@ async def test_a_waivable_first_reply_is_kept_when_the_retry_fails(
         scripted(monkeypatch, ['{"answer": "broken"}', "[]"]),
         pytest.raises(SchemaInvalidError),
     ):
+        await run(SPEC, "Answer.", "Is it?", check=_strict, last=_waivable)
+
+
+def _failing(error: Exception) -> Callable[[], str]:
+    def reply() -> str:
+        raise error
+
+    return reply
+
+
+BUSY = RateLimitError("20 a day", "gemini", "m")
+
+
+async def test_a_waivable_first_reply_is_kept_when_the_retrys_call_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """SIM-0015: a run whose first reply could stand was lost, since the model hit its
+    limit on the retry."""
+    with (
+        scripted(monkeypatch, ['{"answer": "fine"}', _failing(BUSY)]),
+        captured() as logs,
+    ):
+        result = await run(SPEC, "Answer.", "Is it?", check=_strict, last=_waivable)
+    assert (result.output.answer, result.attempts) == ("fine", 2)
+    assert len(result.refused) == 1  # why the first was asked again
+    (failed,) = [x for x in logs if x["event"] == "agent.retry" and "error" in x]
+    assert failed["error"] == {"kind": "RateLimitError"}
+
+
+@pytest.mark.parametrize(
+    ("first", "error"),
+    [
+        ('{"answer": "broken"}', BUSY),  # nothing worth keeping
+        ('{"answer": "fine"}', AuthenticationError("bad key", "gemini", "m")),
+        ('{"answer": "fine"}', ValueError("a bug, not a busy model")),
+    ],
+)
+async def test_any_other_failed_retry_raises(
+    monkeypatch: pytest.MonkeyPatch, first: str, error: Exception
+) -> None:
+    with scripted(monkeypatch, [first, _failing(error)]), pytest.raises(type(error)):
         await run(SPEC, "Answer.", "Is it?", check=_strict, last=_waivable)
 
 

@@ -24,10 +24,13 @@ type RunScores = dict[Literal["1", "2"], float]
 class RunCheckOut(Schema):
     """One code gate on one run's system: code-written, never a model's text."""
 
-    check: Check
+    check: Check | Literal["today"]
+    """``today``: today's program uses all that the cited code reads (check 12). The
+    evaluator isn't given it, so it isn't one of its ``Check``."""
     ok: bool
     detail: str
-    """Code's fixed line for a failed gate; empty when it passed."""
+    """Code's line for a failed gate, naming only the frame's own fields and params
+    (``today``); empty when it passed."""
 
 
 class ParamReadOut(Schema):

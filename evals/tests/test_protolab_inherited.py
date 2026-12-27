@@ -297,6 +297,8 @@ async def _simulate(
     framed, as_is, to_be, frames = world
     box = FakeSandbox()
     as_code, to_code = _code(f"{case.id} as is"), _code(f"{case.id} to be")
+    if any(p["name"] == "current_rate" for p in framed["params"]):  # as as_is reads it
+        as_code = as_code.replace("params['rate']", "params['current_rate']")
     box.programs |= {as_code: as_is, to_code: to_be}
     shown = logic(to_code).model_copy(
         update={"as_is": logic(to_code).as_is.model_copy(update={"code": as_code})}

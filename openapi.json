@@ -18054,7 +18054,16 @@
       "RunCheckOut": {
         "properties": {
           "check": {
-            "$ref": "#/components/schemas/Check"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Check"
+              },
+              {
+                "type": "string",
+                "const": "today"
+              }
+            ],
+            "title": "Check"
           },
           "ok": {
             "type": "boolean",
