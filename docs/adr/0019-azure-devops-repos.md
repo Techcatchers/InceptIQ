@@ -130,7 +130,6 @@ Task 0 confirms `git ls-remote` with each header on the demo URL, including `htt
 - **`owners_paths = []`.** Azure DevOps has no CODEOWNERS; its required reviewers are branch policies, which we don't read. A stray `.github/CODEOWNERS` would name GitHub handles, which match nobody here.
 - **`noreply_domain = None`.** Azure DevOps has no no-reply addresses, so commits carry real emails.
 - **Impact's "who owns it"** shows the repo's recent authors from git history (365 days), matched to people by email hash (ADR 0007). An unmatched author gets the one-time author question.
-- **For the demo:** add the team's commit emails to people's identities, or answer the author questions once.
 
 ### 7. `line_url` (Q6)
 
@@ -181,16 +180,9 @@ Pure, from the ref:
 
 **No paid eval:** no agent, prompt or model changes.
 
-### 10. Indexing our own repo (Q9)
+### 10. Removed
 
-- **Nothing deny-listed is in git.** `git ls-files` holds `.env.example` and no `.env`, and nothing under `evals/datasets/sealed/` (only `evals/datasets/e4/dev.jsonl`). gitleaks and `detect-private-key` run on every commit.
-- **One gap:** `.gitignore` doesn't list `evals/datasets/sealed/`, so a careless `git add -A` could push the answer key to the remote we now index. **Add the line** (task 1).
-- **What else the agents will read:**
-  - INCEPTIQ's own Python and TypeScript, including the agents' code, eval runners, test fixtures and the strings in them. Among those are the Evaluation set's injection traps, built by code (ADR 0012 §12).
-  - Slices reach models as delimited data, never as instructions (PRD 14), which is the case those traps test.
-  - The eval runs read fixtures, not the live index, so no eval score is contaminated.
-- **No exclusion is needed for safety.** A per-connection path exclude, such as "skip `evals/`", is a later item if the demo's Impact gets noisy.
-- **Size:** about 2,200 tracked files and a 77 MB pack. That is well inside ERPNext, which already indexes. The sync reads the default branch's head, so branch work shows only after it merges.
+It covered indexing this project's own repo. The number stays, since the code cites §11.
 
 ### 11. The UI
 

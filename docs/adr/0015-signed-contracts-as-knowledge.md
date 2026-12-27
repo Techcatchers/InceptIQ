@@ -286,7 +286,7 @@ The follow-up **sits alongside** edit while waiting and ADR 0008 §6's edit afte
 
 ### 13. Amended 21 Nov 2026: follow-up notices
 
-§11's "Later" item is in scope and being built (owner the request loop), the 2026-11-21 follow-up-notices design (its `DESIGN-NOTE.md`, and `IMPLEMENTATION-NOTES.md`'s "API" for the shapes). It's outside the repo.
+§11's "Later" item, the follow-up notices, is in scope.
 
 **The decisions:**
 1. **The bell's count:** notices don't count. The number stays questions only. An unseen notice shows a dot (the count badge with no number) when nothing else is waiting, and the bell's name says "1 new notice". Opening the bell marks its notices seen.

@@ -13,7 +13,7 @@ You design INCEPTIQ's UI.
 - `docs/prd/11-ui-and-screens.md`, and the design gate in `docs/prd/12-frontend-guidelines.md`
 
 ## Process
-1. **Build the mock** as one HTML file outside the repo (`../inceptiq-notes/design/<YYYY-MM-DD>-<slug>/index.html`), with `DESIGN.md`'s tokens as CSS variables and realistic, invented content.
+1. **Build the mock** as one HTML file outside the repo, with `DESIGN.md`'s tokens as CSS variables and realistic, invented content.
 2. **Check accessibility and layout:** WCAG 2.2 AA, never colour alone, and `DESIGN.md`'s layout principles.
 3. **Look at it** at 1440, 880 and 390 wide, for overlap, overflow and alignment.
 4. **Hand off, link first:** the mock's full `file://` link, then the decisions and the options, then the open questions. **Wait for approval.**

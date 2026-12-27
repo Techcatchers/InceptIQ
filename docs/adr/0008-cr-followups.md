@@ -117,7 +117,7 @@ class ExpenseOut(Schema):
 
 ### 6. Cancel, edit and the full request
 
-**Decided 14 Nov.** **Design:** `2026-11-14-cr-cancel-edit` (approved). Its words are the UI's: **Stop LOGIQ**, **Edit request**, **Save and run**, **Run again as written**.
+**Decided 14 Nov.** The words are the UI's: **Stop LOGIQ**, **Edit request**, **Save and run**, **Run again as written**.
 
 **Cancel** stops the work in flight; the ledger says who did it; nothing restarts by itself.
 

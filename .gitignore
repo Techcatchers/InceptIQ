@@ -36,7 +36,7 @@ CLAUDE.local.md
 .DS_Store
 # eval outputs (results go to BigQuery)
 evals/out/
-# the sealed answer keys never reach git, so never the remote we index (ADR 0019 §10)
+# the sealed answer keys never reach git
 evals/datasets/sealed/
 # terraform (the lock file IS committed)
 **/.terraform/

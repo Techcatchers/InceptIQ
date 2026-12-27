@@ -199,7 +199,7 @@ Phase 1 is. Where it departs from the text as first accepted (the sections above
 
 ## Consequences
 
-- **Source text now sits in a bucket** as well as in the clone on the worker. It is private (no public access), encrypted by Google's default keys, deleted by Purge and disconnect, and expired after 30 days. CMEK and the per-org prefix are ADR 0005 §8's and wait for phase 2. The parked prod-0001 §6 rule ("GCS holds no source") is not met in phase 1, and neither is it today: the worker's disk holds the same text.
+- **Source text now sits in a bucket** as well as in the clone on the worker. It is private (no public access), encrypted by Google's default keys, deleted by Purge and disconnect, and expired after 30 days. CMEK and the per-org prefix are ADR 0005 §8's and wait for phase 2.
 - **Simulate reads the explored commit,** not the newest: the latent bug in Context is fixed. A Simulate on an exploration older than 30 days, or made before this deploy at a commit that has moved, fails with "Explore again" instead of reading other code.
 - **The first sync of every repo after the deploy is a full rebuild** (about 70 s for ERPNext).
 - **A cold read costs a download** (58 MB for ERPNext: about a second in-region, less locally). A hit costs a `stat` and a `utime`.
@@ -218,7 +218,7 @@ What phase 1 leaves on the worker, verified in the code:
 - **Only the sync touches the clone.** `core/workspace.py` is the only module that runs git. `checkout` clones once into `<IQ_WORKSPACE_DIR>/<project>/<connection>/<owner>__<name>/tree/` and fetches on every later run. Its users are `indexing.index_repo` (`checkout`, then `indexer.index` and `codetext.build` read `tree/`, then `history` and `codeowners`) and `core/integrations/sync.py`: `_run` makes the repo's directory, `_settle` deletes it for a repo that left the scope, and `purge` and `sweep_orphans` call `workspace.delete` and `workspace.repos`. Nothing else reads `tree/`: every reader opens `text.db` through `index_store.fetch` (§4), and `core/knowledge/impact.py` and `repo_map.py` take the resolved path.
 - **History is computed at the sync and stored.** `workspace.history` (a year of non-merge commits, offline, with `GIT_NO_LAZY_FETCH=1`) feeds `facts.file_attrs`, whose `churn_365d`, `fix_commits_365d` and `top_authors` go into `node.attrs`, and `match_authors` writes `code_author`. No reader runs git.
 - **What the kept clone buys:** a changed-commit sync fetches only new commits and checks out only changed blobs. An unchanged commit never reaches git, because `repo_sync.unchanged` asks the bucket first.
-- **What it costs:** ERPNext's clone is 361 MB on the worker between syncs. That is the source the parked prod-0001 §6 rule says no backend server keeps, and a second worker can't share it.
+- **What it costs:** ERPNext's clone is 361 MB on the worker between syncs. No backend server should keep that source, and a second worker can't share it.
 
 From ADR 0005 §8's target, phase 2 takes the per-org prefix, CMEK and a short-lived reader cache. The git bundle is rejected on measurement (P.3). The ephemeral Cloud Run Job is phase 3 (P.4).
 
@@ -258,7 +258,7 @@ In addition: systems of record stay read-only (git only clones), the token still
 
   A changed-commit sync of ERPNext costs about 20 s more than in phase 1 (about 22 s of git, in a full sync of about 70 s). An unchanged commit costs nothing, as before. Two syncs at once (`IQ_INDEX_CONCURRENCY=2`) hold about 1.1 GB of scratch at peak: each has 352 MB of clone and checkout, CodeGraph's 116 MB `.codegraph/`, and the 58 MB `text.db` build in the cache.
 - **Why not the bundle.** This answers ADR 0005 §8's "to verify": a blobless clone *can* be bundled (git 2.36's `git bundle create --filter=blob:none` writes a v3 bundle), but git refuses to clone one ("cannot clone from filtered bundle"), so a restore is `git init`, the promisor settings by hand, `unbundle` and `update-ref`. It saves about 5 s on ERPNext. It costs a mutable object per repo (or 74 MB per commit), an upload on every sync, and **every commit's author name and email in the bucket**, where ADR 0005 §6 keeps an email in memory and stores only its hash. Rejected.
-- **Why not `--shallow-since`.** It is the fastest, and prod-0001 §6 planned it, but the commits at the cut list every file they hold as changed, which inflates `churn_365d` for every file older than the cut. Rejected.
+- **Why not `--shallow-since`.** It is the fastest, but the commits at the cut list every file they hold as changed, which inflates `churn_365d` for every file older than the cut. Rejected.
 - `# Note:` the clone fetches every branch's commits. A fetch by commit ID (`git fetch --filter=blob:none origin <sha>` after `git init`: 15 s in all on ERPNext, identical history) is the upgrade if clone time matters. It needs a host that serves a commit by ID: GitHub does, and a `file://` test remote needs `uploadpack.allowAnySHA1InWant`.
 
 ### P.4 The runner seam: `IQ_INDEX_RUNNER`
@@ -326,8 +326,6 @@ In addition: systems of record stay read-only (git only clones), the token still
 | 15 §8 | The worker's compose lines without `IQ_WORKSPACE_DIR` or the `workspace` volume. |
 | ADR 0005 §1 and §8 | A note on each: ADR 0018 phase 2 replaces the persistent clone; the bundle is rejected on measurement; the job is phase 3. |
 
-prod-0001 is outside the repo and isn't edited.
-
 ### P.10 Tests
 
 **Integration** (`make up`, then `make test-int` on its own Redis db while the compose worker runs; a `file://` remote with `workspace.PROTOCOLS` extended, as `test_workspace.py` does; `TMPDIR` set to a directory the test owns):
@@ -347,7 +345,7 @@ prod-0001 is outside the repo and isn't edited.
 
 ### P.12 Consequences
 
-- **No source on the worker between syncs.** During a sync the worker holds one repo's checkout in a 0700 temporary directory; afterwards only `text.db` stays, in the cache, for at most 30 minutes idle. ADR 0005 §8's "nothing persists on the api or the worker" then holds, with the short-lived cache that section allows. prod-0001 §6's stricter "GCS holds none" was already superseded by ADR 0005 §8, which put `text.db` in the bucket. "No source on a backend server" while a sync runs needs phase 3's job.
+- **No source on the worker between syncs.** During a sync the worker holds one repo's checkout in a 0700 temporary directory; afterwards only `text.db` stays, in the cache, for at most 30 minutes idle. ADR 0005 §8's "nothing persists on the api or the worker" then holds, with the short-lived cache that section allows. "No source on a backend server" while a sync runs needs phase 3's job.
 - **Source in the bucket is encrypted with our own key and kept under the org's prefix,** deleted by Purge and disconnect, and expired at 30 days.
 - **A changed-commit sync is about 20 s slower** on a repo the size of ERPNext, and downloads the repo's history every time (134 MB for ERPNext, plus the blobs at the head). An unchanged commit costs nothing.
 - **A second worker works:** it reads the bucket, keeps its own cache, and holds no clone.
