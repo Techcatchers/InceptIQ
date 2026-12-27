@@ -161,6 +161,10 @@ Issues and pull requests are welcome: [fork the repo](https://github.com/Techcat
 
 If INCEPTIQ is useful to you, a ⭐ helps other people find it.
 
+## Author
+
+Built and maintained by [Rishabh Agrawal](https://techcatchers.github.io/), a senior backend and applied AI engineer. You'll find my other projects and articles in [my portfolio](https://techcatchers.github.io/).
+
 ## Licence
 
 [Apache License 2.0](LICENSE). Copyright 2026 Rishabh Agrawal.
