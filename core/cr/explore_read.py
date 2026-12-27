@@ -70,6 +70,9 @@ class Card:
     since: datetime | None = None
     """When the newest decision in force was made: a reading older than it is read
     again, with the answer on the card."""
+    answers: tuple[str, ...] = ()
+    """Each question about the behaviour with its answer in force: the code search looks
+    for what they name too (customer credits, say), which the request may never say."""
 
 
 @dataclass

@@ -15,6 +15,7 @@ from core.agents.protolab.inputs import Inputs, SystemIn
 from core.agents.protolab.structure_check import NO_DATABASE
 from core.agents.protolab.tests.test_no_database import FIELD, LANGUAGES
 from core.agents.protolab.tests.test_structure import framed
+from core.cr import explore_read
 from core.cr.prototype import inputs
 from core.cr.snapshot import System
 from core.knowledge.impact import ImpactFile, ImpactSymbol
@@ -109,7 +110,9 @@ async def _read(
 async def test_the_chosen_functions_are_read_by_ref_keeping_their_rank(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    chosen = [_symbol("net", 2), _symbol("gross", 1), _symbol("old", 3)]
+    """One read as staying as it is comes last, marked, whatever its rank: today's
+    result may pass through it (SIM-0019)."""
+    chosen = [_symbol("net", 3), _symbol("gross", 2), _symbol("stays", 1)]
     unlikely = {chosen[2].ref: SimpleNamespace(changes="unlikely")}
     out, read, asked = await _read(
         monkeypatch,
@@ -118,12 +121,40 @@ async def test_the_chosen_functions_are_read_by_ref_keeping_their_rank(
         touched=[_symbol("helper", None)],  # touched, not chosen
         unlikely=unlikely,
     )
-    assert asked == [[chosen[0].ref, chosen[1].ref]]  # unlikely and touched left out
+    assert asked == [[s.ref for s in chosen]]  # touched left out
     assert read == [REPO]
     (sent,) = out
     assert sent.ref.id == f"code:{REPO}"
-    assert [p.ref for p in sent.pieces] == [chosen[1].ref, chosen[0].ref]  # by rank
+    assert [(p.ref, p.unchanged) for p in sent.pieces] == [
+        (chosen[1].ref, False),  # by rank
+        (chosen[0].ref, False),
+        (chosen[2].ref, True),
+    ]
     assert not sent.data_model
+
+
+async def test_a_repo_with_nothing_to_change_is_still_not_sent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """ADR 0016 §3: every function read as staying as it is means not linked."""
+    other = "acme/erpnext"
+    chosen = [_symbol("net", 1), _symbol("invoice", 2, other)]
+    unlikely = {chosen[1].ref: SimpleNamespace(changes="unlikely")}
+    out, read, _ = await _read(
+        monkeypatch, chosen, [_system(REPO), _system(other)], unlikely=unlikely
+    )
+    assert [s.ref.label for s in out] == [REPO]
+    assert read == [REPO, other]
+
+
+async def test_the_cap_drops_an_unchanged_function_before_one_that_changes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cap = explore_read.MAX_FUNCTIONS
+    chosen = [_symbol(f"f{n}", n) for n in range(1, cap + 2)]
+    unlikely = {chosen[0].ref: SimpleNamespace(changes="unlikely")}
+    (sent,), _, _ = await _read(monkeypatch, chosen, [_system(REPO)], unlikely=unlikely)
+    assert [p.ref for p in sent.pieces] == [s.ref for s in chosen[1:]]
 
 
 async def test_a_repo_whose_index_holds_a_doctype_has_a_data_model(

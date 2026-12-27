@@ -197,6 +197,8 @@ def test_no_code_question_reaches_the_explorers_card_or_the_approval() -> None:
     assert "code.author_membership" not in card.text
     assert card.asked == frozenset({"comp.policy.by"})
     assert "comp.policy.by" in card.text
+    said = f"{behaviour.text} {found.decisions['D-0143'].value}"
+    assert card.answers == (said,)  # never the author's
     review = bundle(
         cr=CR.model_copy(update={"status": "in_business_review"}),
         questions=[behaviour, author],

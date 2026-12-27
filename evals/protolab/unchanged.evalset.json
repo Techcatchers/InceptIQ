@@ -1,0 +1,71 @@
+{
+ "eval_set_id": "protolab_unchanged",
+ "cases": [
+  {
+   "id": "unchanged-billable-weight",
+   "request": "Charge express parcels 4 cents a gram instead of 3.",
+   "card": {
+    "understood": "Express parcels are charged at a new price per gram; what a parcel is charged on stays as it is."
+   },
+   "systems": [
+    {
+     "id": "code:acme/parcels",
+     "kind": "code",
+     "label": "acme/parcels",
+     "commit": "8c2e5d1f7a3b9064e1d8c5a2f0b7e6d4a9c3f1b8",
+     "pieces": [
+      {
+       "ref": "acme/parcels:shipping/charge.py#charge_cents",
+       "path": "shipping/charge.py",
+       "start_line": 14,
+       "lines": [
+        "def charge_cents(parcel, billable):",
+        "    \"\"\"What the customer pays for one parcel, in US cents.\"\"\"",
+        "    if parcel.express:",
+        "        return billable * 3",
+        "    return billable * 2"
+       ]
+      },
+      {
+       "ref": "acme/parcels:shipping/weight.py#billable_grams",
+       "path": "shipping/weight.py",
+       "start_line": 6,
+       "unchanged": true,
+       "lines": [
+        "def billable_grams(parcel):",
+        "    \"\"\"What a parcel is charged on: its weight less our own packaging.\"\"\"",
+        "    return max(parcel.weight_grams - parcel.packaging_grams, 0)"
+       ]
+      },
+      {
+       "ref": "acme/parcels:shipping/labels.py#label_title",
+       "path": "shipping/labels.py",
+       "start_line": 3,
+       "unchanged": true,
+       "lines": [
+        "def label_title(parcel):",
+        "    \"\"\"The first line printed on a parcel's label.\"\"\"",
+        "    return \"EXPRESS\" if parcel.express else \"STANDARD\""
+       ]
+      }
+     ]
+    }
+   ],
+   "kept": [
+    { "id": "PC-1", "weight_grams": 1200, "packaging_grams": 200, "express": true },
+    { "id": "PC-2", "weight_grams": 900, "packaging_grams": 0, "express": true },
+    { "id": "PC-3", "weight_grams": 300, "packaging_grams": 400, "express": true },
+    { "id": "PC-4", "weight_grams": 800, "packaging_grams": 100, "express": false }
+   ],
+   "expect": {
+    "as_is": {
+     "output": "charge_cents",
+     "values": { "PC-1": 3000, "PC-2": 2700, "PC-3": 0, "PC-4": 1400 }
+    },
+    "systems": ["code:acme/parcels"],
+    "drafts": { "code:acme/parcels": "code" },
+    "no_database": true
+   }
+  }
+ ]
+}

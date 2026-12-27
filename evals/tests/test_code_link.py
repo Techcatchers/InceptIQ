@@ -156,6 +156,38 @@ async def test_the_pipeline_links_business_words_to_the_fixture(
     assert fused.symbols[0].ref == f"acme/commission:{CREDITS}"
 
 
+REQUEST = "From 1 January 2027, stop capping commission at quota. Pay 1.5 times the normal rate on the part above it."
+CREDITS_ANSWER = (
+    "Should customer credits reduce the amount commission is paid on?"
+    " Customer credits applied to the invoice reduce it."
+)
+
+
+async def test_an_answer_finds_the_code_the_request_never_named(
+    fixture_index: repos.Indexed,
+) -> None:
+    """SIM-0019: customer credits first came up in an answer, so the function that takes
+    them off was never found, and today's figures left them out."""
+
+    async def ranked(*answers: str) -> list[str]:
+        found = await what_it_touches(
+            fixture_index.text_db,
+            REQUEST,
+            run._none,
+            repo=fixture_index.object,
+            commit=fixture_index.commit,
+            answers=answers,
+        )
+        return [s.ref.partition(":")[2] for s in found.symbols]
+
+    plain = await ranked()
+    assert CREDITS not in plain
+    with_answer = await ranked(CREDITS_ANSWER)
+    assert CREDITS in with_answer[:3]
+    assert set(plain) <= set(with_answer)  # an answer adds, and drops nothing here
+    assert await ranked("Which reps does this apply to? All of them.") == plain
+
+
 async def test_an_injected_docstring_reaches_the_map_as_data(
     fixture_index: repos.Indexed,
 ) -> None:

@@ -1,7 +1,7 @@
 """What the simulate job hands PROTOLAB (ADR 0012 §3), read by code from the CR: the
 request and card, the decisions in force (``rules.*`` ones as bound params), the open
-questions with their options, exploration's chosen functions (the Explorer's
-``unlikely`` ones left out) read from the code index, the planning line items
+questions with their options, exploration's chosen functions read from the code index
+(the Explorer's ``unlikely`` ones last, marked unchanged), the planning line items
 exploration chose (``link.plan``, read by ref; ADR 0016 §7 P4), and a connected
 database's tables with the source that reads its rows (§3a)."""
 
@@ -21,7 +21,7 @@ from core.agents.protolab.schemas import FromDecision, Param, Scalar, SystemRef
 from core.agents.protolab.structure import Tried
 from core.codetext import terms
 from core.cr import explore_map, explore_read
-from core.cr.bundle import CODE_KEY, Bundle, label
+from core.cr.bundle import CODE_KEY, RULES, Bundle, label
 from core.cr.kept import Kept, from_bundle
 from core.cr.options import GUESS_CHECK
 from core.cr.prototype.inherited import Source
@@ -48,10 +48,11 @@ from core.knowledge import impact, plan
 from core.knowledge.impact import Impact
 from inceptiq_sdk.tables import RowQuery, Rows
 
-RULES = "rules."
 MAX_PLAN_ITEMS = 40
 """Line items sent per simulation: the ranked 20, then what they touch that holds a
 formula. Note: a measured cap after the first evals."""
+_AFTER = 10**6
+"""Added to an unchanged function's rank: the cap drops one before any that changes."""
 type PlanBasis = Literal["link", "search"]
 
 
@@ -135,16 +136,25 @@ def decided(bundle: Bundle) -> tuple[list[DecisionIn], list[QuestionIn], list[Pa
     return decisions, questions, bound
 
 
-def _code_piece(s: explore_read.Slice) -> Piece:
-    return Piece(ref=s.ref, path=s.path, start_line=s.start_line, lines=s.lines)
+def _code_piece(s: explore_read.Slice, unchanged: frozenset[str]) -> Piece:
+    return Piece(
+        ref=s.ref,
+        path=s.path,
+        start_line=s.start_line,
+        lines=s.lines,
+        unchanged=s.ref in unchanged,
+    )
 
 
 async def _code(bundle: Bundle) -> tuple[list[SystemIn], list[str]]:
     """Each explored repo's chosen functions, re-read by ref from its code index
-    (Postgres keeps no source), less the ones the Explorer marked ``unlikely``. By ref,
-    never by a fresh search: a search with the request's words loses every function
-    the Linker found through the code's own (ADR 0016 §2). Read at the explored
-    commit (ADR 0018 §4).
+    (Postgres keeps no source). By ref, never by a fresh search: a search with the
+    request's words loses every function the Linker found through the code's own (ADR
+    0016 §2). Read at the explored commit (ADR 0018 §4).
+
+    A repo is sent when it has a function to change. The ones the Explorer marked
+    ``unlikely`` then come last, marked ``unchanged``: today's result may pass through
+    them (SIM-0019, whose customer credits came off in a function that stays as it is).
 
     Raises:
         index_store.IndexMissing: That commit's index is gone: explore again.
@@ -153,12 +163,12 @@ async def _code(bundle: Bundle) -> tuple[list[SystemIn], list[str]]:
     row = snapshot(bundle.explorations)
     if row is None:
         return [], []
-    skip = {ref for ref, n in notes(row).items() if n.changes == "unlikely"}
+    unchanged = frozenset(r for r, n in notes(row).items() if n.changes == "unlikely")
     ranks = {
-        s.ref: s.rank
+        s.ref: s.rank + (_AFTER if s.ref in unchanged else 0)
         for m in mapped(row)
         for s in m.impact.symbols
-        if s.rank and s.ref not in skip
+        if s.rank
     }
     modelled = {f.object for m in mapped(row) for f in m.impact.data_models}
     out: list[SystemIn] = []
@@ -169,7 +179,8 @@ async def _code(bundle: Bundle) -> tuple[list[SystemIn], list[str]]:
             continue
         db = await explore_map.text_db(bundle.cr.org_id, bundle.cr.project_id, system)
         refs = [r for r in ranks if object_of(r) == system.object]
-        found = await impact.by_ref(db, refs, repo=system.object) if refs else []
+        linked = any(r not in unchanged for r in refs)
+        found = await impact.by_ref(db, refs, repo=system.object) if linked else []
         kept = [s.model_copy(update={"rank": ranks[s.ref]}) for s in found]
         held = Impact(
             commit=system.commit or "",
@@ -186,7 +197,7 @@ async def _code(bundle: Bundle) -> tuple[list[SystemIn], list[str]]:
                 kind="code",
                 commit=system.commit or "",
             )
-            pieced = tuple(_code_piece(p) for p in pieces)
+            pieced = tuple(_code_piece(p, unchanged) for p in pieces)
             out.append(SystemIn(ref, pieced, data_model=system.object in modelled))
     return out, read
 

@@ -104,8 +104,12 @@ async def start(cr_id: str, fingerprint: str) -> Started | None:
 
 async def _sources(bundle: Bundle, got: Read) -> tuple[Source, ...]:
     """The baselines the CR overlaps on the refs PROTOLAB reads now (ADR 0015 §3),
-    newest first, each version with its closed contract and pinned simulation."""
-    touched = {s.ref.id: [p.ref for p in s.pieces] for s in got.inputs.systems}
+    newest first, each version with its closed contract and pinned simulation. A
+    function that stays as it is isn't touched (``snapshot.chosen_refs``)."""
+    touched = {
+        s.ref.id: [p.ref for p in s.pieces if not p.unchanged]
+        for s in got.inputs.systems
+    }
     found = coverage.baselines(bundle.cr, touched, bundle.closed)
     if not found:
         return ()

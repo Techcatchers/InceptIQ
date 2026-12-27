@@ -44,7 +44,7 @@ from core.agents.protolab.schemas import (
 from core.agents.protolab.structure import MAX_LABEL
 from core.agents.runtime.run import AgentSpec
 
-VERSION = "0.7.8"
+VERSION = "0.7.9"
 TWO_RUNS = True
 """ADR 0012 §12's switch: two generators and their own cases in place of k = 3, on
 since 0.6.0 (§12.14 row 7). The eval
@@ -144,7 +144,15 @@ def _attrs(pairs: Iterable[tuple[str, str | None]]) -> str:
 
 def _piece(piece: Piece, commit: str) -> str:
     if piece.module is None:
-        attrs = _attrs((("ref", piece.ref), ("path", piece.path), ("commit", commit)))
+        stays = "true" if piece.unchanged else None
+        attrs = _attrs(
+            (
+                ("ref", piece.ref),
+                ("path", piece.path),
+                ("commit", commit),
+                ("unchanged", stays),
+            )
+        )
         return f"<slice {attrs}>\n{data(piece.text())}\n</slice>"
     attrs = _attrs(
         (
