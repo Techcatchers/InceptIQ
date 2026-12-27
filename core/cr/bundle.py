@@ -80,6 +80,8 @@ ARCHIVED = "This request is archived"
 """The 409 for a write to an archived CR: unarchive it first."""
 CODE_KEY = "code."
 """Code questions: out of the fingerprint, the open answers and behaviour (ADR 0007)."""
+RULES = "rules."
+"""A PROTOLAB param that somebody decided (the guess check's question)."""
 CHANGE_TYPES: tuple[ChangeType, ...] = get_args(ChangeType.__value__)
 KEPT = "kept"
 """A person's kept record (ADR 0012 §4): in the fingerprint, never an engine input."""

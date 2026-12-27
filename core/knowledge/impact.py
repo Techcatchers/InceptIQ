@@ -17,13 +17,15 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from core.codetext import FileHit, TextIndex, terms
+from core.codetext import FileHit, SymbolHit, TextIndex, terms
 from core.db import Session
 from core.db.repos import graph
 
 K_FILES, K_SYMBOLS, K_MODELS = 10, 20, 5  # hybrid-fn as measured: 0.65 / 0.58
 RRF_K = 60
 """Reciprocal-rank fusion's constant, as in ADR 0005 §4 (ADR 0016 §2)."""
+K_PER_ANSWER, K_ANSWERED = 2, 6
+"""Functions one answer, and all of a CR's answers, may add to a repo's ranking."""
 # Note: the ADR names SLICE_LINES but no value; 100 lines keeps 20 slices near 20K
 # tokens. Tune on the E4 run (task 6).
 SLICE_LINES = 100
@@ -223,23 +225,52 @@ def _by_area(link: RepoLink, ix: TextIndex, words: list[str]) -> dict[str, list[
     return found
 
 
+def _answered(
+    ix: TextIndex, answers: Sequence[str], searched: set[str]
+) -> dict[str, SymbolHit]:
+    """The functions the people's answers name, by ref, best first (ADR 0016 §2,
+    amended 27 Dec): each answer's words that nothing searched for yet, looked for on
+    their own, so many answers never outweigh the request. A function must hold two of
+    them (or the only one), and an answer adds at most ``K_PER_ANSWER``."""
+    found: dict[str, SymbolHit] = {}
+    lists: list[list[str]] = []
+    for answer in answers:
+        new = [w for w in dict.fromkeys(terms(answer)) if w not in searched]
+        if not new:
+            continue
+        paths = [f.path for f in ix.files(new, K_FILES)]
+        hits = [
+            h
+            for h in ix.symbols(new, paths, K_SYMBOLS, SLICE_LINES)
+            if len(set(h.terms)) >= min(2, len(new))
+        ][:K_PER_ANSWER]
+        for h in hits:
+            found.setdefault(h.ref, h)
+        lists.append([h.ref for h in hits])
+    return {ref: found[ref] for ref in fuse(lists)[:K_ANSWERED]}
+
+
 def _concept(terms_hit: Sequence[str]) -> list[Why]:
     return [Why(kind=WhyKind.CONCEPT, terms=list(terms_hit))] if terms_hit else []
 
 
 def _linked(
-    text_db: Path, query: str, repo: str, link: RepoLink
+    text_db: Path, query: str, repo: str, link: RepoLink, answers: Sequence[str]
 ) -> tuple[list[ImpactFile], list[ImpactSymbol], list[ImpactFile]]:
     """ADR 0016 §2: files by fusing the text's list with the Linker's (its areas' files,
     then ``file_fts`` over its terms); functions by fusing the areas' named functions
     with ``symbol_fts`` over the query's words and the terms, inside the chosen files.
-    Data models are the text's alone."""
+    The functions the answers name (``_answered``) and their files are one more list
+    in each. Data models are the text's alone."""
     words = terms(query)
     with closing(TextIndex(text_db)) as ix:
         text = {h.path: h for h in ix.files(words, K_FILES)}
         areas = _by_area(link, ix, words)
         by_terms = {h.path: h for h in ix.files(link.terms, K_FILES)}
-        chosen = fuse([list(text), [*areas, *by_terms]])[:K_FILES]
+        answered = _answered(ix, answers, {*words, *link.terms})
+        theirs_too = [h.path for h in answered.values()]
+        chosen = fuse([list(text), [*areas, *by_terms], theirs_too])[:K_FILES]
+        answered = {r: h for r, h in answered.items() if h.path in chosen}
         named: dict[str, list[int]] = {}
         for a in link.areas:
             for fn in a.functions:
@@ -250,7 +281,9 @@ def _linked(
             h.ref: h
             for h in ix.symbols([*words, *link.terms], chosen, K_SYMBOLS, SLICE_LINES)
         }
-        picked = fuse([[r for r in named if r in looked], list(hits)])[:K_SYMBOLS]
+        picked = fuse([[r for r in named if r in looked], list(hits), list(answered)])[
+            :K_SYMBOLS
+        ]
         models = ix.models(words, K_MODELS)
     files = [
         ImpactFile(
@@ -272,9 +305,10 @@ def _linked(
     query_words = set(words)
     symbols: list[ImpactSymbol] = []
     for i, ref in enumerate(picked, 1):
-        h = hits.get(ref) or looked[ref]
+        h = hits.get(ref) or looked.get(ref) or answered[ref]
         said = [t for t in h.terms if t in query_words] if ref in hits else []
         theirs = [t for t in h.terms if t not in query_words] if ref in hits else []
+        said += answered[ref].terms if ref in answered else []
         why = [Why(kind=WhyKind.CONCEPT, area=n) for n in named.get(ref, [])]
         if said:
             why.insert(0, Why(kind=WhyKind.TEXT_HIT, terms=said))
@@ -295,7 +329,7 @@ def _linked(
     return files, symbols, _ranked(repo, models)
 
 
-async def what_it_touches(
+async def what_it_touches(  # noqa: PLR0913 - what the ranking reads, by name
     text_db: Path,
     query: str,
     neighbours: Neighbours,
@@ -303,6 +337,7 @@ async def what_it_touches(
     repo: str,
     commit: str,
     link: RepoLink | None = None,
+    answers: Sequence[str] = (),
 ) -> Impact:
     """Rank where ``query`` (the CR's text and card slots) lands in one repo, then list
     what the chosen functions touch.
@@ -315,9 +350,13 @@ async def what_it_touches(
         commit: The SHA ``text_db`` was built at.
         link: LOGIQ's Linker's areas and terms for this repo, fused with the text's
             ranking (``_linked``); none, or an empty one, ranks as today.
+        answers: The decisions in force, each question with its answer: what they name
+            and the query doesn't is found too; none ranks as today.
     """
-    if link is not None and (link.areas or link.terms):
-        found = await asyncio.to_thread(_linked, text_db, query, repo, link)
+    if answers or (link is not None and (link.areas or link.terms)):
+        found = await asyncio.to_thread(
+            _linked, text_db, query, repo, link or RepoLink(), answers
+        )
     else:
         found = await asyncio.to_thread(_find, text_db, query, repo)
     files, symbols, models = found

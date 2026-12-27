@@ -16,7 +16,7 @@ from core import index_store
 from core.agents.logiq.schemas import Ambiguity
 from core.blobs import BlobError
 from core.cr import asking, explore_read, reread
-from core.cr.bundle import CODE_KEY, Bundle, load
+from core.cr.bundle import CODE_KEY, RULES, Bundle, load
 from core.cr.explore_read import Card
 from core.cr.question_states import IN_FORCE
 from core.cr.snapshot import System
@@ -249,11 +249,11 @@ def explorer_card(bundle: Bundle, slots: Sequence[SlotRow]) -> Card:
     )
     behaviour = [q for q in bundle.questions if not q.key.startswith(CODE_KEY)]
     in_force = [
-        (q.key, d)
+        (q, d)
         for q in behaviour
         if (d := bundle.decisions.get(q.decision_id or "")) and d.status in IN_FORCE
     ]
-    decided = [(k, d.value) for k, d in in_force]
+    decided = [(q.key, d.value) for q, d in in_force]
     # A premise question answered (LOGIQ 0.9.0): the request's claim about today was
     # wrong, so its echoes (the understood text, ``change.from``) leave the card; the
     # requester's answer, in the decisions, says what changes (CR-1062, 23 Nov).
@@ -279,6 +279,9 @@ def explorer_card(bundle: Bundle, slots: Sequence[SlotRow]) -> Card:
         replies=replies,
         held=waiting,
         since=max((d.decided_at for _, d in in_force), default=None),
+        answers=tuple(
+            f"{q.text} {d.value}" for q, d in in_force if not q.key.startswith(RULES)
+        ),
     )
 
 
@@ -330,6 +333,7 @@ async def map_impact(
                 repo=system.object,
                 commit=system.commit or "",
                 link=(links or {}).get(system.object),
+                answers=card.answers,
             )
             ids = await explorations.node_ids(
                 session, cr.project_id, [s.ref for s in touched.symbols]

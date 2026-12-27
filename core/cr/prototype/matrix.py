@@ -9,10 +9,13 @@ from core.agents.protolab import cells, pick
 from core.agents.protolab.accept import reads
 from core.agents.protolab.checks import same
 from core.agents.protolab.inputs import Inputs
+from core.agents.protolab.pieces import Piece
 from core.agents.protolab.schemas import (
     Assumed,
     Frame,
+    FromCite,
     FromQuestion,
+    Logic,
     Matrix,
     Outputs,
     Param,
@@ -198,6 +201,18 @@ def _kinds(frame: Frame) -> dict[str, str]:
     }
 
 
+def _used(pieces: Sequence[Piece], frame: Frame, logic: Sequence[Logic]) -> list[Piece]:
+    """The pieces a system's figures rest on: every one that may change, and an
+    ``unchanged`` one only when the frame or a program cites it, so an edit to one
+    nothing used is never read as a change to this logic (act 6)."""
+    cited = {*frame.cites}
+    cited |= {p.source.cite for p in frame.params if isinstance(p.source, FromCite)}
+    for lg in logic:
+        parts = (lg.as_is, lg.to_be, *lg.today, *lg.after)
+        cited |= {c.ref for part in parts for c in part.cites}
+    return [p for p in pieces if not p.unchanged or p.ref in cited]
+
+
 def _system(
     ref: SystemRef, inputs: Inputs, frame: Frame, runs: Sequence[Run], chosen: int
 ) -> SystemRef:
@@ -207,6 +222,7 @@ def _system(
         for r in runs
     ]
     mine = by_run[chosen]
+    pieces = _used(pieces, frame, [lg for lg in by_run if lg is not None])
     status, reason = cells.structure(
         [reads(lg.to_be.code, frame) for lg in by_run if lg is not None], _kinds(frame)
     )

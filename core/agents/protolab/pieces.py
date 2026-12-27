@@ -1,7 +1,7 @@
 """One cited piece of a system's source as PROTOLAB was sent it (ADR 0012 §3). Pure:
 conformance and act 6's checks import it without the read path."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Piece:
     """The file (code) or ``<module> / <name>`` (planning)."""
     start_line: int
     lines: tuple[str, ...]
+    unchanged: bool = field(default=False, kw_only=True)
+    """LOGIQ read it as staying as it is: sent since today's result may use it."""
     module: str | None = None
     """Planning only, as are the name, format, lists and model."""
     name: str | None = None

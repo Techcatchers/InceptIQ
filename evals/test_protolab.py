@@ -67,6 +67,12 @@ async def test_protolab_code_only(eval_run: EvalRun, sandbox_url: str) -> None:
     assert_gates(await run_set(eval_run, cases.CODE_ONLY, sandbox_url))
 
 
+async def test_protolab_unchanged(eval_run: EvalRun, sandbox_url: str) -> None:
+    """SIM-0019's shape (0.7.9): today's figures rest on a function that doesn't change,
+    beside one that plays no part."""
+    assert_gates(await run_set(eval_run, cases.UNCHANGED, sandbox_url))
+
+
 async def test_protolab_rounding(eval_run: EvalRun, sandbox_url: str) -> None:
     """CR-1063's shape (0.7.0): a decimal output declared first, with the request's
     rounding rule, and every stored figure of it rounded by code."""

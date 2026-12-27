@@ -202,6 +202,46 @@ async def test_a_directory_ref_adds_its_best_files(text_db: Path) -> None:
     assert "app/util.py" not in {f.path for f in got.files}
 
 
+@pytest.mark.anyio
+async def test_an_answer_brings_in_what_the_request_never_named(text_db: Path) -> None:
+    q = "Round the money shown"
+    plain = await what_it_touches(text_db, q, Graph({}), repo=REPO, commit="abc")
+    assert NET not in [s.ref for s in plain.symbols]
+    got = await what_it_touches(
+        text_db,
+        q,
+        Graph({}),
+        repo=REPO,
+        commit="abc",
+        answers=["Do customer credits come off first? Yes, credits come off."],
+    )
+    net = next(s for s in got.symbols if s.ref == NET)
+    assert net.why == [Why(kind=WhyKind.TEXT_HIT, terms=["credits", "customer"])]
+    assert net.source is not None
+    assert net.path in [f.path for f in got.files]
+    assert {s.ref for s in plain.symbols} <= {s.ref for s in got.symbols}
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Yes",  # no word to look for
+        "Pay commission",  # both already searched for
+        "Which customer region first? The northern one.",  # one word of many
+    ],
+)
+async def test_an_answer_that_names_no_code_ranks_as_before(
+    text_db: Path, answer: str
+) -> None:
+    q = "Pay commission by rate"
+    plain = await what_it_touches(text_db, q, Graph({}), repo=REPO, commit="abc")
+    got = await what_it_touches(
+        text_db, q, Graph({}), repo=REPO, commit="abc", answers=[answer]
+    )
+    assert got == plain
+
+
 def test_fusion_orders_by_reciprocal_rank_then_best_rank() -> None:
     assert fuse([["a", "b", "c"], ["c", "a"]]) == ["a", "c", "b"]
     assert fuse([["a"], ["b"]]) == ["a", "b"]  # a tie: by best rank, then the item

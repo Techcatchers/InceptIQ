@@ -30,6 +30,8 @@ DEV = HERE / "simulate.evalset.json"
 HELD_OUT = HERE / "simulate_held_out.evalset.json"
 CODE_ONLY = HERE / "code_only.evalset.json"
 """CR-1061's shape: code with no database and no data model (no proposed tables)."""
+UNCHANGED = HERE / "unchanged.evalset.json"
+"""0.7.9: today's result passes through a function that stays as it is (SIM-0019)."""
 ROUNDING = HERE / "rounding.evalset.json"
 """0.7.0's shape (CR-1063): a decimal output with the request's rounding rule."""
 HELD_OUT_INHERITED = HERE / "inherited_held_out.evalset.json"
@@ -113,6 +115,7 @@ def _piece(raw: dict[str, Any]) -> Piece:
         path=raw["path"],
         start_line=raw.get("start_line", 1),
         lines=tuple(raw["lines"]),
+        unchanged=raw.get("unchanged", False),
         module=raw.get("module"),
         name=raw.get("name"),
         format=raw.get("format"),

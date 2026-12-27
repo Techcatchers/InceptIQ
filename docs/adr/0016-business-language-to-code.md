@@ -83,6 +83,14 @@ class LinkerOutput(Out):
 - **Pre-registered variant:** if the fused ranking fails E4's non-regression gate (§6), the ADR 0006 split replaces it: the text decides when it found `K_FILES` files, and the Linker's list fills the rest. Neither variant is tuned on held-out cases.
 - **PROTOLAB reads the chosen functions by ref.** `core/cr/prototype/inputs._code` re-ranks with the plain query today, so it would lose every function the Linker found. It switches to `impact.by_ref` with the snapshot's chosen refs, the reader act 6 already uses.
 
+**Amendment, 27 Dec 2026: the answers are searched for too.** The ranking read the request and the card's slots, never what people answered. In a simulation of the sample project (SIM-0019), customer credits first came up in an answer, so the function that takes them off was never chosen, PROTOLAB was never sent it, and today's figures left the credits out.
+- **What is searched:** each decision in force about the behaviour, its question with its answer (`Card.answers`). Questions about the code (`code.*`) and PROTOLAB's own params (`rules.*`) are left out.
+- **How it ranks:** one more list in the fusion, for files and for functions (`impact._answered`). Each answer is looked for on its own, with only the words nothing else searched for, so ten answers can't outweigh the request. A function counts when it holds at least two of those words (or the only one). An answer adds at most two functions, and all of them at most six per repo.
+- **Cost:** none. It is text search in the stored index: no model call, and the Linker's `input_hash` doesn't change, so its stored areas are still reused after an answer.
+- **With no decision in force, the ranking is as before,** so E4's and `code_link`'s numbers stand.
+- **Not covered:** a planning model's line items still rank on the request, the slots and the Linker's areas. They already bring the line items they touch.
+- **Weighed:** adding the answers to the query (their words swamp the request's on a long card, and every answer re-asks the Linker), and sending every caller and callee of a chosen function (many edges are guesses by name, and none leads to the credits function here).
+
 ### 3. What counts as linked, how risk is derived, and what the business sees
 
 **Linked** means at least one chosen function that the Explorer didn't mark `unlikely` (or a chosen function it didn't read).
@@ -94,7 +102,7 @@ class LinkerOutput(Out):
 - **Risk:** each repo that was read but not linked raises the level one step and keeps it provisional, as a failed read does (03 §2.3, FR-7 AC4). An unknown impact must never read as a low one. (Open question 2.)
 
 **Risk for an outcome-only request.** The rubric doesn't change (ADR 0007 §4). Two inputs move:
-- **The impact set** becomes the files holding a chosen function that the Explorer didn't mark `unlikely` (`snapshot.impact_set`). `prototype.inputs` already drops `unlikely` functions. For a fused ranking this keeps a concept hit that the Explorer rejected out of risk and owners. It changes every CR's set, so the test that pins CR-1042's level is re-run (open question 3).
+- **The impact set** becomes the files holding a chosen function that the Explorer didn't mark `unlikely` (`snapshot.impact_set`). `prototype.inputs` already drops `unlikely` functions (until 27 Dec 2026: it now sends them last, marked `unchanged`, when their repo has a function to change; ADR 0012 §3). For a fused ranking this keeps a concept hit that the Explorer rejected out of risk and owners. It changes every CR's set, so the test that pins CR-1042's level is re-run (open question 3).
 - **The sizing ("how much of a change")** is code's counts: files, functions, call sites, untested files, owners and the level. No model estimates it.
 
 **What the business sees (Impact):**
