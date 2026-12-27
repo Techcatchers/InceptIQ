@@ -140,6 +140,27 @@ def test_a_helper_that_computes_and_traces_is_the_programs_own(body: str) -> Non
     assert today_check.gaps(today(code), framed(), PIECES) == {}
 
 
+@pytest.mark.parametrize(
+    ("line", "owed"),
+    [
+        ("    policy = POLICIES.for_date(deal.region)", False),
+        ("    policy = POLICIES.for_date(when=deal['region'])", False),
+        ("    policy = capped(deal.region)", True),  # the cited code defines it
+        ("    policy = max(deal.region, 0)", True),  # Python's own: it computes
+        ("    policy = POLICIES.for_date(deal.region + 1)", True),
+        ("    policy = POLICIES.for_date(deal.region) if deal.region else 0", True),
+    ],
+)
+def test_a_value_only_handed_to_a_lookup_isnt_owed(line: str, owed: bool) -> None:
+    """SIM-0018: the code only looks its policy up by the posting date, in code the
+    program wasn't sent, and the record carries the rate that gives."""
+    rate = PIECES[RATE]
+    lines = (*rate.lines, line, "    return policy", "def capped(x):", "    return x")
+    pieces = PIECES | {RATE: replace(rate, lines=lines)}
+    gaps = today_check.gaps(today(WHOLE), framed(), pieces)
+    assert gaps == ({"region": RATE} if owed else {})
+
+
 def test_a_constant_the_code_no_longer_has_isnt_asked_for() -> None:
     """Act 6 reads a system again after its fix, with the contract's frame: the old
     figure is gone from the code, so today's program can't use it."""

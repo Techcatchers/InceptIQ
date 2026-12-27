@@ -8,12 +8,15 @@ than the code does is missed, never refused.
 """
 
 import ast
+import builtins
 import copy
+import textwrap
+from collections import Counter
 from collections.abc import Mapping
 
 from core.agents.protolab import rounding
 from core.agents.protolab.checks import key_reads, param_problems
-from core.agents.protolab.constants_check import identifiers
+from core.agents.protolab.constants_check import NUMBER_CALLS, identifiers
 from core.agents.protolab.figures import Sources
 from core.agents.protolab.pieces import Piece
 from core.agents.protolab.schemas import Frame, FromCite, Logic
@@ -100,6 +103,53 @@ def _computing(code: str) -> str:
     return ast.unparse(_NoTrace(helpers).visit(tree))
 
 
+def _parsed(piece: Piece) -> ast.Module | None:
+    """A Python slice, parsed; None for any other, or one that doesn't parse."""
+    if not piece.path.endswith(".py"):
+        return None
+    try:
+        return ast.parse(textwrap.dedent("\n".join(piece.lines)))
+    except SyntaxError, ValueError, RecursionError, MemoryError:
+        return None
+
+
+def _name(node: ast.expr) -> str | None:
+    """What ``node`` reads: ``closed`` in ``closed``, ``deal.closed`` and
+    ``deal["closed"]``."""
+    match node:
+        case ast.Name(id=name) | ast.Attribute(attr=name):
+            return name
+        case ast.Subscript(slice=ast.Constant(value=str() as name)):
+            return name
+        case _:
+            return None
+
+
+def _looked_up(read: Mapping[str, Piece]) -> dict[str, set[str]]:
+    """By ref, the names its code only hands, as they are, to a call that none of the
+    cited code defines (``POLICIES.for_date(deal.posting_date)``). Today's program can't
+    work that answer out, so the record carries it (the rate) and the name isn't owed."""
+    trees = {ref: tree for ref, p in read.items() if (tree := _parsed(p)) is not None}
+    known = {*dir(builtins), *NUMBER_CALLS} | {
+        n.name
+        for tree in trees.values()
+        for n in ast.walk(tree)
+        if isinstance(n, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
+    }
+    found: dict[str, set[str]] = {}
+    for ref, tree in trees.items():
+        nodes = [n for n in ast.walk(tree) if isinstance(n, ast.expr)]
+        handed = Counter(
+            _name(a)
+            for call in nodes
+            if isinstance(call, ast.Call) and _name(call.func) not in known
+            for a in (*call.args, *(k.value for k in call.keywords))
+        )
+        seen = Counter(map(_name, nodes))
+        found[ref] = {n for n, times in seen.items() if n and times == handed[n]}
+    return found
+
+
 def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, str]:
     """Each record field the cited code reads, and each constant the frame cites from
     it, that ``as_is`` never computes with (one it only shows in the trace isn't used),
@@ -110,12 +160,14 @@ def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, s
     found: dict[str, str] = {}
     refs = dict.fromkeys([*frame.cites, *(c.ref for c in logic.as_is.cites)])
     read = {
-        ref: identifiers(piece)
+        ref: piece
         for ref in refs
         if (piece := pieces.get(ref)) is not None and piece.module is None
     }
+    asked = _looked_up(read)
+    names = {r: identifiers(p) - asked.get(r, set()) for r, p in read.items()}
     for spec in frame.record_schema.fields:
-        ref = next((r for r, names in read.items() if spec.name in names), None)
+        ref = next((r for r, used in names.items() if spec.name in used), None)
         if ref is not None and spec.proposed is None:
             found[spec.name] = ref
     roles = rounding.roles(frame)
