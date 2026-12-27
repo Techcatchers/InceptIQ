@@ -4,7 +4,7 @@ import sys
 from xml.sax.saxutils import escape
 
 INK, MUTED, LINE, ACCENT, ACCENT_BG, PANEL, CHIP = "#1f2937", "#6b7280", "#d1d5db", "#2563eb", "#eff6ff", "#f9fafb", "#ffffff"
-BADGE = {"Live": ("#ecfdf5", "#047857"), "Planned": ("#f3f4f6", "#374151"), "Store": ("#eef2ff", "#4338ca")}
+BADGE = {"Live": ("#ecfdf5", "#047857"), "SDK": ("#eef2ff", "#4338ca")}
 FONT = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 class SVG:
@@ -74,7 +74,7 @@ def high_level(path):
     s.panel(40, 100, 240, 820, "People")
     s.box(56, 140, 208, 102, "Requester", ["Asks in business words", "Answers intent questions"])
     s.box(56, 258, 208, 120, "Departments · people", ["Answer rule questions", "Decide a close call", "Sign the contract"])
-    s.box(56, 394, 208, 84, "Developers · testers", ["Contract + conformance"])
+    s.box(56, 394, 208, 84, "Developers", ["Contract + conformance"])
     s.box(56, 494, 208, 102, "Admin", ["Connects systems (OAuth)", "Knowledge base"])
     # INCEPTIQ
     s.panel(340, 100, 860, 820, "INCEPTIQ", accent=True, note="GCP: Cloud CDN + Cloud Run")
@@ -105,16 +105,15 @@ def high_level(path):
     s.panel(1260, 100, 300, 820, "Connected systems", note="per project")
     rows = [("GitHub App", "Live", "code · a clone per sync"), ("Azure DevOps", "Live", "code · Entra ID or a token"), ("Jira (OAuth 3LO)", "Live", "tickets become CRs"),
             ("Anaplan (OAuth)", "Live", "models · formulas"), ("Database (read-only role)", "Live", "Postgres · MySQL · BigQuery"),
-            ("HubSpot · CRM", "Planned", ""), ("Microsoft 365 (Graph)", "Planned", ""),
-            ("Oracle Fusion · finance", "Planned", ""), ("Third-party plugins", "Store", "SDK only")]
+            ("Your own", "SDK", "a small Python package")]
     for i, (name, b, detail) in enumerate(rows):
-        y = 140 + i * 66
+        y = 140 + i * 100
         s.rect(1276, y, 268, 54, CHIP, LINE, 8)
         s.text(1290, y + 22, name, 13.5, INK, 600)
         bw = s.badge(1290, y + 28, b)
         if detail: s.text(1290 + bw + 8, y + 43, detail, 12, MUTED)
     s.text(1276, 760, "Systems of record are read-only", 12, MUTED)
-    s.text(1276, 778, "Writeback: opt-in, not built", 12, MUTED)
+    s.text(1276, 778, "INCEPTIQ never writes to them", 12, MUTED)
     # Arrows: people, the request path, the stages
     s.arrow([(280, 198), (360, 198)], both=True); s.step(310, 198, 1)
     s.text(310, 178, "ask", 12, MUTED, anchor="middle")
@@ -148,7 +147,7 @@ def high_level(path):
     s.panel(530, 970, 660, 190, "Google Cloud")
     s.chips(546, 1006, 630, ["Cloud Run (api, worker, sandbox)", "Memorystore Redis (saq)", "Cloud CDN + LB (static web)",
                              "Cloud SQL · Postgres + pgvector", "Vertex AI (Claude, Gemini)", "Secret Manager + KMS",
-                             "Cloud NAT (static egress IP)", "BigQuery + Looker (evals)", "Cloud Logging + Trace", "Cloud Storage · code index (CMEK)"])
+                             "Cloud NAT (static egress IP)", "BigQuery (evals)", "Cloud Logging + Trace", "Cloud Storage · code index (CMEK)"])
     s.panel(1220, 970, 340, 190, "Ledger · Postgres is the truth")
     for i, (t, c) in enumerate([("Events, questions, decisions", INK), ("signatures are events", MUTED),
                                 ("Simulations: runs · cases · picks", INK), ("Contracts pinned to the fingerprint", INK),
@@ -168,7 +167,7 @@ def low_level(path):
     s.box(56, 138, 300, 96, "app/", ["routes: Home · Requests · the CR page", "Integrations · Knowledge base · profile"])
     s.box(372, 138, 520, 96, "features/*", ["requests (thread · questions · impact · stage · timeline)",
                                             "simulate · contract · integrations · knowledge · profile", "app-frame (For you, the bell)"])
-    s.box(908, 138, 440, 96, "lib/ facades", ["api (OpenAPI types) · query · auth (CASL)", "log (→ /api/client-logs) · dates · env (zod)"])
+    s.box(908, 138, 440, 96, "lib/ facades", ["api (OpenAPI types) · query · auth (CASL)", "log · dates · numbers"])
     s.box(1364, 138, 380, 96, "ui/ · design system", ["the shared components", "design tokens"])
     # Row 2: api + queue
     s.panel(40, 290, 1120, 170, "core/api · FastAPI")
@@ -220,7 +219,7 @@ def low_level(path):
     # Row 6: plugins, data, observability
     s.panel(40, 1250, 520, 310, "plugins/* · separate packages · SDK only")
     s.chips(56, 1290, 488, ["github · App", "azure_devops · Entra or token", "jira · 3LO", "anaplan · OAuth", "database · 4 engines"])
-    for y, t, c in [(1386, "Not built yet: hubspot · m365 · anaplan_cua · oracle_fusion", MUTED),
+    for y, t, c in [(1386, "One package per system, on the SDK alone", MUTED),
                     (1414, "Entry points · read-only scopes · OAuth per project", INK),
                     (1434, "Database: a read-only role, checked at connect and health", MUTED),
                     (1454, "an address guard · TLS verify", MUTED),
@@ -246,7 +245,7 @@ def low_level(path):
     for i, (t, c) in enumerate([("JSON logs, registered events", INK), ("model.call_failed · agent.retry", MUTED),
                                 ("agent_run rows", INK), ("alias · tokens · cost · each call's time", MUTED),
                                 ("Evals: ADK eval sets per agent", INK), ("scored by code", MUTED),
-                                ("→ BigQuery iq_evals · Looker", INK), ("correlation: cr_id · run_id · request_id", MUTED)]):
+                                ("→ BigQuery, if you set it up", INK), ("correlation: cr_id · run_id · request_id", MUTED)]):
         s.text(1436, 1296 + i * 22 + (i // 2) * 10, t, 12.5 if c == INK else 12, c)
     # Flow
     s.arrow([(1128, 250), (1128, 290)]); s.step(1146, 270, 1)            # web -> api

@@ -1,203 +1,123 @@
-# 13 · Backend guidelines (Python, FastAPI, ADK)
+# 13 · Backend guidelines
 
-These rules apply at all times. CI and the git hooks enforce them (15), and the editor matches the CLI exactly (15 §3).
+CI and the git hooks enforce these rules (15).
 
 ## 1. Stack
 
-Exact versions are locked in `uv.lock`. These were current on 7 Nov 2026.
+`uv.lock` has the exact versions.
 
 | Area | Choice |
 |---|---|
-| Runtime | **Python 3.14**. FastAPI's classifiers stop at 3.14, so don't use 3.15 until it's tested. Use a **uv** workspace (uv 0.13). |
-| API | **FastAPI 0.162**, **Pydantic 2.14**, **pydantic-settings 2.16** |
-| Data | **SQLAlchemy 2.1** (async) with psycopg 3, **Alembic 1.20**, pgvector |
-| Background work | **saq** on **Redis** (`core/queue`, `core/redis`). No Pub/Sub or Cloud Tasks (ADR 0002). |
-| Agents and models | **google-adk == 2.14.0** (pinned) and **LiteLLM** (pinned exactly to a known-good version, never 1.82.7 or 1.82.8) |
-| I/O | httpx and tenacity (through `core/http`), structlog (`core/logging`), OpenTelemetry (`core/tracing`) |
-| Lint and format | **ruff 0.17** (lint, format, import sort) |
-| Types | **pyright 1.1.414** as the CI gate. VS Code's Pylance uses the same engine and the same `[tool.pyright]` config, so the editor matches CI. `ty` is beta: optional in the editor, never a gate. |
-| Architecture | **import-linter** contracts (§5) |
-| Tests | **pytest 9**, the **anyio** pytest plugin (as FastAPI's docs use), pytest-cov, hypothesis, asgi-lifespan, pytest-recording (vcrpy), time-machine |
-| Hooks | **pre-commit 4.7** (15 §4) |
+| Runtime | Python 3.14, in a uv workspace |
+| API | FastAPI, Pydantic 2, pydantic-settings |
+| Data | PostgreSQL with pgvector, SQLAlchemy 2.1 (async) with psycopg 3, Alembic |
+| Background work | saq on Redis |
+| Agents and models | Google ADK and LiteLLM, both pinned exactly |
+| Lint and types | ruff; pyright, strict on `core`; import-linter (§5) |
+| Tests | pytest with the anyio plugin, hypothesis, asgi-lifespan |
 
-## 2. Structure and caps
+## 2. Structure and limits
 
-**Structure**
-- Organise code by **domain** (`core/lifecycle`, `core/risk` and so on), not by technical layer.
-- Each domain package has `service.py` (logic) and `schemas.py` (pydantic). Plain CRUD needs no service.
-- **Repositories live in `core/db/repos/`,** because only `core.db` may import SQLAlchemy. **Routers live in `core/api/`,** because only `core.api` may import FastAPI (ADR 0002).
-
-**Caps.** These are enforced by ruff and `scripts/check_py_module_length.py`:
+- Code is grouped by **subject** (`core/lifecycle`, `core/risk`), not by layer.
+- Database queries are in `core/db/repos/`, because only `core.db` may import SQLAlchemy. Routes are in `core/api/`, because only it may import FastAPI.
+- A function is defined above the ones that call it.
 
 | Rule | Limit |
 |---|---|
-| Module length, excluding blank lines and comments | **400 lines**. Copied or generated code gets no exemption. |
-| Function complexity (`C901`) | ≤ 10 |
-| Branches (`PLR0912`) | ≤ 12 |
-| Statements (`PLR0915`) | ≤ 50 |
-| Arguments (`PLR0913`) | ≤ 6. Group the rest into a pydantic model or dataclass. |
-| Returns (`PLR0911`) | ≤ 6 |
+| Lines in a module, without blanks and comments | **400**, copied code included |
+| Complexity | 10 |
+| Branches | 12 |
+| Statements | 50 |
+| Arguments | 6; group the rest in a model |
+| Returns | 6 |
 
-**Define before call.** Within a module, a function is defined above its callers.
+## 3. Facades
 
-## 3. Facades (zero direct dependencies)
+Domain code imports the standard library, pydantic and `core.*`. One module wraps each outside library (06 §1.1), and import-linter checks it.
 
-Domain code imports only the standard library, pydantic and `core.*` facades. Every third-party library or service is wrapped by exactly one facade (06 §1.1), and import-linter enforces it (§5).
-
-| Need | Go through | Antipattern |
+| Need | Use | Not |
 |---|---|---|
-| Any model (chat or embedding) | `core/llm`, by alias | Importing `litellm`, `anthropic` or `google.genai`; provider model IDs in code |
-| The agent framework | `core/agents/runtime` | Importing `google.adk` in agent modules |
-| Data | Repositories through `core/db` | Raw SQL in services; ORM objects leaking out of repositories |
-| HTTP | `core/http` in core, and `inceptiq_sdk.http` in plugins: timeouts, tenacity retries with jitter, `Retry-After` honoured | A bare `httpx` or `requests`; hand-written retry loops |
-| A connected database, in a plugin | `inceptiq_sdk.sql` (SQLAlchemy Core; it names no engine): reflection, and reads built from a validated `RowQuery` with bound values (ADR 0013 §1) | Importing `sqlalchemy` or a driver (`psycopg`, `pymysql`) in a plugin; SQL text from a caller or a model |
-| Logs | `core/logging.get_logger` | `print`, `logging.getLogger` |
-| Traces | `core/tracing`: `job` around a queue job that runs agents. Agent runs and model calls trace themselves (16 §6) | A direct `opentelemetry` import; OpenTelemetry's global tracer, which ADK's spans go to |
-| Background work and timers | `core/queue` (saq on Redis, through `core/redis`; `REDIS_URL` is required at boot) | Importing `saq` or `redis` elsewhere; `asyncio.create_task` or `BackgroundTasks` for real work |
-| Git, code indexing and code text search | `core/workspace`, `core/indexer`, `core/codetext` | Running `git` or the indexer's CLI anywhere else; reading a clone's files outside `core/workspace` |
-| Storage, secrets, cache | `core/blobs` (the code index through `core/index_store`; ADR 0018), `core/secrets`, `core/cache` | Google Cloud client libraries in domain code |
+| A model | `core/llm`, by alias | `litellm`, a provider's SDK, or its model names |
+| The agent framework | `core/agents/runtime` | `google.adk` |
+| Data | Repositories in `core/db` | SQL in a service, or ORM objects outside a repository |
+| HTTP | `core/http`; `inceptiq_sdk.http` in a plugin | `httpx`, or your own retry loop |
+| A connected database | `inceptiq_sdk.sql`, with a checked `RowQuery` | A driver in a plugin, or SQL text from anyone |
+| Background work | `core/queue` | `asyncio.create_task`, `BackgroundTasks` |
+| Git, code index, code search | `core/workspace`, `core/indexer`, `core/codetext` | Running `git` elsewhere |
+| Logs and traces | `core/logging`, `core/tracing` | `print`, `logging.getLogger`, `opentelemetry` |
 
-**Rules that apply everywhere:**
-- **No silent fallbacks.** Misconfiguration fails at boot (pydantic-settings validation).
-- **Battle-tested libraries** over hand-written retries, queues or caches.
+**Everywhere:**
+- **No silent fallbacks.** Bad configuration stops the app at boot.
+- **A well-tested library** over your own retries, queues or caches.
 - **No features nobody asked for.**
-- **Vendor-neutral examples** in core code, prompts and tests. Vendor names belong only in plugins.
-- **No hard-coded verb or keyword tables** standing in for model inference.
+- **No vendor's name** in core code, prompts or tests.
+- **No lists of words or verbs** standing in for a model's judgement.
 
 ## 4. Database
 
-**Sessions and repositories**
-- One async session per request, through the `DbSession = Annotated[AsyncSession, Depends(get_session)]` dependency. Workers use `core/db.session_scope()`.
-- **Repositories return pydantic domain models, never ORM objects.** Prevent N+1 queries with `selectinload`.
+- One session per request, through the `DbSession` dependency. Jobs use `core/db.session_scope()`.
+- **Repositories return pydantic models,** never ORM objects.
+- **Every change to the schema is an Alembic migration,** and can be undone.
+- `event` and `decision_event` are **insert only**.
+- **Money is in whole cents,** never a float. Times are UTC with a time zone. IDs have a prefix (`CR-`, `Q-`, `D-`).
+- Heavy graph queries are written in SQL, inside a repository, with an integration test.
 
-**Migrations**
-- **Every schema change goes through an Alembic migration.** Migrations are reversible and reviewed.
-- A shared `MetaData(naming_convention=…)` gives stable constraint names.
+## 5. Import contracts
 
-**Types and integrity**
-- `event` is **insert-only**, enforced by the database role's grants plus a trigger.
-- **Money is integer cents.** Never a float.
-- Times are `timestamptz`, in UTC.
-- IDs are prefixed strings (`CR-`, `Q-`, `D-`).
+`pyproject.toml` has them all. The main ones:
 
-**Queries**
-- Heavy graph queries are written SQL-first (`WITH RECURSIVE … CYCLE`), live in a repository, and have an integration test plus an `EXPLAIN` check.
-- The `db.slow_query` event fires above 500 ms.
+1. **Plugins depend only on the SDK,** and never import `core`, an HTTP library or a database driver.
+2. **Core never imports a plugin.**
+3. **A wrapped library** is imported only by its facade.
+4. **Agents don't import each other.**
+5. **Layers, from the top:** `core.api`, `core.cr`, `core.agents`, the domain services (`lifecycle`, `risk`, `knowledge`, `integrations`), `core.engine`, then `core.db` and the other facades.
+6. **The SDK stands alone,** so a plugin installs without core.
 
-## 5. Import contracts (import-linter, run in CI and in the hook)
-
-1. **Plugins depend only on the SDK.** `iq_*` packages may not import `core`. They may not import `httpx` or `tenacity` either: plugin HTTP goes through `inceptiq_sdk.http`. Nor `sqlalchemy`, `psycopg` or `pymysql`: plugin database reads go through `inceptiq_sdk.sql`, and the drivers are only declared in the plugin's `pyproject.toml` (ADR 0013 §1).
-2. **Core doesn't know plugins.** `core` may not import `iq_*`.
-3. **Facade ownership.** Every module outside the owning facade is forbidden from importing `litellm`, `google.adk`, `sqlalchemy`, `alembic`, `psycopg`, `redis`, `saq`, `httpx`, `tenacity`, `structlog`, `opentelemetry`, `google.cloud`, `cachetools` or `fastapi`. The contract sets `include_external_packages = true`. A second contract allows `google` only in `core.agents.runtime` (ADK) and `core.blobs` (storage) across all of `core` (ADR 0018 §1).
-4. **Agents are independent.** `core.agents.logiq`, `core.agents.protolab` and `core.agents.pactiq` may not import each other.
-5. **Layers:** `core.api`, then `core.cr` (the CR loop, ADR 0004), then `core.agents`, then the domain services (`core.lifecycle`, `core.risk`, `core.knowledge` and `core.integrations`, which never import each other), then `core.engine`, then `core.db` and the other facades (`core.redis`, `core.queue`). `core.index_store` sits with `core.codetext` above `core.workspace`, and `core.blobs` with `core.redis` at the bottom (ADR 0018 §1).
-6. **The SDK stands alone.** `inceptiq_sdk` may not import `core` or any `iq_*` package, so a plugin installs without core (ADR 0001). Inside it, only `inceptiq_sdk.sql` imports `sqlalchemy` (ADR 0013 §1).
-
-The contracts name each plugin package: `iq_github`, `iq_azure_devops`, `iq_jira`, `iq_hubspot`, `iq_m365`, `iq_anaplan`, `iq_anaplan_cua`, `iq_oracle_fusion` and `iq_database`. A new plugin joins `root_packages` and every plugin module list in `pyproject.toml` (ADR 0019).
+A new plugin is added to every list of plugins there.
 
 ## 6. Testing
 
-| Layer | What and how | Marker |
+| Layer | What | Marker |
 |---|---|---|
-| **Unit** | Pure logic. No network, no database, no model. Fast (the whole suite runs in under 30 s). | *(default)* |
-| **Property** | hypothesis on the engine (rounding after each step, floors) and on the risk rubric (floors only ever raise the level; the same evidence always gives the same level) | *(default)* |
-| **Integration** | Real PostgreSQL with pgvector (a docker compose service locally, a service container in CI). Each test runs in a transaction that's rolled back. Migrations run once per session. | `integration` |
-| **API** | `httpx.AsyncClient(transport=ASGITransport(app))` inside asgi-lifespan's `LifespanManager` (AsyncClient alone doesn't run lifespan). `app.dependency_overrides` for settings and auth. | `integration` |
-| **Plugin contract** | The SDK testkit (`PluginContract`) in recorded mode: raw payloads packaged in `iq_<name>/recorded/`, with sockets blocked (ADR 0001). **No live calls.** pytest-recording cassettes are only for testing a live source. | `contract` |
-| **Live smoke** | Opt-in only (`-m live`), against test accounts. Never in the default run. | `live` |
-| **Agents** | 14 §9 | — |
-| **Evals** | `evals/` (08). Separate from the unit suites. | — |
+| **Unit** | Logic. No network, database or model. | *(default)* |
+| **Property** | hypothesis, on the engine, the risk score and PROTOLAB's checks | *(default)* |
+| **Integration** | A real Postgres, Redis and storage emulator. Each test is rolled back. | `integration` |
+| **Plugin contract** | The SDK's test kit on recorded replies, with the network blocked | `contract` |
+| **Live** | Real test accounts. Only when asked for. | `live` |
+| **Evals** | Real models ([08](08-evals.md)). Only when asked for. | `eval` |
 
-**Rules**
-- **Coverage gates:**
+- **Coverage:** 90% for `core/engine`, `core/risk` and `core/lifecycle`, and 80% overall.
+- **No sleeping.** Control the clock.
+- **Invented data only.**
 
-  | Code | Minimum |
-  |---|---|
-  | `core/engine`, `core/risk`, `core/lifecycle` | 90% |
-  | `core` overall | 80% |
-  | Each plugin | 70% |
+## 7. FastAPI
 
-- **No sleeping in tests.** Use time-machine for time limits and expiry.
-- **Synthetic or scrubbed fixtures only.**
-- **Async tests** use `@pytest.mark.anyio` with the `asyncio` backend.
-- **Hygiene:** after debugging, `make db-clean` drops throwaway schemas.
+- `create_app()` builds the app, and connections open and close in its lifespan.
+- One router per subject. Dependencies are `Annotated` aliases, such as `DbSession`, and check access in one place.
+- `async def` only when awaiting something. Blocking work goes to a thread.
+- Requests and responses have their own models, and refuse unknown fields.
+- **Errors** are `application/problem+json` (RFC 9457), never with a stack trace.
+- **No agent runs inside a request.** The API writes an event, queues a job and answers. The page then asks for the CR again until it is done.
+- `Idempotency-Key` on creating a CR makes a repeat safe.
+- **OpenAPI is the contract.** Each operation has a stable ID, and CI fails if the web app's types are out of date (12 §7).
 
-## 7. FastAPI best practices
+## 8. Style
 
-These are drawn from the official FastAPI docs, plus a paraphrase of the community guide `zhanymkanov/fastapi-best-practices`, which has no licence and so is linked, not copied.
-
-**App setup**
-- **App factory and lifespan.** `create_app()` builds the app. Connection pools and clients start and stop in a `lifespan` async context manager. `startup` and `shutdown` events are deprecated.
-- **Routers by domain:** an `APIRouter` per domain, with `prefix` and `tags`, joined with `include_router`. Set `[tool.fastapi] entrypoint = "core.api.main:app"` so `fastapi dev` and the VS Code extension can find the app.
-
-**Dependencies**
-- Use `Annotated` aliases: `DbSession`, `CurrentUser`, `SettingsDep`, `ProjectScope`.
-- **Chain dependencies for validation**, for example `valid_cr(cr_id) → CR`, so 404s and 403s happen in one place. Dependencies are cached per request.
-
-**Async or sync**
-- Use `async def` only when awaiting async libraries.
-- Blocking SDKs go in a plain `def` route (which runs in the threadpool), or through `asyncio.to_thread`.
-- Never block the event loop. Ruff's `ASYNC` rules are on.
-
-**Pydantic**
-- One shared `BaseSchema`: `extra="forbid"`, strict types where it matters, UTC datetime serialisation.
-- Request and response models are separate from database models.
-- Set `response_model` explicitly.
-
-**Settings**
-- `core/settings.py` uses `BaseSettings`, with `get_settings()` wrapped in `@lru_cache` and provided as a dependency, so tests can override it.
-- Split settings by domain when they grow.
-
-**Errors**
-- Domain exceptions map to **RFC 9457** `application/problem+json`: `type`, `title`, `status`, `detail`, `instance` and `request_id`.
-- Never leak a stack trace. Log the error with `error.kind` (16).
-
-**Long-running work**
-- **No agent runs inside a request.** POST appends an event and returns `202` with the CR ID. The work is enqueued on `core/queue` (Redis) and runs on the worker.
-- Don't use `BackgroundTasks` for real work.
-
-**Idempotency.** POSTs that trigger work accept an `Idempotency-Key` header.
-
-**Live updates.** One SSE endpoint per CR (`/api/crs/{id}/events`), which resumes from `Last-Event-ID`. Until it's built, the web polls `GET /api/crs/{id}` while a stage runs (ADR 0004).
-
-**The API contract**
-- OpenAPI is the contract, with stable `operation_id`s.
-- CI exports `openapi.json`, regenerates the TypeScript types, and fails on any diff (12 §7).
-
-**Security**
-- Same-origin CORS.
-- Body-size limits.
-- Rate limiting on `/api/client-logs`.
-- Parameterised SQL only (ruff's `S608` rule).
-
-## 8. Python style
-
-- **Types:** pyright strict on `core/` and `inceptiq_sdk`, and standard elsewhere. No `Any` without a comment explaining why.
-- **Tooling is enforced:**
-  - `StrEnum` for closed sets;
-  - `pathlib` (ruff `PTH`);
-  - timezone-aware datetimes only (ruff `DTZ`);
-  - no `print` (`T20`);
-  - no bare or blind `except` (`E722`, `BLE`);
-  - `raise … from` (`B904`);
-  - pytest style (`PT`);
-  - bandit security rules (`S`, with `S101` allowed in tests).
-- **Docstrings** (Google style) on public SDK and facade APIs. Comments explain *why*, not *what*.
+- pyright strict on `core/` and the SDK. An `Any` or an ignored error needs a reason.
+- `pathlib`, dates with a time zone, `raise … from`, and no bare `except`. ruff checks them.
+- A docstring on what others call. A comment says *why*, not *what*.
 
 ## 9. Debugging
 
-The playbook is 16 §7. For the backend specifically:
-- **VS Code launch configs** (15 §3): the API under debugpy, the worker, and pytest on the current file.
-- **pytest:** `pytest -x --lf -vv`, and `--pdb` to drop into the debugger.
-- **SQL:** `IQ_DB_ECHO=1` echoes it for one session.
-- **Agents:** `adk web` locally.
-- **Logs** always carry `cr_id`, `run_id` and `trace`, so start from the CR's timeline.
+Start from 16 §7. For the backend:
+- `.vscode/` can start the API, the worker and the current test under a debugger.
+- `pytest -x --lf -vv` runs what failed last, and `--pdb` stops there.
+- `IQ_DB_ECHO=true` prints every SQL statement **with its values, tokens included**, so it only works in development.
 
-## 10. PR checklist
+## 10. Before a pull request
 
-- [ ] `make check` passes: ruff, pyright, import contracts, the module-length check, and unit plus contract tests with the coverage gates.
-- [ ] New external libraries are wrapped by a facade, with an import contract updated and a rationale in the PR.
-- [ ] Schema changes come with an Alembic migration and an integration test.
-- [ ] New log events are registered (16 §3). No secrets or personal data are logged.
-- [ ] Agent changes meet 14 §6.
-- [ ] Every commit is a Conventional Commit that says why (15 §10).
+- [ ] `make check` passes.
+- [ ] A new library has a facade, an import contract and a reason.
+- [ ] A schema change has a migration and an integration test.
+- [ ] New log events are listed in 16 §3, with no secrets or personal data.
+- [ ] An agent change meets 14 §6.
