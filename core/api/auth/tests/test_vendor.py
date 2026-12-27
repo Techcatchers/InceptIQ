@@ -1,6 +1,7 @@
 import time
 
 import pytest
+from structlog.testing import capture_logs
 
 from core.api.auth.config import VendorAuthConfig
 from core.api.auth.tests.support import VENDOR, jwt
@@ -114,3 +115,17 @@ async def test_refresh_without_a_new_cookie_or_url_stays_unauth() -> None:
     assert no_cookie[0].status == "unauth"
     no_url = VendorAuthConfig.model_validate(VENDOR | {"refreshUrl": None})
     assert (await VendorAuth(no_url, FakeVendor()).refresh("s=1"))[0].status == "unauth"
+
+
+async def test_a_failed_refresh_logs_what_stopped_it_and_never_its_message() -> None:
+    down = HttpError("no route to sso.acme.test for sam@acme.test")
+    down.__cause__ = TimeoutError("sso.acme.test")
+    with capture_logs() as logs:
+        for error in (down, HttpError("sso.acme.test")):
+            identity, relay = await VendorAuth(CFG, FakeVendor(error)).refresh("s=1")
+            assert (identity.status, relay) == ("unauth", [])
+    assert [(line["event"], line["error"]) for line in logs] == [
+        ("auth.vendor.refresh_failed", {"kind": "TimeoutError"}),
+        ("auth.vendor.refresh_failed", {"kind": "HttpError"}),
+    ]
+    assert "acme" not in str(logs)

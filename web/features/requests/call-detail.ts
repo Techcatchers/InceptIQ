@@ -117,7 +117,7 @@ export const OUTPUTS = {
 };
 
 const MISSING: Record<NonNullable<CallDetail["missing"]>, string> = {
-  not_recorded: "Not recorded for runs before 25 Nov.",
+  not_recorded: "This call is from before inputs and outputs were recorded.",
   not_stored: "Nothing was kept of what this call returned.",
   refused: "Its reply was refused, so nothing was kept.",
   failed: "Nothing came back: the call failed before the model answered.",
