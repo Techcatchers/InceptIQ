@@ -159,7 +159,11 @@ class VendorAuth:
             merged = merge_set_cookies(cookie_header, refreshed.set_cookies)
             identity = await self._session(merged)
         except HttpError as exc:
-            logger.warning("auth.vendor.refresh_failed", error=str(exc))
+            # what stopped it ("ConnectTimeout"), never its message: that names the host
+            kind = type(exc.__cause__ or exc).__name__
+            logger.warning(
+                "auth.vendor.refresh_failed", outcome="error", error={"kind": kind}
+            )
             return UNAUTH, []
         return (
             (identity, refreshed.set_cookies)

@@ -71,7 +71,7 @@ def summary(data: dict[str, Any], path: Path) -> str:
         " plus the planted line, so the original wins `draft`.",
         "- **Coverage duplicates** are Run 2's cases that test nothing Run 1's don't"
         " (another deal with no credits); recorded as `coverage_accuracy`, not gated.",
-        "- **No natural pairs yet:** no stored two-run runs existed on 21 Nov. The next"
+        "- **No natural pairs yet:** no two-run runs are stored yet. The next"
         " simulate run keeps them (`evals/out/<run_id>.<set>.runs.json`).",
         "",
     ]

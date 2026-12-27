@@ -183,9 +183,11 @@ describe("a call's input and output", () => {
       .slice(-1);
     await link.user.click(must(old));
     const dialog = await screen.findByRole("dialog");
-    expect(await within(dialog).findAllByText("Not recorded for runs before 25 Nov.")).toHaveLength(
-      1,
-    );
+    expect(
+      await within(dialog).findAllByText(
+        "This call is from before inputs and outputs were recorded.",
+      ),
+    ).toHaveLength(1);
     expect(within(dialog).getByText(/time not recorded/)).toBeInTheDocument();
   });
 
