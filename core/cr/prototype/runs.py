@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 from core import llm
+from core.agents.protolab import today_check
 from core.agents.protolab.accept import LINE_DROPPED, PROSE_CLIPPED, WAIVED
 from core.agents.protolab.case_schemas import StoredCases
 from core.agents.protolab.draft_check import DRAFT_REFUSED
@@ -33,6 +34,7 @@ from core.agents.protolab.schemas import (
     StoredRecord,
     code_hash,
 )
+from core.agents.protolab.today_check import TODAY_GAP
 from core.agents.runtime.run import AgentSpec
 from core.cr.coverage import Baseline
 from core.cr.prototype import derive
@@ -260,6 +262,10 @@ async def system_logic(  # noqa: PLR0913 - one derivation's inputs, by name
         detail = f"clipped to its cap at a word: {', '.join(sorted(set(clipped)))}"
         failures.append(
             Failure(kind=PROSE_CLIPPED, detail=detail, system=system.ref.id)
+        )
+    if gaps := today_check.gaps(logic, frame, {p.ref: p for p in system.pieces}):
+        failures.append(
+            Failure(kind=TODAY_GAP, detail=", ".join(gaps), system=system.ref.id)
         )
     return SystemOut(logic, ran, failures, results, first_refused)
 

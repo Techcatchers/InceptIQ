@@ -5,13 +5,18 @@ the sandbox's results; :func:`trace_problems` takes them, and ``cells.py`` holds
 """
 
 import ast
-import re
 from collections.abc import Callable
 
 from pydantic import TypeAdapter, ValidationError
 
 from core.agents.number_words import words
-from core.agents.protolab import constants_check, no_change, rounding, signed_check
+from core.agents.protolab import (
+    constants_check,
+    no_change,
+    rounding,
+    signed_check,
+    today_check,
+)
 from core.agents.protolab.cells import alternatives
 from core.agents.protolab.checks import (
     bound_problems,
@@ -24,7 +29,6 @@ from core.agents.protolab.draft_check import DRAFT_REFUSED
 from core.agents.protolab.figures import (
     allowed_figures,
     check_figures,
-    displayed,
     figures_problems,
     refused,
     stated,
@@ -51,7 +55,6 @@ from core.agents.protolab.schemas import (
     Cite,
     Frame,
     FromCite,
-    FromContract,
     FromDecision,
     Line,
     Logic,
@@ -81,8 +84,10 @@ PROSE_CLIPPED = "prose_clipped"
 """A run's failure kind when the logic's display prose (``change.why``, a line's text
 or ``when``) was over its cap and clipped at a word (0.6.1, CR-1062): recorded by field
 name, the run stands."""
-WAIVED = frozenset({DRAFT_REFUSED, LINE_DROPPED, PROSE_CLIPPED, FRAME_CLEANED})
-"""Failure kinds that don't count against a run: what was dropped, recorded."""
+WAIVED = frozenset(
+    {DRAFT_REFUSED, LINE_DROPPED, PROSE_CLIPPED, FRAME_CLEANED, today_check.TODAY_GAP}
+)
+"""Failure kinds that don't count against a run: what was dropped or left out, recorded."""
 
 
 def known(inputs: Inputs) -> Known:
@@ -228,38 +233,6 @@ def reads(code: str, frame: Frame) -> set[str]:
     }
 
 
-_LITERAL = re.compile(
-    r"(?:numeric literal |number ')(-?[\d.]+)'?(?: in a string)?: make it a parameter"
-)
-
-
-def hinted(problem: str, frame: Frame) -> str:
-    """The lint's "numeric literal 3: make it a parameter" names the frame's param that
-    holds 3 (sign kept) when exactly one ``cite`` or ``contract`` param does: today's
-    figure, since the Logic can't add a param (check 11). Else the text is the lint's."""
-    m = _LITERAL.search(problem)
-    value = displayed(m.group(1)) if m else None
-    holders = [
-        p
-        for p in frame.params
-        if isinstance(p.source, FromCite | FromContract)
-        and value is not None
-        and displayed(p.value) == value
-    ]
-    if len(holders) != 1:
-        return problem
-    held, src = holders[0], holders[0].source
-    match src:
-        case FromCite(cite=ref, lines=lines):
-            where = f"{ref} lines {lines}"
-        case FromContract(contract=label):
-            where = label
-        case _:
-            return problem
-    use = f'read params["{held.name}"], the frame\'s param that holds {value} ({where})'
-    return problem.replace("make it a parameter", use)
-
-
 def logic_problems(
     logic: Logic,
     system: SystemIn,
@@ -274,7 +247,8 @@ def logic_problems(
     ``draft_check.draft_problems``, which the caller adds, since a draft still refused
     on the last reply is dropped rather than the logic. ``last=True`` leaves a today or
     after line's number words out (on the last reply such a line is dropped,
-    ``lines_dropped``, never the logic) and the idle decided param (the logic stands)."""
+    ``lines_dropped``, never the logic), the idle decided param and what today leaves out
+    (check 12, recorded as ``TODAY_GAP``): the logic stands."""
     pieces = {p.ref: p for p in system.pieces}
     problems = (
         []
@@ -282,7 +256,10 @@ def logic_problems(
         else [f"system must be {system.ref.id!r}, not {logic.system!r}"]
     )
     for part, code in (("as_is", logic.as_is), ("to_be", logic.to_be)):
-        problems += [f"{part}: {hinted(p, frame)}" for p in lint(code.code, ENTRY)]
+        problems += [
+            f"{part}: {constants_check.hinted(p, frame)}"
+            for p in lint(code.code, ENTRY)
+        ]
         problems += _cite_problems(part, code.cites, pieces)
     problems += [
         f"as_is reads proposed {o}: today's logic can't see it"
@@ -290,6 +267,7 @@ def logic_problems(
     ]
     if not last:
         problems += idle_decision_problems(logic.to_be.code, frame)
+        problems += today_check.problems(logic, frame, pieces)
     labels = inputs.labels()
     allowed = allowed_figures(frame, inputs.sources())
     said = [*logic.today, *logic.after]

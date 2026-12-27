@@ -5822,7 +5822,8 @@ export interface components {
          * @description One code gate on one run's system: code-written, never a model's text.
          */
         RunCheckOut: {
-            check: components["schemas"]["Check"];
+            /** Check */
+            check: components["schemas"]["Check"] | "today";
             /** Ok */
             ok: boolean;
             /** Detail */

@@ -22,10 +22,12 @@ from core.agents.protolab.tests.world import (
     logic,
     logic_dict,
 )
+from core.agents.protolab.today_check import TODAY_GAP
+from core.cr import pick_view
 from core.cr.prototype.inputs import Read
 from core.cr.prototype.pipeline import simulate_inputs
 from core.cr.tests.test_kept_pipeline import FIRST, PERSON
-from core.cr.tests.test_prototype_pipeline import BROKEN, FakeSandbox
+from core.cr.tests.test_prototype_pipeline import BROKEN, FakeSandbox, as_is
 from core.cr.tests.test_two_runs import scripted, two_replies
 
 pytestmark = pytest.mark.anyio
@@ -38,9 +40,11 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
-async def _simulate(read: Read | None = None) -> Any:
+async def _simulate(read: Read | None = None, **programs: Any) -> Any:
+    box = FakeSandbox()
+    box.programs |= dict(programs.values())
     return await simulate_inputs(
-        read or Read(INPUTS, ["acme/comp"]), cast("Any", FakeSandbox()), "t" * 32
+        read or Read(INPUTS, ["acme/comp"]), cast("Any", box), "t" * 32
     )  # ``two`` unset: the default (``agent.TWO_RUNS``)
 
 
@@ -144,6 +148,31 @@ async def test_a_refused_draft_costs_no_retry_and_drops_only_the_draft(
     assert drafts[1] is not None
     assert drafts[1].text == PATCH
     assert {c.agreement for c in done.matrix.cells} == {"agree"}
+
+
+async def test_a_today_that_leaves_the_codes_rule_out_is_asked_again(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Check 12 (0.7.8): today's program without today's rate, on the first reply only,
+    then on both. The retry mends the first; the second stands, recorded and shown."""
+    whole = logic_dict(TO_BE)
+    code = whole["as_is"]["code"].replace("params['current_rate']", "params['rate']")
+    short = whole | {"as_is": whole["as_is"] | {"code": code}}
+    for second, kinds in ((whole, []), (short, [TODAY_GAP])):
+        replies = two_replies()
+        replies["workhorse", "logic"] = [json.dumps(short), json.dumps(second)]
+        with scripted(monkeypatch, replies) as called:
+            done = await _simulate(short=(code, as_is))
+        assert done.outcome == "ok"
+        assert [k for _, k in called].count("logic") == 3  # Run 1's retry
+        run = done.runs[0]
+        assert ([f.kind for f in run.failures], run.ok) == (kinds, True)
+        (shown,) = pick_view.run_systems(run, [run.logic[0].logic.system])
+        assert shown.ok  # a caution, not a refusal
+        assert [c.detail for c in shown.checks if c.check == "today"] == [
+            "Today's code also reads current_rate, which this program never uses"
+            for _ in kinds
+        ]
 
 
 async def test_a_draft_over_the_cap_is_refused_too(

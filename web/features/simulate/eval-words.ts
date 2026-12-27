@@ -44,6 +44,7 @@ const CHECKS: Record<string, string> = {
   figures: "It stated no figure it wasn't given",
   draft: "Its draft passed check 6",
   claims: "Every scenario's claim moved an output",
+  today: "Its today uses all that today's code reads",
 };
 export const checkWords = (check: string) => CHECKS[check] ?? check;
 

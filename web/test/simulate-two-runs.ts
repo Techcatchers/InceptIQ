@@ -4,11 +4,12 @@
 // asked as D3 (S11 and R2-02); uat-db has no logic, so no pick. Run 2 wrote R2-01 to R2-03; R2-03
 // repeats S1 and is out of Combined. Variants: Run 1 refused on ERPNext (`refused`), Run 2 failed
 // everywhere (`one`), and the evaluator's scoring didn't come back (`noeval`, IQ Revenue Plan's D3
-// and ERPNext's D4 asked), and D3 answered by Sofia Lindqvist for Run 2 (`answered`). Shaped as lib/api/schema.d.ts declares; runs are 1-based. Synthetic only.
+// and ERPNext's D4 asked), D3 answered by Sofia Lindqvist for Run 2
+// (`answered`), and a today that leaves out something today's code reads, in Run 1 (`gap`) or both (`gaps`). Shaped as lib/api/schema.d.ts declares; runs are 1-based. Synthetic only.
 import type { S } from "./fixtures";
 import type { SimOut } from "./simulate1061";
 
-export type TwoRunMode = "ok" | "refused" | "one" | "noeval" | "answered";
+export type TwoRunMode = "ok" | "refused" | "one" | "noeval" | "answered" | "gap" | "gaps";
 
 type Agreement = S["Cell"]["agreement"];
 const out = (net: number, disc: number) => ({ net_total_cents: net, discount_cents: disc });
@@ -54,6 +55,7 @@ const check = (name: S["RunCheckOut"]["check"], ok = true): S["RunCheckOut"] => 
   ok,
   detail: ok ? "" : "Its trace didn't reach what it cites, after its retry",
 });
+const LEFT = "Today's code also reads is_paid, which this program never uses";
 /** Each run's own words for a system: Run 2's are the ones `systems[]` shows (it's picked, or
  * provisional on the close call); Run 1 caps per customer and reads the plan's order differently. */
 const RUN1_AFTER: Record<string, string> = {
@@ -82,6 +84,8 @@ const passing = (sim: SimOut, system: string, n: number): S["SimRunSystemOut"] =
   checks: [check("cites"), check("ast"), check("execution"), check("draft")],
   ...ownWork(sim, system, n),
 });
+const gapped = (on: boolean, s: S["SimRunSystemOut"]) =>
+  on ? { ...s, checks: [...s.checks, { ...check("today", false), detail: LEFT }] } : s;
 
 function runsOf(sim: SimOut, mode: TwoRunMode): S["SimRunOut"][] {
   const [one, two] = sim.runs;
@@ -107,7 +111,7 @@ function runsOf(sim: SimOut, mode: TwoRunMode): S["SimRunOut"][] {
             },
             passing(sim, "ana", 1),
           ]
-        : [passing(sim, "erp", 1), passing(sim, "ana", 1)],
+        : [gapped(mode.startsWith("gap"), passing(sim, "erp", 1)), passing(sim, "ana", 1)],
     wrote_frame: true,
   };
   const failed = mode === "one";
@@ -119,7 +123,9 @@ function runsOf(sim: SimOut, mode: TwoRunMode): S["SimRunOut"][] {
     ok: !failed,
     canonical: !failed,
     picked_for: failed ? [] : mode === "noeval" ? [] : ["erp", "ana"],
-    systems: failed ? [] : [passing(sim, "erp", 2), passing(sim, "ana", 2)],
+    systems: failed
+      ? []
+      : [gapped(mode === "gaps", passing(sim, "erp", 2)), passing(sim, "ana", 2)],
     wrote_frame: false,
     failures: failed ? ["provider_error"] : [],
     failure: failed

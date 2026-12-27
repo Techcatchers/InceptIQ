@@ -2,7 +2,8 @@
 
 // The two-run summary's findings: the evaluator's scoring didn't
 // come back (where both runs agree code chose; where they differ LOGIQ asked), one run stood alone,
-// or a system is from one run because the other was refused there.
+// a system is from one run because the other was refused there, or a run's today leaves out
+// something today's code reads.
 import { andList } from "@/features/requests/question-words";
 import { Ban, CircleDashed } from "@/ui/icons";
 import { useSimulateView } from "../context";
@@ -17,7 +18,20 @@ const FINDING =
 const scoresMissing = (sim: CrSimulation) =>
   sim.picks.length > 0 && !scored(sim) && !oneRun(sim) && sim.phase !== "evaluating";
 
-/** The findings under the facts: no scores, one run, or a refusal per system. */
+/** What each run's today leaves out (the `today` check), one line per run, or one for both. */
+function todayGaps(sim: CrSimulation) {
+  const gaps = sim.runs.flatMap((r) => {
+    const said = (r.systems ?? []).flatMap((s) =>
+      s.checks.filter((c) => c.check === "today" && !c.ok).map((c) => c.detail),
+    );
+    return said.length ? [{ label: r.label, said: `${[...new Set(said)].join(". ")}.` }] : [];
+  });
+  const [first, second] = gaps;
+  if (first && second && first.said === second.said) return [{ ...first, label: "Both runs" }];
+  return gaps;
+}
+
+/** The findings under the facts: no scores, one run, a refusal per system, or a gap in today. */
 export function TwoRunFindings() {
   const { sim } = useSimulateView();
   const asked = openCalls(sim).flatMap((p) => (p.question ? [p.question.label] : []));
@@ -46,6 +60,13 @@ export function TwoRunFindings() {
         lead: `${labelOf(sim, s)} is from one run, not cross-checked.`,
         rest: "The other run was refused there; its figures for that system aren't counted.",
       });
+  for (const { label, said } of todayGaps(sim))
+    items.push({
+      key: `today-${label}`,
+      icon: CircleDashed,
+      lead: `${label}: today may be incomplete.`,
+      rest: `${said} Check today's figures before you approve.`,
+    });
   if (!items.length) return null;
   return (
     <ul aria-label="Findings" className="grid gap-2">

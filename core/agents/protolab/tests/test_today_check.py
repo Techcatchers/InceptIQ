@@ -1,0 +1,130 @@
+"""Check 12 (0.7.8): two programs that leave the same rule out of today agree on a wrong
+figure, so code compares each with what today's code reads."""
+
+from core.agents.protolab import accept, today_check
+from core.agents.protolab.inputs import Piece, SystemIn
+from core.agents.protolab.schemas import Frame, Logic, SystemRef
+from core.agents.protolab.tests.world import INPUTS, frame, frame_dict, logic
+
+CAP, RATE = "acme/comp:comp/quota.py#cap", "acme/comp:comp/rates.py#rate"
+PIECES = {
+    CAP: Piece(
+        CAP,
+        "comp/quota.py",
+        1,
+        (
+            "def cap(payout_cents, attainment_bp):",
+            "    if attainment_bp > 10000:",
+            "        return payout_cents * 10000 // attainment_bp",
+            "    return payout_cents",
+        ),
+    ),
+    RATE: Piece(
+        RATE,
+        "comp/rates.py",
+        1,
+        (
+            "def rate(deal):",
+            "    # the region is not read here",
+            "    if not deal.closed:",
+            "        return 0",
+        ),
+    ),
+}
+FIELDS: list[dict[str, object]] = [
+    {"name": "payout_cents", "type": "int", "unit": "USD cents"},
+    {"name": "attainment_bp", "type": "int"},
+    {"name": "closed", "type": "bool"},
+    {"name": "region", "type": "str"},
+]
+FULL_BP = {
+    "name": "full_bp",
+    "value": 10000,
+    "source": {"cite": CAP, "lines": [2]},
+}
+WHOLE = """def run(record, params):
+    pay = record["payout_cents"]
+    if not record.get("closed"):
+        pay = 0
+    elif record["attainment_bp"] > params["full_bp"]:
+        pay = pay * params["full_bp"] // record["attainment_bp"]
+    return {"outputs": {"pay_cents": pay}, "trace": []}
+"""
+UNCAPPED = """def run(record, params):
+    pay = record["payout_cents"] if record["closed"] else 0
+    params["full_bp"]
+    return {"outputs": {"pay_cents": pay}, "trace": [{"uses": ["attainment_bp"]}]}
+"""
+
+
+def framed(*fields: dict[str, object], cites: tuple[str, ...] = (CAP, RATE)) -> Frame:
+    return frame(
+        record_schema={"entity": "deal", "fields": list(fields or FIELDS)},
+        params=[*frame_dict()["params"], FULL_BP],
+        cites=list(cites),
+    )
+
+
+def today(code: str, *cites: str) -> Logic:
+    base = logic().model_dump(mode="json")
+    base["as_is"] = {"code": code, "cites": [{"ref": c, "lines": [1]} for c in cites]}
+    return Logic.model_validate(base)
+
+
+def test_a_today_that_uses_all_the_code_reads_has_no_gap() -> None:
+    assert today_check.gaps(today(WHOLE), framed(), PIECES) == {}
+
+
+def test_a_rule_left_out_of_today_is_named_with_its_code() -> None:
+    """SIM-0012: no cap, so both programs paid the uncapped amount and agreed. A bare
+    read and a trace step's ``uses`` aren't uses."""
+    assert today_check.gaps(today(UNCAPPED), framed(), PIECES) == {
+        "attainment_bp": CAP,
+        "full_bp": CAP,
+    }
+
+
+def test_a_condition_the_program_skips_is_named() -> None:
+    """SIM-0014: a deal that isn't closed was paid."""
+    skipped = WHOLE.replace('if not record.get("closed")', "if False")
+    assert today_check.gaps(today(skipped), framed(), PIECES) == {"closed": RATE}
+
+
+def test_only_the_systems_own_cited_code_counts() -> None:
+    skipped = WHOLE.replace('if not record.get("closed")', "if False")
+    quota_only = framed(cites=(CAP,))
+    assert today_check.gaps(today(skipped), quota_only, PIECES) == {}
+    assert today_check.gaps(today(skipped, RATE), quota_only, PIECES) == {
+        "closed": RATE  # the program cites it itself
+    }
+    assert today_check.gaps(today(UNCAPPED), framed(), {}) == {}  # another system's
+    proposed = [
+        f | ({"proposed": "deal.closed"} if f["name"] == "closed" else {})
+        for f in FIELDS
+    ]
+    assert today_check.gaps(today(skipped), framed(*proposed), PIECES) == {}
+
+
+def clean(_code: str, _entry: str) -> list[str]:
+    """A lint that finds nothing."""
+    return []
+
+
+def test_the_logic_is_asked_once_and_stands_on_its_last_reply() -> None:
+    system = SystemIn(
+        SystemRef(id="code:acme/comp", label="acme/comp", kind="code", commit="a" * 40),
+        tuple(PIECES.values()),
+    )
+    given = today(UNCAPPED, CAP)
+
+    def asked(*, last: bool) -> list[str]:
+        found = accept.logic_problems(given, system, framed(), INPUTS, clean, last=last)
+        return [p for p in found if p.startswith("as_is never uses")]
+
+    first = asked(last=False)
+    assert [p.split(",")[0] for p in first] == [
+        "as_is never uses attainment_bp",
+        "as_is never uses full_bp",
+    ]
+    assert asked(last=True) == []
+    assert today_check.TODAY_GAP in accept.WAIVED

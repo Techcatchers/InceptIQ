@@ -231,3 +231,35 @@ def problems(frame: Frame, pieces: dict[str, Piece]) -> list[str]:
         more = len(found) - MAX_LISTED
         found = [*found[:MAX_LISTED], f"and {more} more constants of the sent code"]
     return found
+
+
+_LINT_NUMBER = re.compile(
+    r"(?:numeric literal |number ')(-?[\d.]+)'?(?: in a string)?: make it a parameter"
+)
+
+
+def hinted(problem: str, frame: Frame) -> str:
+    """The lint's "numeric literal 3: make it a parameter" names the frame's param that
+    holds 3 (sign kept) when exactly one ``cite`` or ``contract`` param does: today's
+    figure, since the Logic can't add a param (check 11). Else the text is the lint's."""
+    m = _LINT_NUMBER.search(problem)
+    value = displayed(m.group(1)) if m else None
+    holders = [
+        p
+        for p in frame.params
+        if isinstance(p.source, FromCite | FromContract)
+        and value is not None
+        and displayed(p.value) == value
+    ]
+    if len(holders) != 1:
+        return problem
+    held, src = holders[0], holders[0].source
+    match src:
+        case FromCite(cite=ref, lines=lines):
+            where = f"{ref} lines {lines}"
+        case FromContract(contract=label):
+            where = label
+        case _:
+            return problem
+    use = f'read params["{held.name}"], the frame\'s param that holds {value} ({where})'
+    return problem.replace("make it a parameter", use)

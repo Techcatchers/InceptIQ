@@ -21,6 +21,7 @@ from core.agents.protolab.eval_schemas import (
 )
 from core.agents.protolab.pick import SUBSTANCE, Pick
 from core.agents.protolab.schemas import Cell, Frame, Logic, Run
+from core.agents.protolab.today_check import TODAY_GAP
 from core.cr.bundle import Bundle, label, ref
 from core.cr.pick_schemas import (
     ContractPickOut,
@@ -56,6 +57,8 @@ FAILED_GATE: dict[Check, str] = {
     "claims": "A scenario's claim didn't move an output, so it was dropped",
 }
 """Code's fixed lines for a failed gate: the problems' text quotes the run's values."""
+TODAY_LEAVES = "Today's code also reads {}, which this program never uses"
+"""Check 12's line: the frame's own field and param names, never a value."""
 
 SUBSTANCE_MAX = float(MAX_SCORE * len(SUBSTANCE))
 """The substance scale's top ("of 12"): the screens read it, never a number of their own."""
@@ -121,10 +124,17 @@ def _checks(run: Run, system: str) -> list[RunCheckOut]:
         "execution": "execution" not in kinds,
         "draft": DRAFT_REFUSED not in kinds,
     }
-    return [
+    out = [
         RunCheckOut(check=check, ok=ok, detail="" if ok else FAILED_GATE[check])
         for check, ok in found.items()
     ]
+    # Only a gap is shown: a run stored before check 12 can't say it passed it.
+    out += [
+        RunCheckOut(check="today", ok=False, detail=TODAY_LEAVES.format(f.detail))
+        for f in run.failures
+        if f.system == system and f.kind == TODAY_GAP
+    ]
+    return out
 
 
 def wrote_frame(row: SimulationRow, index: int) -> bool:
@@ -155,7 +165,7 @@ def run_systems(
             SimRunSystemOut(
                 system=system,
                 ok=logic is not None
-                and all(c.ok for c in checks if c.check != "draft"),
+                and all(c.ok for c in checks if c.check not in {"draft", "today"}),
                 checks=checks,
                 today=logic.today if logic else [],
                 after=logic.after if logic else [],
