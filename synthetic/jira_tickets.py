@@ -1,5 +1,5 @@
-"""The synthetic tickets for the team's Jira Free site (ADR 0011 §10, task 0; PRD 07 §1),
-created **by hand**: INCEPTIQ never writes to the site before ADR 0011 §9's opt-in.
+"""The sample company's tickets, for a Jira site of your own (ADR 0011 §10; PRD 07 §1),
+created **by hand**: INCEPTIQ never writes to Jira.
 Standard library only.
 
 ``python -m synthetic.jira_tickets`` prints the checklist in creation order. The site

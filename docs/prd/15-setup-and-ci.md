@@ -37,8 +37,8 @@ CI runs the other checks too, so `--no-verify` only moves the failure. Hook revi
 
 `AGENTS.md` holds the ten rules, for people and for coding agents. `CLAUDE.md` imports it and adds the workflow. `.claude/` is committed:
 
-- **`rules/`** are short rules by path. PRD 12, 13, 14 and 16 hold the detail, so there's one source per fact.
-- **`agents/`** are six subagents: `architect`, `designer`, `ui-dev`, `backend-dev`, `qa-tester` and a read-only `code-reviewer`. Each starts with an empty context, so the main session builds and tests most changes itself, and a subagent is for a review with fresh eyes, a decision or design that comes before the code, or work that splits cleanly.
+- **`rules/`** are short rules by path. 12, 13, 14 and 16 hold the detail.
+- **`agents/`** are six subagents: `architect`, `designer`, `ui-dev`, `backend-dev`, `qa-tester` and a read-only `code-reviewer`. Use one for a review with fresh eyes, a decision or design that comes before the code, or work that splits cleanly.
 - **`settings.json`** allows the checks, asks before commits, pushes and dependency changes, and denies `.env` files, force pushes and pushes to `main`.
 - **`hooks/guard.py`** asks before a destructive command, and refuses to delete the home directory or write to a disk.
 
@@ -64,13 +64,15 @@ CI runs the other checks too, so `--no-verify` only moves the failure. Hook revi
 
 **A known vulnerability that can't be fixed yet** goes in `security/audit-accepted.txt`, with why and until when. Anything not listed there fails `make audit` or `make scan`.
 
+**A pull request is merged with a merge commit,** never squashed or rebased, so each commit stays in the history.
+
 Actions are pinned by commit, and Dependabot moves the pins a week after each release. No job needs a secret, so a fork's pull request runs all of them. Tests that call a real model or vendor are skipped unless their variables are set.
 
 ## 7. Evals
 
-- **`evals/harness.py`** wraps ADK's evaluator, registers the custom metrics and writes the result rows (08 §3).
+- **`evals/harness.py`** wraps ADK's evaluator, adds our metrics and writes the results (08 §3).
 - **`evals/_smoke/`** is a dummy agent with one case and one metric: `make eval AGENT=_smoke` checks the harness.
-- **`evals/datasets/`** holds the versioned rows. A sealed answer key is never committed.
+- They call real models, so they never run in CI.
 
 ## 8. The local stack, a server and Google Cloud
 

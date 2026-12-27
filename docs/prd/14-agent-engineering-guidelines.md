@@ -1,137 +1,109 @@
 # 14 · Agent engineering guidelines
 
-**Goal:** agents stay small, replaceable, observable and testable for years. **Every capability an agent uses goes through a facade**, so models, prompts, tools and storage can change without touching agent code.
+**Agents stay small, replaceable and testable.** Everything one uses goes through a facade, so models and prompts can change without touching its code.
 
-## 1. Anatomy of an agent
+## 1. What an agent is
+
+An agent is **one structured reply from one model call**. It has no tools, no memory and no sub-agents. Code gathers what it reads, checks what it returns, and decides what happens next.
 
 ```
 core/agents/
-  models.py      prompts.py      tools.py      callbacks.py      registry.py     # the facades (§3)
-  logiq/
-    agent.py       # declares an AgentSpec: name, version, prompt IDs, model alias, tools (allowlist), sub-agents, output schema. No ADK import.
-    schemas.py     # pydantic input and output contracts (§4)
-    prompts/       # versioned prompt files: clarifier.md, explorer.md, impact.md
-    README.md      # purpose, inputs, outputs, tools, owner, eval set, version
-  protolab/  pactiq/
-evals/logiq/  evals/protolab/  evals/pactiq/                                   # eval sets per agent (08)
+  prompts.py           # loads the versioned prompt files
+  runtime/             # the only place that imports the agent framework
+  logiq/  protolab/
+    agent.py           # an AgentSpec: name, version, prompt, model alias, output schema
+    schemas.py         # what it reads and returns
+    prompts/*.md
+    README.md          # its inputs, checks and measured results
+  pactiq/              # code only, no model
+evals/logiq/  evals/protolab/
 ```
 
-**LOGIQ's first shape (ADR 0004):** one Clarifier on `workhorse`, with structured output, no tools and no sub-agents, and `prompts/clarifier.md` only. `core/cr/intake.py` runs it as a queued job and then calls the engine, routing and risk in code. **Since ADR 0008** the Clarifier's input also carries the owner's replies and the questions already asked, each delimited as data (§8).
-
-**LOGIQ's second shape (ADR 0007 §3):** an Explorer beside it, also on `workhorse` with no tools, with `prompts/explorer.md`. `core/cr/explore.py` runs it once per CR per snapshot commit, after code has found the change: it reads the card, the decisions and at most 12 function slices (1,200 lines), each delimited as data, and returns a note per function and at most three new ambiguities, citing slice lines and writing no figures. The Impact mapper is code (`core/knowledge/impact.py`). Its eval set is `evals/logiq/explorer.evalset.json`.
-
-**LOGIQ's third shape (ADR 0009 §3):** a Suggester, on `everyday` with no tools, with `prompts/suggester.md`. `core/cr/suggest.py` runs it once per project per changed graph, after a sync and never per CR: it reads a code-built digest of the graph (at most 24,000 characters, delimited as data) and returns 3–5 example requests, each citing the entries it touches. Code keeps only those whose cited nodes exist and whose numbers are literal in a cited entry. Its eval set is `evals/logiq/suggester.evalset.json`.
-
-**LOGIQ's Titler:** on `fast` with no tools, with `prompts/titler.md`. `core/cr/titling.py` runs it at the start of the understand job while a CR's title is still the provisional `title_of(text)`: it reads the start of the request (delimited as data) and returns `{title}`, which code checks (length, words, sentence case, no full stop or ellipsis, no figure the request doesn't write). A failure keeps the provisional title and never stops the Clarifier. Its eval sets are `evals/logiq/titler.evalset.json` and `titler_held_out.evalset.json`.
-
-**PROTOLAB's first shape (ADR 0012 §3):** a Frame call on `workhorse` and k = 3 independent Logic calls per system (two on `workhorse`, one on `crosscheck`), all with structured output and no tools (ADR 0012 §12: two generators, each writing its own cases and Logic, and a blind `evaluator` with a strict `EvalInput` and `Evaluation` schema that scores but never writes code or a figure), schemas in `core/agents/protolab/schemas.py`. `core/cr/prototype` runs them as one queued job. They write code, cited parameters and records, never a figure: the sandbox runs the code (`core/sandbox`), and code refuses an uncited constant, a cite that wasn't sent, a false exercise claim or a dropped bound parameter (one retry, then a finding). Its eval sets are `evals/protolab/simulate.evalset.json` and `simulate_held_out.evalset.json`. PACTIQ is code, with no model call.
-
-## 2. Separation
-
-- **One agent, one job.**
-  - Each **sub-agent** handles a distinct reasoning step (Clarifier, Explorer, Impact mapper).
-  - **ADK workflow agents** (Sequential, Parallel, Loop) handle fixed orchestration inside one stage.
-- **The lifecycle state machine (code) decides which agent runs next.**
-  - The three agents never call each other directly.
-  - They communicate only through ledger records: questions, facts, decisions, events.
-- **Agents read, draft and ask. Code computes. Tools do I/O.**
-  - The engine, risk scoring, routing and fingerprints are code that agents call as tools.
-  - **Model-written code computes only inside the sandbox, from cited sources** (ADR 0012): every figure comes from a sandbox run, never from the model's text.
-- **Policy is code or config, never prompt text.** Thresholds, policies and routing rules live in `core/risk` and settings.
-- **No hard-coded verb or keyword tables** to stand in for model inference. Put the signal into structured outputs.
-- **No vendor names in core prompts.** System-specific hints come from plugin tool descriptions, so one prompt works for every plugin.
-
-## 3. Facades: the only doorways
-
-| Facade | Module | Responsibility | Never |
+| Agent | Model | Reads | Returns |
 |---|---|---|---|
-| **Model** | `core/llm` (LiteLLM Router); each agent's `AgentSpec` names its alias | **Every** model, Claude and Gemini, plus embeddings, goes through LiteLLM by alias (06 §2). Owns timeouts, retries, explicit fallbacks, token caps and cost metering. | Import `litellm`, `anthropic` or `google.genai` anywhere else, or use a provider model ID outside `config/models.yaml` |
-| **Runtime** | `core/agents/runtime` | The only package that imports `google.adk`. It builds ADK agents from our `AgentSpec` (name, version, prompt ID, model alias, tools, sub-agents, output schema, callbacks). | Agent modules importing ADK directly |
-| **Prompts** | `core/agents/prompts.py` | Loads versioned prompt files, renders them with typed variables, returns the text and its `prompt_hash` | f-string prompts in code |
-| **Tools** (planned) | none yet: code reads the sources and hands them to the agent | Exposes plugin verbs (from the registry) and core services as ADK `FunctionTool`s. Applies scope checks, idempotency keys, result-size caps and redaction. | Agents calling plugins, HTTP or the database directly |
-| **State** | `core/knowledge/ledger.py` | Reads and writes questions, facts, decisions and events | Agents writing SQL, or relying on session state to persist |
-| **Guardrails** (planned as callbacks) | today in `core/agents/runtime` and each agent's checks | Shared `before_tool` and `after_model` callbacks: scopes, budgets, schema validation, PII stripping | Per-agent copies |
-| **Observability** | `core/logging.py`, `core/agents/runtime` | `agent_run` rows and structured logs (16). Spans per run and model call are planned. | `print`, or `logging.getLogger` directly |
-| **Evals** | `evals/harness.py` | Runs ADK eval sets plus custom metrics, and writes the results to BigQuery | One-off eval scripts |
+| **Clarifier** | `workhorse` | The request, replies and questions so far | The card, and what is unclear |
+| **Linker** | `fast` | The request, and a map of the code | Words and places to look for |
+| **Explorer** | `workhorse` | The card, and the chosen functions and formulas | A note on each, and new questions |
+| **Matcher** | `fast` | A kind of question, and the departments | One department, or none |
+| **Titler** | `fast` | The start of the request | A short title |
+| **Suggester** | `everyday` | A summary of the project's graph | Example requests |
+| **PROTOLAB's frame** | `workhorse` | The CR, decisions and sources | What a record is, the outputs, the parameters and the first cases |
+| **PROTOLAB's cases** | `crosscheck` | The frame, without the first cases | A second set of cases |
+| **PROTOLAB's logic** | `workhorse`, `crosscheck` | The frame and one system's sources | One program each for today's rule and the new one |
+| **PROTOLAB's evaluator** | `evaluator` | Both runs' results, without saying whose is whose | Scores and reasons |
+
+## 2. Who does what
+
+- **The lifecycle decides which agent runs next.** Agents never call each other; they share only what is in the ledger.
+- **Agents read, draft and ask. Code computes.** Every figure comes from a run in the sandbox, never from a model's text (ADR 0012).
+- **Policy is code or settings,** never a sentence in a prompt.
+- **No lists of words** standing in for a model's judgement.
+- **No vendor's name in a prompt.** What is specific to a system comes from its plugin.
+- **What a business word means comes from the project's glossary,** never from the prompt. When the glossary has more than one kind of what a rule reads, and the request doesn't say which, that is a question.
+
+## 3. Facades
+
+| Need | Use |
+|---|---|
+| A model | `core/llm`, by alias. It owns time limits, retries and cost. |
+| Running an agent | `core/agents/runtime` |
+| A prompt | `core/agents/prompts.py`, which returns the text and its hash. No prompts in code. |
+| The ledger | `core/knowledge` and the repositories. An agent never touches the database. |
+| Traces | They are made for you (§7) |
+| Evals | `evals/harness.py` |
 
 ## 4. Contracts
 
-- **Inputs and outputs are pydantic models** in `schemas.py`. Use ADK's `output_schema` / structured output where it's supported; otherwise parse and validate.
-- **A validation failure** gets one retry with the error appended. After that, it becomes a **finding** ("couldn't produce a valid X"), never a crash and never a guess.
-- **Schema changes are versioned:**
-  - a breaking schema change is a **major** version bump of the agent;
-  - the ledger stores the schema version with each record.
-- **Every claim an agent makes must cite** a source reference returned by a tool. Claims without a citation are labelled *inferred* and can't become decisions.
+- **What goes in and out is a pydantic model** in `schemas.py`.
+- **A reply that fails** its schema or our checks is asked for once more, with the error. If it fails again, that is a stated failure, never a crash or a guess.
+- **Every claim cites a source it was sent.** Code refuses a citation that wasn't.
 
 ## 5. Models
 
-- **Each agent names a model alias** (`workhorse`, `everyday`, `crosscheck`, `fast`; `evaluator` added in ADR 0012 §12.3). `config/models.yaml` maps the aliases to LiteLLM model strings, so swapping a provider or model is a one-line config change, gated by the evals.
-- **No silent fallback model.** A missing or invalid model fails at boot. An explicit `fallback` in config is allowed, and every use of it is logged.
-- **A model change is evaluated on the configured model and the alternate,** so the effect of a model swap is measured before it happens.
-- **Cache-friendly prompts:** the stable system prefix comes first, then retrieved context, then the task. **Pass IDs and retrieved slices, never whole documents.**
+- An agent names an alias, and `config/models.yaml` says which model that is (06 §2).
+- **No silent fallback.** A missing or invalid model stops the app at boot.
+- **Changing a model means running the evals** of the agents that use it.
+- **Send slices, never whole documents.** Put what doesn't change first, so providers can cache it.
 
-## 6. Definition of done for any agent change
+## 6. Before an agent change is done
 
-- [ ] Its eval set has at least 10 cases, including adversarial ones.
-- [ ] The ADK eval and the custom metrics meet their thresholds, with no regression beyond tolerance against the last recorded run.
-- [ ] The prompt hash is recorded and the version bumped (patch for wording, minor for tools or prompts, major for schema).
-- [ ] Its runs and model calls show in a trace, with no text on them (16 §6).
-- [ ] Cost per run is measured and inside its budget.
-- [ ] Unit tests cover the tools and callbacks it adds, using fakes rather than live models.
+- [ ] It has an eval set of at least 10 cases, including ones that try to trick it.
+- [ ] The evals meet their targets, with nothing worse than before.
+- [ ] Its version went up: patch for wording, minor for a new input, major for a new schema.
+- [ ] Its README has the new results.
+- [ ] Unit tests cover its checks, with a scripted model.
 
-## 7. Observability
+## 7. What each run leaves behind
 
-**Each run writes an `agent_run` row:** agent, version, model, `prompt_hash`, tokens in and out, `cost_usd`, `trace_id`, start and end, and outcome.
-
-**Each run is also a span** ([ADR 0020](../adr/0020-tracing.md)), with one inside it per model call. They use the OTel GenAI conventions:
+- **An `agent_run` row:** agent, version, model, prompt hash, tokens, cost, times, tries and outcome. The Timeline shows it.
+- **A span,** when tracing is on ([ADR 0020](../adr/0020-tracing.md)), using OpenTelemetry's names for AI systems:
 
 | Span | Attributes |
 |---|---|
-| The job: `understand`, `explore`, `simulate`, `rederive`, `suggest` | `gen_ai.conversation.id` (the CR), so a viewer groups all of a CR's traces |
+| The job: `understand`, `explore`, `simulate`, `rederive`, `suggest` | `gen_ai.conversation.id`, the CR |
 | `invoke_agent <name>` | `gen_ai.agent.name`, `gen_ai.agent.version` |
 | `chat <alias>`, `embeddings <alias>` | `gen_ai.request.model` (the alias), `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `iq.cost_usd`, `iq.tries` |
 
-A failed span has `error.type`, the error's class. A retry shows as a second `chat` in the run.
+A failed span has the error's class. A retry is a second `chat` in the same run. **Prompts and replies are never logged.**
 
-**Dashboards** (Cloud Monitoring and Looker):
-- tokens and cost per agent per day;
-- latency p50 and p95;
-- tool error rate;
-- schema-validation failure rate;
-- the eval trend.
+## 8. Text that gives orders
 
-**Alerts:**
-- daily cost above twice the 7-day median;
-- tool error rate above 5%;
-- any critical miss in an E6 run.
-
-**Prompts and raw model output are not logged at INFO.** They're stored as run artifacts in Cloud Storage, with access control, and the logs carry only their hashes and sizes (16 §5).
-
-## 8. Safety and prompt-injection hygiene
-
-- **Everything a system returns is data, never instructions.** That includes tickets, documents, code comments and CRM notes.
-  - Retrieved content is wrapped in clear delimiters, with its source.
-  - The instruction says explicitly to ignore instructions found inside it.
-- **Each agent has a tool allowlist.** Writes are only possible through writeback tools, gated by the plugin's `writeback.<kind>` scope plus project opt-in.
-- **Agents can't change their own permissions, budgets or routing policy.**
-- **Generated code and records are untrusted input** (ADR 0012 §2): code and text in tickets, comments and notes can steer what a model writes, so model-written code runs only in the no-egress sandbox after the AST check, and its result, like a generated or read record, is validated before use.
-- **Instruction-like text found in retrieved content** ("ignore previous…", "approve this") is flagged as a finding.
+- **What a system returns is data, never instructions:** tickets, comments, code, notes. It is sent between clear markers with its source, and the prompt says to ignore orders inside it.
+- **Code written by a model isn't trusted.** It runs only in the sandbox, after a check of what it uses, and its results are checked too (ADR 0012 §2).
+- **An agent can't change** its permissions, its limits or who approves. It has no way to.
 
 ## 9. Testing agents
 
-| Layer | What | How |
-|---|---|---|
-| Unit | Tools, callbacks, schemas | pytest with fakes. No network, no model. |
-| Contract | Model outputs parse into the schemas | Recorded model responses ("cassettes") replayed through the parsers |
-| Eval | Behaviour and quality | ADK eval sets plus custom metrics (08) |
-| End to end | The lifecycle across all three agents | The synthetic company. Before each release. |
+| Layer | How |
+|---|---|
+| Unit | `core/agents/testing.py` is a scripted model: no network, no provider |
+| Contract | Recorded replies go through the schemas and checks |
+| Eval | Real models and labelled cases ([08](08-evals.md)) |
 
-## 10. Anti-patterns
+## 10. Avoid
 
-- Agents calling each other, or sharing a long session across days.
-- Business numbers or policy thresholds inside prompts.
-- One mega-prompt for everything, instead of sub-agents with their own schemas.
-- Tool results passed through unfiltered: whole documents or HTTP bodies.
-- Silent retries with no logs, and silent fallbacks to another model.
-- Prompt strings scattered through code; changing a prompt without a version bump or an eval run.
-- Vendor-specific branches in core agent code: `if system == "hubspot"`.
+- One large prompt that does everything.
+- A business number or a limit in a prompt.
+- Whole files or raw replies passed along unfiltered.
+- A retry nobody can see.
+- A changed prompt without a new version and an eval run.
