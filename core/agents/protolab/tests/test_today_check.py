@@ -90,6 +90,27 @@ def test_a_condition_the_program_skips_is_named() -> None:
     assert today_check.gaps(today(skipped), framed(), PIECES) == {"closed": RATE}
 
 
+def test_a_value_only_the_trace_shows_isnt_used() -> None:
+    """SIM-0015: the retry read the field for a trace step and computed nothing with it.
+    A step's own dict and a helper that builds one both count as the trace."""
+    step = (
+        '{"step": 1, "label": "Closed", "node": "closed", "value": closed, "uses": []}'
+    )
+    for shown in (
+        f"    trace.append({step})\n",
+        f"    def note(closed):\n        trace.append({step})\n    note(closed)\n",
+    ):
+        code = (
+            'def run(record, params):\n    trace = []\n    closed = record["closed"]\n'
+            + shown
+            + WHOLE.partition("\n")[2].replace('not record.get("closed")', "TEST")
+        )
+        skipped = today(code.replace("TEST", "False"))
+        assert today_check.gaps(skipped, framed(), PIECES) == {"closed": RATE}
+        used = today(code.replace("TEST", "not closed"))
+        assert today_check.gaps(used, framed(), PIECES) == {}
+
+
 def test_only_the_systems_own_cited_code_counts() -> None:
     skipped = WHOLE.replace('if not record.get("closed")', "if False")
     quota_only = framed(cites=(CAP,))

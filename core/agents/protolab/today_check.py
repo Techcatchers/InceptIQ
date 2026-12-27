@@ -7,6 +7,7 @@ values its rule reads, so code compares. Read by name: a field the frame names o
 than the code does is missed, never refused.
 """
 
+import ast
 from collections.abc import Mapping
 
 from core.agents.protolab.checks import key_reads
@@ -19,9 +20,52 @@ TODAY_GAP = "today_gap"
 run stands: the value may already be part of another field."""
 
 
+_STEP = frozenset({"step", "node"})
+"""The keys a trace step always has (check 4)."""
+
+
+def _is_step(node: ast.AST) -> bool:
+    return (
+        isinstance(node, ast.Dict)
+        and {k.value for k in node.keys if isinstance(k, ast.Constant)} >= _STEP
+    )
+
+
+class _NoTrace(ast.NodeTransformer):
+    """The program without its trace: each step's dict, and each call of a helper that
+    builds one, taken out, since a value only shown there changes no figure."""
+
+    def __init__(self, helpers: set[str]) -> None:
+        self.helpers = helpers
+
+    def visit_Dict(self, node: ast.Dict) -> ast.AST:
+        return ast.Constant(None) if _is_step(node) else self.generic_visit(node)
+
+    def visit_Call(self, node: ast.Call) -> ast.AST:
+        if isinstance(node.func, ast.Name) and node.func.id in self.helpers:
+            return ast.Constant(None)
+        return self.generic_visit(node)
+
+
+def _computing(code: str) -> str:
+    """``code`` as ``_NoTrace`` leaves it; as given when it doesn't parse (the lint's to
+    refuse)."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError, ValueError, RecursionError, MemoryError:
+        return code
+    helpers = {
+        f.name
+        for f in ast.walk(tree)
+        if isinstance(f, ast.FunctionDef) and any(_is_step(n) for n in ast.walk(f))
+    }
+    return ast.unparse(_NoTrace(helpers).visit(tree))
+
+
 def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, str]:
     """Each record field the cited code reads, and each constant the frame cites from
-    it, that ``as_is`` never uses, and the ref that has it. ``pieces`` are the logic's
+    it, that ``as_is`` never computes with (one it only shows in the trace isn't used),
+    and the ref that has it. ``pieces`` are the logic's
     own system's; the code read is what the frame and ``as_is`` cite of them."""
     found: dict[str, str] = {}
     refs = dict.fromkeys([*frame.cites, *(c.ref for c in logic.as_is.cites)])
@@ -37,7 +81,7 @@ def gaps(logic: Logic, frame: Frame, pieces: Mapping[str, Piece]) -> dict[str, s
     for p in frame.params:
         if isinstance(p.source, FromCite) and p.source.cite in pieces:
             found[p.name] = p.source.cite
-    used = key_reads(logic.as_is.code, set(found))
+    used = key_reads(_computing(logic.as_is.code), set(found))
     return {name: ref for name, ref in found.items() if not used.get(name)}
 
 

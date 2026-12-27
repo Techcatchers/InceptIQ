@@ -19,7 +19,14 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
-from litellm.exceptions import AuthenticationError
+from litellm.exceptions import (
+    APIConnectionError,
+    AuthenticationError,
+    InternalServerError,
+    RateLimitError,
+    ServiceUnavailableError,
+    Timeout,
+)
 from litellm.litellm_core_utils.logging_worker import (  # pyright: ignore[reportMissingTypeStubs]
     GLOBAL_LOGGING_WORKER,
 )
@@ -93,6 +100,18 @@ def failure_kind(error: BaseException) -> str:
             return MODEL_AUTH
         seen = seen.__cause__ or seen.__context__
     return type(error).__name__
+
+
+_BUSY = (
+    APIConnectionError, DeadlineError, InternalServerError, RateLimitError,
+    ServiceUnavailableError, Timeout,
+)  # fmt: skip
+
+
+def unavailable(error: BaseException) -> bool:
+    """Whether a call failed because the model was busy, at a limit, too slow or out of
+    reach, not for what was asked, the set-up or the credentials (``MODEL_AUTH``)."""
+    return isinstance(error, _BUSY) and failure_kind(error) != MODEL_AUTH
 
 
 EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})

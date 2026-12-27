@@ -210,12 +210,14 @@ async def run[T: BaseModel](
     on the retry, the last reply: rules a caller can waive rather than refuse the
     reply for (PROTOLAB's database map, which falls back instead; a draft, which is
     dropped). A first reply that failed ``check`` but passes ``last`` is kept: when
-    the retry fails, it is returned (``attempts`` 2) and the caller waives what
-    ``last`` left out, so a waivable rule never costs the reply.
+    the retry fails, its call included (a busy model), it is returned (``attempts`` 2)
+    and the caller waives what ``last`` left out, so a waivable rule never costs the
+    reply.
 
     Raises:
         SchemaInvalidError: the reply and its one retry both failed.
-        Exception: the model call failed (the router has already retried it).
+        Exception: the model call failed (the router has already retried it), with no
+            first reply to keep.
     """
     with tracing.agent(spec.name, spec.version), llm.metered() as meter:
         reply, shape = await _reply(spec, instruction, message)  # pyright: ignore[reportArgumentType]
@@ -228,7 +230,14 @@ async def run[T: BaseModel](
         log.info("agent.retry", outcome="retry", attrs=attrs)
         llm.refused(first)  # the run's ``agent_run.refusals`` and ``refused``
         note = RETRY_NOTE.format(error=first)
-        reply, again = await _reply(spec, instruction, message + note)  # pyright: ignore[reportArgumentType]
+        try:
+            reply, again = await _reply(spec, instruction, message + note)  # pyright: ignore[reportArgumentType]
+        except Exception as error:
+            if isinstance(kept, str) or not llm.unavailable(error):
+                raise
+            failed = {"kind": llm.failure_kind(error)}
+            log.warning("agent.retry", outcome="error", attrs=attrs, error=failed)
+            return Result(kept.output, 2, meter, (first,), kept.clipped)
         second = _parse(spec, reply, context, last or check)
         if not isinstance(second, str):
             return Result(second.output, 2, meter, (first,), second.clipped)
