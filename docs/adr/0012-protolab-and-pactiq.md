@@ -46,7 +46,7 @@ The number check guides an honest model; it isn't a security control. Security r
 | 2. The program and records | It passes the sandbox's check, and the records fit the record's shape |
 | 3. Boundaries | A boundary case sits on a parameter's value, or one unit away as code works it out |
 | 4. It runs | Both programs run on every record and return the declared outputs, and every trace step points at something real |
-| 5. Claims | A scenario that claims to test a decision gives a different result when the decision changes; otherwise the claim is dropped |
+| 5. Claims | A scenario that claims to test a decision gives a different result when the decision changes; otherwise the claim is dropped and the scenario stays. A run where no claim holds and no figure changes is refused. |
 | 6. Drafts | A patch matches the sent code line for line, a formula uses only known names, and neither adds a number of its own. A bad draft is dropped and the program stays. |
 | 7. Decided values | Every answered parameter comes back with the same name and value |
 | 8. No figure in the text | Every number in a title, statement or label is a parameter's value, or is in the request or a decision |
