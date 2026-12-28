@@ -167,20 +167,29 @@ def verified(
     frame: Frame, runs: Sequence[Run], alts: Alts, only: Only | None = None
 ) -> tuple[list[Scenario], int]:
     """Check 5: each scenario keeps the claims whose alternatives move an output beyond
-    the runs' noise (``only``'s runs per system; each run against itself). One whose
-    every claim failed is dropped, unless it shows the change (``shows_change``,
-    0.6.1, CR-1062's SIM-0036): it stays with its claims emptied, since check 5 drops
-    claims, never what a person needs to see change. Returns the scenarios kept and how
-    many claims were dropped. Kept records (§4) are never dropped."""
-    kept: list[Scenario] = []
-    dropped = 0
-    for s in frame.scenarios:
-        holding = [c for c in s.exercises if _holds(s.id, c, frame, runs, alts, only)]
-        dropped += len(s.exercises) - len(holding)
-        if s.exercises and not holding and not shows_change(s.id, frame, runs, only):
-            continue
-        kept.append(s.model_copy(update={"exercises": holding}))
-    return kept, dropped
+    the runs' noise (``only``'s runs per system; each run against itself). It drops
+    claims, never a scenario: one where nothing changes shows what the change leaves
+    alone, such as a deal closed before the start date. The whole run is refused, with
+    no scenario kept, only when every scenario claims something, no claim holds and none
+    shows a change (``shows_change``). Returns the scenarios kept and how many claims
+    were dropped."""
+    kept = [
+        s.model_copy(
+            update={
+                "exercises": [
+                    c for c in s.exercises if _holds(s.id, c, frame, runs, alts, only)
+                ]
+            }
+        )
+        for s in frame.scenarios
+    ]
+    pairs = list(zip(frame.scenarios, kept, strict=True))
+    dropped = sum(len(s.exercises) - len(k.exercises) for s, k in pairs)
+    proven = any(
+        not s.exercises or k.exercises or shows_change(s.id, frame, runs, only)
+        for s, k in pairs
+    )
+    return (kept if proven else []), dropped
 
 
 def with_scenarios(frame: Frame, scenarios: list[Scenario]) -> Frame:

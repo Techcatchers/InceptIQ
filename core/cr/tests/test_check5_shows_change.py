@@ -1,7 +1,7 @@
-"""Check 5 drops claims, never a scenario that shows the change (PROTOLAB 0.6.1,
-CR-1062's SIM-0036: five of eight scenarios went, and none left showed what moved). A
-scenario whose every claim failed stays, its claims emptied, when any run gave it
-different figures today and after; one where nothing changes is dropped as before."""
+"""Check 5 drops claims, never a scenario. One whose every claim failed stays, its claims
+emptied, whether its figures change (what moved) or not (what the change leaves alone,
+such as a deal closed before the start date). With no claim holding and no figure
+changing anywhere, the run proves nothing, so none is kept."""
 
 from core.agents.protolab.schemas import Execution, Run, RunCell
 from core.agents.protolab.tests.world import frame, frame_dict
@@ -19,7 +19,7 @@ def _cell(scenario: str, today: int, after: int) -> RunCell:
     )
 
 
-def test_a_failed_claim_leaves_its_scenario_only_when_nothing_changes() -> None:
+def test_a_failed_claim_never_takes_its_scenario() -> None:
     scenarios = [s | {"exercises": ["D2"]} for s in frame_dict()["scenarios"]]
     f = frame(scenarios=scenarios)
     run = Run(
@@ -28,19 +28,26 @@ def test_a_failed_claim_leaves_its_scenario_only_when_nothing_changes() -> None:
         code_hash="0" * 64,
         logic=[],
         cells=[
-            _cell("S1", 1_800_000, 1_800_000),  # nothing changes: dropped
+            _cell("S1", 1_800_000, 1_800_000),  # nothing changes: kept too
             _cell("S2", 600_000, 640_000),  # the change shows: kept, claim emptied
             _cell("S3", 1_350_000, 1_800_000),
         ],
     )
     kept, dropped = verified(f, [run], {})  # no alternative ran: every claim fails
-    assert {s.id: s.exercises for s in kept} == {"S2": [], "S3": []}
+    assert {s.id: s.exercises for s in kept} == {"S1": [], "S2": [], "S3": []}
     assert dropped == 3
     assert [d["scenario"] for d in dropped_claims(f, kept, [run], {})] == [
         "S1",
         "S2",
         "S3",
     ]  # every failed claim still reported
+
+
+def test_a_run_that_changes_nothing_and_proves_nothing_keeps_no_scenario() -> None:
+    scenarios = [s | {"exercises": ["D2"]} for s in frame_dict()["scenarios"]]
+    same = [_cell(s, 600_000, 600_000) for s in ("S1", "S2", "S3")]
+    run = Run(model="workhorse", ok=True, code_hash="0" * 64, logic=[], cells=same)
+    assert verified(frame(scenarios=scenarios), [run], {}) == ([], 3)
 
 
 def test_a_refused_cell_shows_no_change() -> None:
@@ -53,8 +60,8 @@ def test_a_refused_cell_shows_no_change() -> None:
 
 
 def test_only_the_picked_run_shows_the_change() -> None:
-    """Two runs: a scenario moved only by the run the pick didn't choose is dropped,
-    or it would read "unchanged" from the picked run."""
+    """Two runs: a change only the run the pick didn't choose shows proves nothing, as
+    every scenario would read "unchanged" from the picked run."""
     scenarios = [s | {"exercises": ["D2"]} for s in frame_dict()["scenarios"]]
     f = frame(scenarios=scenarios)
 
@@ -65,5 +72,5 @@ def test_only_the_picked_run_shows_the_change() -> None:
         )
 
     picked, other = run(600_000), run(640_000)  # only the other run moves S2
-    assert [s.id for s in verified(f, [picked, other], {})[0]] == ["S2"]
+    assert len(verified(f, [picked, other], {})[0]) == len(scenarios)
     assert verified(f, [picked, other], {}, only={SYSTEM: [0]})[0] == []
