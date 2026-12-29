@@ -15,12 +15,13 @@ def test_round_trip() -> None:
     "token",
     [
         "",
+        "abc.é",
         "no-dot",
         sign_token(user="eli", role="editor", ttl_seconds=60, secret="other"),
         sign_token(user="eli", role="editor", ttl_seconds=-1, secret=SECRET),
         "e30.x",
     ],
-    ids=["empty", "malformed", "wrong-secret", "expired", "bad-claims"],
+    ids=["empty", "accented", "malformed", "wrong-secret", "expired", "bad-claims"],
 )
 def test_rejects(token: str) -> None:
     with pytest.raises(InvalidTokenError):

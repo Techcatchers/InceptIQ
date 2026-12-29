@@ -47,7 +47,9 @@ def sign_token(*, user: str, role: Role, ttl_seconds: int, secret: str) -> str:
 
 def verify_token(token: str, secret: str) -> Claims:
     body, _, signature = token.partition(".")
-    if not signature or not hmac.compare_digest(_signature(body, secret), signature):
+    # As bytes: on text, compare_digest raises on a letter outside ASCII.
+    expected = _signature(body, secret).encode()
+    if not hmac.compare_digest(expected, signature.encode()):
         raise InvalidTokenError("bad signature")
     try:
         claims = Claims.model_validate_json(b64url_decode(body))
