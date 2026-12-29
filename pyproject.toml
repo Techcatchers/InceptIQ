@@ -122,7 +122,7 @@ markers = [
 ]
 filterwarnings = [
   "error",
-  # google-adk 2.14.0's own eval loop passes `plugins=` to its Runner; nothing of ours does.
+  # google-adk's own eval loop passes `plugins=` to its Runner; nothing of ours does.
   "ignore:The `plugins` argument is deprecated:DeprecationWarning:google.adk.runners",
   # saq 0.26.5 calls asyncio.iscoroutinefunction, deprecated on 3.14 (removal in 3.16).
   "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:saq",

@@ -15,7 +15,11 @@ from google.adk.evaluation.agent_evaluator import AgentEvaluator
 from google.adk.evaluation.eval_case import ConversationScenario, Invocation
 from google.adk.evaluation.eval_config import EvalConfig
 from google.adk.evaluation.eval_metrics import EvalMetric
-from google.adk.evaluation.eval_result import EvalCaseResult, EvalSetResult
+from google.adk.evaluation.eval_result import (
+    EvalCaseResult,
+    EvalSetResult,
+    MultiRunCaseSummary,
+)
 from google.adk.evaluation.eval_set import EvalSet
 from google.adk.evaluation.eval_set_results_manager import EvalSetResultsManager
 from google.adk.evaluation.evaluator import (
@@ -179,9 +183,13 @@ class _Capture(EvalSetResultsManager):
 
     @override
     def save_eval_set_result(
-        self, app_name: str, eval_set_id: str, eval_case_results: list[EvalCaseResult]
+        self,
+        app_name: str,
+        eval_set_id: str,
+        eval_case_results: list[EvalCaseResult],
+        multi_run_case_summaries: list[MultiRunCaseSummary] | None = None,
     ) -> None:
-        self.cases.extend(eval_case_results)
+        self.cases.extend(eval_case_results)  # each run counts; ADK's sums aren't used
 
     @override
     def get_eval_set_result(

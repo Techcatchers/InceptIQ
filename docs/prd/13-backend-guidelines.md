@@ -12,7 +12,7 @@ CI and the git hooks enforce these rules (15).
 | API | FastAPI, Pydantic 2, pydantic-settings |
 | Data | PostgreSQL with pgvector, SQLAlchemy 2.1 (async) with psycopg 3, Alembic |
 | Background work | saq on Redis |
-| Agents and models | Google ADK and LiteLLM, both pinned exactly |
+| Agents and models | Google ADK, its exact version held by `uv.lock`, and LiteLLM, pinned exactly |
 | Lint and types | ruff; pyright, strict on `core`; import-linter (§5) |
 | Tests | pytest with the anyio plugin, hypothesis, asgi-lifespan |
 
