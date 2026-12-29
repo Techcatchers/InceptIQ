@@ -55,6 +55,7 @@ evals/logiq/  evals/protolab/
 ## 4. Contracts
 
 - **What goes in and out is a pydantic model** in `schemas.py`.
+- **The schema goes in the prompt** for every model. A model listed under `native_schema` in `config/models*.yaml` is also held to it by its provider, for replies whose schema names every key. A reply with free-form keys, such as a sample record, stays with the prompt: a provider returns those empty.
 - **A reply that fails** its schema or our checks is asked for once more, with the error. If it fails again, that is a stated failure, never a crash or a guess.
 - **Every claim cites a source it was sent.** Code refuses a citation that wasn't.
 

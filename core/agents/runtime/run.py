@@ -11,7 +11,7 @@ from google.adk.agents import LlmAgent
 from google.adk.agents.readonly_context import ReadonlyContext
 from google.adk.runners import InMemoryRunner
 from google.genai import types
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, JsonValue, ValidationError
 
 from core import llm, tracing
 from core.agents.clip import CLIPPED
@@ -82,8 +82,35 @@ class SchemaInvalidError(Exception):
         """Both replies' shapes, in order."""
 
 
-def build(spec: AgentSpec[BaseModel], instruction: str) -> LlmAgent:
-    """The ADK agent for ``spec``: for ``run`` and for the eval harness."""
+def fixed_keys(schema: JsonValue) -> bool:
+    """Whether a reply's JSON schema names every key at every depth. One that doesn't,
+    such as a sample record with the fields its frame names, isn't one to hold a model
+    to: it returns the object empty, or with only the keys the schema happens to name."""
+    if isinstance(schema, list):
+        return all(fixed_keys(s) for s in schema)
+    if not isinstance(schema, dict):
+        return True
+    if (
+        schema.get("type") == "object"
+        and schema.get("additionalProperties") is not False
+    ):
+        return False
+    return all(fixed_keys(s) for s in schema.values())
+
+
+def held(spec: AgentSpec[BaseModel]) -> bool:
+    """Whether the provider holds ``spec``'s reply to its schema: its alias takes one
+    (``llm.native_schema``) and the schema names every key."""
+    return llm.native_schema(spec.model) and fixed_keys(
+        spec.output_schema.model_json_schema()
+    )
+
+
+def build(
+    spec: AgentSpec[BaseModel], instruction: str, *, prompt_only: bool = False
+) -> LlmAgent:
+    """The ADK agent for ``spec``: for ``run`` and for the eval harness.
+    ``prompt_only`` leaves the schema to the prompt, whatever ``held`` says."""
 
     def provide(_context: ReadonlyContext) -> str:
         return instruction  # a provider, so ADK never templates the prompt's braces
@@ -95,17 +122,14 @@ def build(spec: AgentSpec[BaseModel], instruction: str) -> LlmAgent:
         if spec.max_output_tokens
         else None
     )
-    # ADK's ``output_schema`` becomes LiteLLM's ``response_format``. The ``workhorse``
-    # alias's adapter emulates that by forcing ``tool_choice``, which the model refuses
-    # (400), so it goes only to an alias ``config/models.yaml`` opts in
-    # (``llm.native_schema``). The prompt carries the schema either way, and ``run``
-    # validates every reply (one retry).
+    # ADK's ``output_schema`` becomes LiteLLM's ``response_format``. The prompt carries
+    # the schema either way, and ``run`` validates every reply (one retry).
     return LlmAgent(
         name=spec.name,
         model=AliasLlm(spec.model),
         instruction=provide,
         generate_content_config=config,
-        output_schema=spec.output_schema if llm.native_schema(spec.model) else None,
+        output_schema=spec.output_schema if held(spec) and not prompt_only else None,
         disallow_transfer_to_parent=True,
         disallow_transfer_to_peers=True,
     )
@@ -114,12 +138,25 @@ def build(spec: AgentSpec[BaseModel], instruction: str) -> LlmAgent:
 async def _reply(
     spec: AgentSpec[BaseModel], instruction: str, message: str
 ) -> tuple[str, Shape]:
+    """``_ask``, and once more on the prompt alone when the provider refuses to hold the
+    reply to its schema: logged, so an alias that never takes one can be unlisted."""
+    try:
+        return await _ask(build(spec, instruction), spec.name, message)
+    except Exception as error:
+        if not (held(spec) and llm.rejected(error)):
+            raise
+        attrs = {"agent": spec.name, "model": spec.model}
+        log.warning("agent.schema_refused", outcome="retry", attrs=attrs)
+        alone = build(spec, instruction, prompt_only=True)
+        return await _ask(alone, spec.name, message)
+
+
+async def _ask(agent: LlmAgent, name: str, message: str) -> tuple[str, Shape]:
     """The final reply's text, its thought parts left out (a model's thinking, which
     ADK puts before the answer), and its shape."""
-    agent = build(spec, instruction)
-    runner = InMemoryRunner(agent=agent, app_name=spec.name)
+    runner = InMemoryRunner(agent=agent, app_name=name)
     session = await runner.session_service.create_session(
-        app_name=spec.name, user_id="inceptiq"
+        app_name=name, user_id="inceptiq"
     )
     content = types.Content(role="user", parts=[types.Part(text=message)])
     text, finish = "", None

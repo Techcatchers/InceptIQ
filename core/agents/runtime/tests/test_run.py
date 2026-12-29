@@ -2,15 +2,24 @@
 a schema failure with the error appended, then a ``SchemaInvalidError``."""
 
 from collections.abc import Callable
-from typing import Annotated
+from typing import Annotated, Any
 
 import pytest
-from litellm.exceptions import AuthenticationError, RateLimitError
-from pydantic import BaseModel, StringConstraints
+from litellm.exceptions import AuthenticationError, BadRequestError, RateLimitError
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from core import llm
 from core.agents.clip import clip, clipping
-from core.agents.runtime.run import AgentSpec, SchemaInvalidError, run, unfenced
+from core.agents.logiq import agent as logiq
+from core.agents.logiq import linker, matcher, suggester, titler
+from core.agents.protolab import agent as protolab
+from core.agents.runtime.run import (
+    AgentSpec,
+    SchemaInvalidError,
+    fixed_keys,
+    run,
+    unfenced,
+)
 from core.agents.testing import scripted, scripted_by_alias
 from core.logging import captured
 
@@ -18,10 +27,19 @@ pytestmark = pytest.mark.anyio
 
 
 class Reply(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     answer: str
 
 
+class Sampled(BaseModel):
+    """A reply holding an object whose keys its schema can't name."""
+
+    model_config = ConfigDict(extra="forbid")
+    record: dict[str, int]
+
+
 SPEC = AgentSpec(name="probe", version="0.0.1", model="workhorse", output_schema=Reply)
+FREE = AgentSpec(name="free", version="0.0.1", model="workhorse", output_schema=Sampled)
 
 
 @pytest.fixture
@@ -58,8 +76,9 @@ async def test_two_invalid_replies_raise(monkeypatch: pytest.MonkeyPatch) -> Non
 async def test_a_fenced_reply_parses_and_no_tool_is_forced(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Opus 5.5 refuses a forced ``tool_choice``, so the call sends none (no
-    ``response_format`` either); a reply wrapped in a ```json fence still parses."""
+    """An alias that takes no schema sends no ``response_format`` and forces no tool: the
+    prompt alone asks for the JSON, and a reply wrapped in a ```json fence parses."""
+    monkeypatch.setattr(llm, "native_schema", lambda _alias: False)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
     with scripted(monkeypatch, ['```json\n{"answer": "yes"}\n```']) as calls:
         result = await run(SPEC, "Answer.", "Is it?")
     assert (result.output.answer, result.attempts) == ("yes", 1)
@@ -169,23 +188,84 @@ async def test_two_failed_replies_carry_their_shapes_never_their_text(
     assert all(s.finish == "STOP" for s in shapes)
 
 
-async def test_an_opted_in_alias_gets_the_schema_natively(
+async def test_an_opted_in_alias_gets_the_schema(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``config/models.yaml``'s ``native_schema`` (off for every alias): only an alias
-    it lists sends ``response_format``; the reply is validated in code all the same."""
-    assert not llm.native_schema(SPEC.model)
-
-    def opted(alias: str) -> bool:
-        return alias == "crosscheck"
-
-    monkeypatch.setattr(llm, "native_schema", opted)
-    spec = AgentSpec(name="probe", version="0", model="crosscheck", output_schema=Reply)
-    with scripted(monkeypatch, ['{"answer": "yes"}']) as calls:
-        result = await run(spec, "Answer.", "Is it?")
-    assert result.output.answer == "yes"
+    """``config/models.yaml``'s ``native_schema``: only an alias it lists sends
+    ``response_format``; the reply is validated in code all the same."""
+    with scripted(monkeypatch, ["not json", '{"answer": "yes"}']) as calls:
+        result = await run(SPEC, "Answer.", "Is it?")
+    assert (result.output.answer, result.attempts) == ("yes", 2)
     sent = calls[0]["response_format"]
     assert sent["json_schema"]["schema"]["properties"]["answer"]["type"] == "string"
+
+
+async def test_a_reply_with_free_form_keys_is_left_to_the_prompt(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Held to such a schema, a provider returns the object empty and no error."""
+    with scripted(monkeypatch, ['{"record": {"amount": 1}}']) as calls:
+        result = await run(FREE, "Answer.", "Is it?")
+    assert result.output.record == {"amount": 1}
+    assert calls[0].get("response_format") is None
+
+
+@pytest.mark.parametrize(
+    ("spec", "fixed"),
+    [
+        (protolab.LOGIC[0], True), (protolab.EVALUATE, True), (titler.TITLER, True),
+        (linker.LINKER, True), (matcher.MATCHER, True), (suggester.SUGGESTER, True),
+        (protolab.FRAME, False), (protolab.CASES["crosscheck"], False),
+        (logiq.CLARIFIER, False), (logiq.EXPLORER, False),
+    ],
+    ids=lambda value: value.name if isinstance(value, AgentSpec) else "",
+)  # fmt: skip
+def test_which_agents_replies_name_every_key(
+    spec: AgentSpec[Any], *, fixed: bool
+) -> None:
+    assert fixed_keys(spec.output_schema.model_json_schema()) is fixed
+
+
+def _fails(error: type[BadRequestError] | type[RateLimitError]) -> Callable[[], str]:
+    def reply() -> str:
+        raise error("schema has too many states", "probe", "probe")
+
+    return reply
+
+
+async def test_a_refused_schema_is_asked_for_by_the_prompt_alone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A provider that can't take the schema (400) gets the same request without it,
+    and the log says so: a model with no such support still works."""
+    with (
+        captured() as lines,
+        scripted(monkeypatch, [_fails(BadRequestError), '{"answer": "yes"}']) as calls,
+    ):
+        result = await run(SPEC, "Answer.", "Is it?")
+    assert (result.output.answer, result.attempts) == ("yes", 1)
+    assert calls[0]["response_format"]
+    assert calls[1].get("response_format") is None
+    assert [
+        line["attrs"] for line in lines if line["event"] == "agent.schema_refused"
+    ] == [{"agent": "probe", "model": "workhorse"}]
+
+
+@pytest.mark.parametrize(
+    ("spec", "error"),
+    [
+        pytest.param(SPEC, RateLimitError, id="busy, not refused"),
+        pytest.param(FREE, BadRequestError, id="no schema was sent"),
+    ],
+)
+async def test_any_other_failure_is_not_asked_again(
+    monkeypatch: pytest.MonkeyPatch,
+    spec: AgentSpec[Any],
+    error: type[BadRequestError] | type[RateLimitError],
+) -> None:
+    with scripted(monkeypatch, [_fails(error)]) as calls, pytest.raises(error):
+        await run(spec, "Answer.", "Is it?")
+    assert len(calls) == 1
 
 
 class Said(BaseModel):
