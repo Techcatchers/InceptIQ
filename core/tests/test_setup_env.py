@@ -2,7 +2,10 @@
 run it, in its own process, and what it writes is read back by the app's own settings."""
 
 import json
+import os
+import pty
 import re
+import select
 import stat
 import subprocess
 import sys
@@ -60,6 +63,28 @@ def test_every_run_has_its_own_passwords(tmp_path: Path) -> None:
         passwords += [user["password"] for user in users.values()]
     assert len(set(passwords)) == len(passwords)
     assert all(re.fullmatch(r"[A-Za-z0-9]{24}", password) for password in passwords)
+
+
+def test_the_admin_password_is_shown_on_a_screen_and_never_in_a_log(
+    tmp_path: Path,
+) -> None:
+    logged, seen = tmp_path / "logged", tmp_path / "seen"
+    done = run(logged)
+    screen, terminal = pty.openpty()
+    command = [sys.executable, "-I", str(SCRIPT), "--no-input", "--file", str(seen)]
+    subprocess.run(command, env={}, stdout=terminal, check=True)  # noqa: S603 - as in run
+    shown = b""
+    while select.select([screen], [], [], 0.5)[0]:  # read before it closes: macOS
+        shown += os.read(screen, 4096)  # drops what is left then
+    os.close(terminal)
+    os.close(screen)
+
+    def password(file: Path) -> str:
+        return json.loads(read(file)["UI_AUTH_USERS_JSON"])["admin"]["password"]
+
+    assert password(logged) not in done.stdout + done.stderr
+    assert f"only in {logged}" in done.stdout
+    assert password(seen) in shown.decode()
 
 
 def test_a_file_already_there_is_never_replaced(tmp_path: Path) -> None:

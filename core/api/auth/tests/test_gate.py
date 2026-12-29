@@ -142,6 +142,8 @@ async def test_sliding_session_and_expiry(client: Client) -> None:
     assert (
         await http.get("/api/things", headers={"Authorization": f"Bearer {expired}"})
     ).status_code == 401
+    accented = {b"Authorization": "Bearer abc.é".encode("latin-1")}
+    assert (await http.get("/api/things", headers=accented)).status_code == 401
 
 
 async def test_logout_expires_the_cookie(client: Client) -> None:

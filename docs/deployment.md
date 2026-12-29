@@ -20,7 +20,7 @@ docker compose -f docker-compose.prod.yml up -d --build --wait
 python3 scripts/smoke_prod.py
 ```
 
-The setup script asks for your model keys, makes random passwords, and writes them to `.env`, readable only by you. It prints the `admin` password once. The first build takes about ten minutes. The last command checks the site from the outside: HTTPS, the security headers, and signing in.
+The setup script asks for your model keys, makes random passwords, and writes them to `.env`, readable only by you. It shows the `admin` password once, on your screen only. The first build takes about ten minutes. The last command checks the site from the outside: HTTPS, the security headers, and signing in.
 
 Then open `https://iq.example.com` and sign in as `admin`.
 

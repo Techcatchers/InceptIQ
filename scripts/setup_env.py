@@ -158,7 +158,9 @@ def main() -> int:
         f.write(render(models, values, people, domain))
 
     print(f"\nWrote {file}.")
-    print(f"  Sign in as: admin   password: {people['admin']['password']}")
+    # Shown on a person's screen only: an unattended run's output ends up in a log.
+    shown = people["admin"]["password"] if sys.stdout.isatty() else f"(only in {file})"
+    print(f"  Sign in as: admin   password: {shown}")
     if domain is None:
         print(
             "  The sample people's passwords are in the file too, for trying sign-offs."
