@@ -5,7 +5,7 @@ name = "inceptiq-evals"
 version = "0.1.0.dev1"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-  "google-adk[eval]",               # AgentEvaluator and the user simulator (PRD 08 §3); core pins the version
+  "google-adk[eval]",               # AgentEvaluator and the user simulator (PRD 08 §3); core sets the version
   "google-cloud-bigquery>=3.47.2",  # upload_results.py is its only importer
 ]
 
