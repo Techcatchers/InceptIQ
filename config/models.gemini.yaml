@@ -19,9 +19,12 @@ model_list:
     litellm_params: { model: gemini/gemini-4-hydrogen, api_key: os.environ/GEMINI_API_KEY, timeout: 180, input_cost_per_token: 0.0000015, output_cost_per_token: 0.0000075 }
   - model_name: embed                # embeddings: 3,072 numbers a text, the database column's width
     litellm_params: { model: gemini/gemini-embedding-2, api_key: os.environ/GEMINI_API_KEY }
-# Aliases whose calls send the reply's JSON schema as `response_format`, so the provider holds
-# the reply to it. Off for all: every reply is validated in code either way.
-native_schema: []
+# Aliases whose provider can hold a reply to a JSON schema. It does so for replies whose keys
+# are all known, such as the programs and the scores. Any other reply, and every reply of an
+# alias not listed here, is asked for by the prompt alone, which always carries the full schema.
+# Code checks every reply either way. A provider that refuses a schema is asked again on the
+# prompt alone, and the log says so (`agent.schema_refused`).
+native_schema: [workhorse, everyday, crosscheck, fast, evaluator]
 # The least reply limit an alias's calls send, in tokens. The agents' own limits were set for
 # models whose thinking doesn't count in them; under those, these would think and never answer.
 min_reply_tokens: { workhorse: 32000, everyday: 16000 }

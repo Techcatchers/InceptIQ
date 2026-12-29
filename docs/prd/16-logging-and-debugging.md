@@ -35,7 +35,7 @@ Use a name from a family below, and add a new one here first.
 | `risk.*` | `assessed` |
 | `contract.*` | `waiting`, `built`, `signed`, `superseded`, `conformance`, `rederived`, `overlap_found`, `replaced` |
 | `notice.*` | `seen`, `dismissed` |
-| `agent.*` | `run_started`, `run_finished`, `schema_invalid`, `retry` (a refused reply, asked for once more) |
+| `agent.*` | `run_started`, `run_finished`, `schema_invalid`, `retry` (a refused reply, asked for once more), `schema_refused` (the provider can't take the schema, so the prompt alone asks for it) |
 | `model.*` | `call_failed`, one per failed try: `timeout`, `rate_limited`, `unavailable`, `bad_request`, `model_auth`, `deadline` or `cancelled` |
 | `simulation.*`, `evaluation.*` | `simulation.run`, `interim`, `inherited`, `read_failed` · `evaluation.order_flip` (a pick that changed with the order shown, so it counts as a tie) |
 | `sandbox.*` | `run`, `refused` (the code failed the check before it ran) |

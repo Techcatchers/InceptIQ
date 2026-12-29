@@ -22,6 +22,7 @@ import yaml
 from litellm.exceptions import (
     APIConnectionError,
     AuthenticationError,
+    BadRequestError,
     InternalServerError,
     RateLimitError,
     ServiceUnavailableError,
@@ -112,6 +113,12 @@ def unavailable(error: BaseException) -> bool:
     """Whether a call failed because the model was busy, at a limit, too slow or out of
     reach, not for what was asked, the set-up or the credentials (``MODEL_AUTH``)."""
     return isinstance(error, _BUSY) and failure_kind(error) != MODEL_AUTH
+
+
+def rejected(error: BaseException) -> bool:
+    """Whether the provider turned the request itself down (400), such as a schema it
+    can't take: asking again unchanged won't help, asking without that part may."""
+    return isinstance(error, BadRequestError) and failure_kind(error) != MODEL_AUTH
 
 
 EFFORTS = frozenset({"low", "medium", "high", "xhigh", "max"})
@@ -227,8 +234,8 @@ def _native(config: dict[str, Any]) -> frozenset[str]:
 def native_schema(alias: str) -> bool:
     """Whether a call on ``alias`` sends its reply's JSON schema as ``response_format``,
     for the provider to hold the reply to it: only for an alias ``config/models.yaml``
-    lists under ``native_schema``. Off for every other, since an adapter may emulate it
-    with a forced tool call its model refuses.
+    lists under ``native_schema``. Any other alias has the prompt alone, which carries
+    the schema for every one.
 
     Raises:
         ModelConfigError: ``native_schema`` names an alias ``model_list`` doesn't hold.

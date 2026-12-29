@@ -219,14 +219,12 @@ def test_a_refused_login_is_named_whatever_litellm_wraps_it_in() -> None:
     assert llm.failure_kind(TimeoutError()) == "TimeoutError"
 
 
-def test_native_schema_is_off_and_names_only_real_aliases(
+def test_native_schema_names_only_real_aliases(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Off for every alias in the shipped config (PROTOLAB 0.6.1); an alias the list
-    names that ``model_list`` doesn't hold stops boot (rule 7)."""
-    assert not any(
-        llm.native_schema(a) for a in ("workhorse", "crosscheck", "evaluator")
-    )
+    """An alias the list names that ``model_list`` doesn't hold stops boot (rule 7)."""
+    assert llm.native_schema("workhorse")
+    assert not llm.native_schema("embed")
     models = tmp_path / "models.yaml"
     models.write_text(
         "model_list:\n"

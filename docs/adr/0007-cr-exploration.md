@@ -88,4 +88,4 @@ For each unknown author in the impact set, code asks once whether they belong to
 ## Consequences
 
 - Up to 1,200 lines of source per CR go to the model provider. They never reach Postgres or the browser.
-- **Structured output:** the prompt carries the schema and the runtime checks every reply, with one retry, because not every provider accepts a forced schema.
+- **Structured output:** the prompt carries the schema for every model, and the runtime checks every reply, with one retry. A provider listed under `native_schema` in `config/models*.yaml` is also asked to hold a reply to it, when the schema names every key. One that refuses is asked again on the prompt alone.
