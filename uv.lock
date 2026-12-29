@@ -1414,7 +1414,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-adk", extras = ["eval"], specifier = "==2.14.0" },
+    { name = "google-adk", extras = ["eval"] },
     { name = "google-cloud-bigquery", specifier = ">=3.47.2" },
 ]
 
