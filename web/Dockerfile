@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Two images from one file. `dev` (docker-compose.yml) is the development server. `prod`
 # (docker-compose.prod.yml) is the static site, built once, served by Caddy.
-FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS dev
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS dev
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./

@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, connectors, evals and documentation are all wel
 
 ## Set up
 
-You need Docker, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 24. uv installs Python 3.14 itself.
+You need Docker, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 26 (26.15.1 or later). uv installs Python 3.14 itself.
 
 ```sh
 git clone https://github.com/Techcatchers/inceptiq.git && cd inceptiq

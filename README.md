@@ -10,7 +10,7 @@ and get it signed before anyone builds it.</p>
 <a href="https://scorecard.dev/viewer/?uri=github.com/Techcatchers/inceptiq"><img alt="OpenSSF Scorecard" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2FTechcatchers%2Finceptiq%2F&query=%24.score&label=openssf%20scorecard&color=blue"></a>
 <a href="LICENSE"><img alt="Apache 2.0 licence" src="https://img.shields.io/badge/licence-Apache--2.0-blue"></a>
 <img alt="Python 3.14" src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white">
-<img alt="Node 24" src="https://img.shields.io/badge/node-24-5FA04E?logo=nodedotjs&logoColor=white">
+<img alt="Node 26" src="https://img.shields.io/badge/node-26-5FA04E?logo=nodedotjs&logoColor=white">
 <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
 </p>
 
