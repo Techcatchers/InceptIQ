@@ -8,7 +8,7 @@ CI and the git hooks enforce these rules (15), and the editor shows the same res
 
 | Area | Choice |
 |---|---|
-| Framework | Next.js 16 (App Router, static export), React 19, Node 24 |
+| Framework | Next.js 16 (App Router, static export), React 19, Node 26 |
 | Language | TypeScript 6, strict. Not 7 yet: typescript-eslint doesn't support it. |
 | Components | HeroUI 3, built on React Aria and Tailwind 4, wrapped in `web/ui/` |
 | Data | TanStack Query, and zod for checking what the API returns |
