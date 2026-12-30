@@ -19,6 +19,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,from=uv-seed,target=/uv-seed \
     cp -a /uv-seed/. /root/.cache/uv/ && uv sync --frozen --no-dev --all-packages
 
+# Node.js for CodeGraph, in place of the older one it bundles. From an image, so Dependabot offers its
+# patches. Node 24, not 26: CodeGraph refuses to start on 25 and later.
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS codegraph-node
+
 FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
 # The code index (ADR 0005 §7): git (no git-lfs) and CodeGraph's Linux bundle, pinned by
 # version and SHA-256 (the release's SHA256SUMS), telemetry off. Only the worker runs them.
@@ -40,6 +44,7 @@ RUN set -eux; \
     echo "${sum}  /tmp/codegraph.tar.gz" | sha256sum -c -; \
     mkdir -p /opt/codegraph; \
     tar -xzf /tmp/codegraph.tar.gz -C /opt/codegraph --strip-components=1; \
+    rm /opt/codegraph/node; \
     ln -s /opt/codegraph/bin/codegraph /usr/local/bin/codegraph; \
     curl -fsSLo /tmp/picomatch.tgz "https://registry.npmjs.org/picomatch/-/picomatch-${PICOMATCH_VERSION}.tgz"; \
     echo "${PICOMATCH_SHA256}  /tmp/picomatch.tgz" | sha256sum -c -; \
@@ -47,6 +52,7 @@ RUN set -eux; \
     rm /tmp/codegraph.tar.gz /tmp/picomatch.tgz; \
     python -m pip uninstall -y --root-user-action=ignore pip; \
     apt-get purge -y curl; apt-get autoremove -y; rm -rf /var/lib/apt/lists/*
+COPY --from=codegraph-node /usr/local/bin/node /opt/codegraph/node
 ENV DO_NOT_TRACK=1 CODEGRAPH_TELEMETRY=0
 RUN useradd --create-home --uid 10001 app
 # The worker's cache of the code index (IQ_INDEX_CACHE_DIR, ADR 0018): a fresh named

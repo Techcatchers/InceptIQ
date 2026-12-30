@@ -88,6 +88,7 @@ Written at sync as **raw counts, never scores.** Unknown means the key is absent
 ### 7. The image and settings
 
 - The image carries `git` and CodeGraph, pinned by version and SHA-256.
+- CodeGraph runs on Node 24 from the official image, not the older copy it bundles, so Dependabot offers its patches. It refuses to start on Node 25 and later.
 - `IQ_WORKER_CONCURRENCY` (default 4) is how many jobs run at once. `IQ_INDEX_CONCURRENCY` (default 2) limits the indexers across all workers through Redis, since each needs about 1.2 GB at 1M lines.
 
 ### 8. In the cloud
