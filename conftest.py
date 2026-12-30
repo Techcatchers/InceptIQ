@@ -3,13 +3,18 @@
 Importing LiteLLM calls python-dotenv's ``load_dotenv()``, which would pull a developer's
 real ``.env`` into the test process and change what ``Settings`` sees. Tests set their own
 environment, so ``.env`` is never read while they run.
+
+Git tells its hooks which repository they run for (``GIT_DIR`` and others). A push from a linked
+worktree would hand that to the tests, and the repositories they make would be the real one.
 """
 
 import os
 
 os.environ["PYTHON_DOTENV_DISABLED"] = "1"
+for _name in [name for name in os.environ if name.startswith("GIT_")]:
+    del os.environ[_name]
 
-import pytest
+import pytest  # noqa: E402 - the environment comes first
 
 
 @pytest.fixture

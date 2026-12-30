@@ -1,7 +1,9 @@
 """scripts/docs_only.py: only a change no check reads may skip the checks (PRD 15 §6)."""
 
 import importlib.util
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -77,3 +79,16 @@ def test_code_moved_or_deleted_is_not_docs(repo: Path) -> None:
 def test_any_doubt_runs_every_check(repo: Path, base: str) -> None:
     """A scheduled run has no base, a new branch's is all zeros."""
     assert script.docs_only(base, repo) is False
+
+
+def test_a_hooks_repository_never_reaches_the_tests(tmp_path: Path) -> None:
+    """A push hook in a linked worktree has ``GIT_DIR``: these commits would go there."""
+    seen = subprocess.run(
+        [sys.executable, "-c", "import conftest, os; print(os.environ.get('GIT_DIR'))"],
+        cwd=SCRIPT.parents[1],
+        env=os.environ | {"GIT_DIR": str(tmp_path)},
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert seen.stdout.strip() == "None"
