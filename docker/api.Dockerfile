@@ -23,7 +23,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # patches. Node 24, not 26: CodeGraph refuses to start on 25 and later.
 FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS codegraph-node
 
-FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
+FROM python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS runtime
 # The code index (ADR 0005 §7): git (no git-lfs) and CodeGraph's Linux bundle, pinned by
 # version and SHA-256 (the release's SHA256SUMS), telemetry off. Only the worker runs them.
 ARG CODEGRAPH_VERSION=1.2.0
