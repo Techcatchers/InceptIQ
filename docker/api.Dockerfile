@@ -19,7 +19,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,from=uv-seed,target=/uv-seed \
     cp -a /uv-seed/. /root/.cache/uv/ && uv sync --frozen --no-dev --all-packages
 
-FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 # The code index (ADR 0005 §7): git (no git-lfs) and CodeGraph's Linux bundle, pinned by
 # version and SHA-256 (the release's SHA256SUMS), telemetry off. Only the worker runs them.
 ARG CODEGRAPH_VERSION=1.2.0
