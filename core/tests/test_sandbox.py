@@ -85,6 +85,12 @@ def test_a_plain_discount_passes() -> None:
         (body("    return record['amount'] * 2"), "numeric literal 2"),
         (body("    return record['amount'] - 5"), "numeric literal 5"),
         (body("    return 1j"), "numeric literal 1j"),
+        # a trace step's number may be plain: any other number near one may not
+        (body("    return {'step': 2, 'node': 'n', 'value': 8}"), "numeric literal 8"),
+        (body("    return {'step': 2, 'value': 0}"), "numeric literal 2"),
+        (body("    return {'step': 1 + 7, 'node': 'n'}"), "numeric literal 7"),
+        (body("    return {'step': 0.08, 'node': 'n'}"), "numeric literal 0.08"),
+        (body("    return {'step': 1, 'node': 'n', 'uses': [[5]]}"), "literal 5"),
         (body("    from decimal import Decimal\n    return Decimal('0.08')"), "'0.08'"),
         (body("    return record['rate'] == '8%'"), "'8%'"),
         ("def run(record, params) return 1", "doesn't parse"),
@@ -135,6 +141,7 @@ def test_problems_name_their_line() -> None:
         body("    return 1.0 if True else None"),
         body("    return f\"{record['a']:10.2f}\""),  # a format spec is layout
         body("    return {'n': '1', 'm': '-1', 'z': '0', 'tier': 'A1'}"),
+        body("    return [{'step': 3, 'node': 'n', 'value': 0, 'uses': [2, 'rate']}]"),
         "from collections.abc import Mapping\nimport typing\n"
         + body("    return typing.cast(Mapping, record)"),
         "from dataclasses import dataclass\n@dataclass\nclass P:\n    a: int\n"

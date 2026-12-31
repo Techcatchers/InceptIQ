@@ -25,7 +25,7 @@ The commission engine stays as an oracle for the evals. Running the business's o
 
 - **The service** (`sandbox/`, standard library only) runs in a read-only container as a normal user, with no capabilities, no volumes, no environment file, and limits on memory, processors and processes. Its network is internal and shared only with the worker.
 - **Each run is a new process** with an empty environment, a temporary folder, a 2 s processor limit, 256 MB of memory and a 5 s wall clock. An audit hook refuses sockets, new processes and files outside its folder.
-- **Before sending, code checks the program:** a short allow-list of imports, no reflection, and **no number other than 0, 1 and −1**. Every other constant must be a named parameter with a source (§3).
+- **Before sending, code checks the program:** a short allow-list of imports, no reflection, and **no number other than 0, 1 and −1**. Every other constant must be a named parameter with a source (§3). Only the numbers that count a trace's steps are exempt, inside the step itself.
 - Reading today's date is allowed: dates are part of many business rules.
 - **`core/sandbox.py` is the only way in.** Its result must match the declared outputs, or the call failed.
 - **The sandbox reports which fields each run read,** so code, not the model, knows what the logic used.

@@ -23,7 +23,7 @@ from core.agents.logiq.schemas import (
 )
 from core.agents.runtime.run import AgentSpec
 
-VERSION = "0.12.0"
+VERSION = "0.12.1"
 CLARIFIER = AgentSpec(
     name="logiq_clarifier",
     version=VERSION,

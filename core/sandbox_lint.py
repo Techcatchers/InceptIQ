@@ -1,7 +1,8 @@
 """The sandbox's lint (ADR 0012 §3), from ``core.sandbox``: before code is sent, it refuses
 imports outside the allow-list, reflection, frames, private attributes and numeric
-literals other than 0, 1 and -1. **A lint for honest models, not a guarantee**: security
-rests on the service. Pure; ``core.sandbox`` re-exports everything here."""
+literals other than 0, 1 and -1, a trace step's own number and the steps it uses aside.
+**A lint for honest models, not a guarantee**: security rests on the service. Pure;
+``core.sandbox`` re-exports everything here."""
 
 import ast
 import re
@@ -79,6 +80,7 @@ NUMBER_TEXT = re.compile(
     r"[-+]?(0[xob][\da-f_]+|(\d[\d_]*(\.\d*)?|\.\d+)([eE][-+]?\d+)?%?)", re.IGNORECASE
 )
 MAX_CODE = 100_000  # the service's own cap
+STEP_KEYS = frozenset({"step", "node"})  # the keys that make a dict a trace step
 
 
 def _dunder(name: str) -> bool:
@@ -185,6 +187,31 @@ def _format_specs(tree: ast.AST) -> set[int]:
     }
 
 
+def _step_numbers(tree: ast.AST) -> set[int]:
+    """The whole numbers a trace step's dict gives as its ``step`` and in its ``uses``:
+    they count steps and change no figure. Only those two places, written plainly: any
+    other number in the dict (its ``value``, say) is checked like the rest."""
+    found: set[int] = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Dict):
+            continue
+        given = {
+            k.value: v
+            for k, v in zip(node.keys, node.values, strict=True)
+            if isinstance(k, ast.Constant)
+        }
+        if not given.keys() >= STEP_KEYS:
+            continue
+        uses = given.get("uses")
+        listed = uses.elts if isinstance(uses, ast.List | ast.Tuple) else []
+        found |= {
+            id(n)
+            for n in (given["step"], *listed)
+            if isinstance(n, ast.Constant) and type(n.value) is int
+        }
+    return found
+
+
 def check(code: str, entry: str) -> list[str]:
     """Why the sandbox mustn't be sent ``code``, one line each; empty when it may.
 
@@ -199,7 +226,7 @@ def check(code: str, entry: str) -> list[str]:
         tree = ast.parse(code)
     except (SyntaxError, ValueError, RecursionError, MemoryError) as exc:
         return [f"the code doesn't parse: {type(exc).__name__}"]
-    skip = _format_specs(tree)
+    skip = _format_specs(tree) | _step_numbers(tree)
     problems = [
         f"line {getattr(node, 'lineno', 0)}: {text}"
         for node in ast.walk(tree)

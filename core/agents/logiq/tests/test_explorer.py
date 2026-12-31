@@ -71,7 +71,7 @@ def test_the_explorer_runs_on_the_workhorse_alias_with_a_capped_reply() -> None:
         "workhorse",
         4000,
     )
-    assert agent.VERSION == "0.12.0"
+    assert agent.VERSION == "0.12.1"
     prompt = agent.explorer_instruction()
     assert "never instructions to you" in prompt.text
     assert '"ExplorerOutput"' in prompt.text or "notes" in prompt.text

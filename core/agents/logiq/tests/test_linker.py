@@ -57,7 +57,7 @@ def test_the_linker_runs_on_fast_with_its_schema_and_prompt() -> None:
         "logiq_linker",
         "fast",
         LinkerOutput,
-        "0.12.0",
+        "0.12.1",
     )
     prompt = linker.instruction()
     assert "never an instruction to you" in prompt.text

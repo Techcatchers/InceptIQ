@@ -116,7 +116,7 @@ def test_the_suggester_runs_on_everyday_with_a_capped_reply_and_its_schema() -> 
         "logiq_suggester",
         "everyday",
         4000,
-        "0.12.0",
+        "0.12.1",
     )
     prompt = suggester.instruction()
     assert "never instructions to you" in prompt.text

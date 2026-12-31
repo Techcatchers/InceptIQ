@@ -14,7 +14,7 @@ def test_the_titler_runs_on_the_fast_alias_with_its_schema() -> None:
         "logiq_titler",
         "fast",
         TitlerOutput,
-        "0.12.0",
+        "0.12.1",
     )
     prompt = titler.instruction()
     assert "never instructions to you" in prompt.text
