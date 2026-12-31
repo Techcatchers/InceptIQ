@@ -2,10 +2,11 @@
 over ``core.http``, on the no-egress ``sandbox`` service. Both sides of a run are untrusted.
 
 Before sending, :func:`check` refuses imports outside the allow-list, reflection, frames,
-private attributes and numeric literals other than 0, 1 and -1 (every other constant is
-a cited parameter, ADR 0012 §3). **It is a lint for honest models, not a guarantee**: a
-model set on hiding a constant (``len("xxxxxxxx")``) can. Security rests on the service
-(container, rlimits, audit hook); "0 rules guessed" on the cites and the exercises check.
+private attributes and numeric literals other than 0, 1 and -1: every other constant is
+a cited parameter (ADR 0012 §3), a trace step's own number aside. **It is a lint for
+honest models, not a guarantee**: a model set on hiding a constant (``len("xxxxxxxx")``)
+can. Security rests on the service (container, rlimits, audit hook); "0 rules guessed"
+on the cites and the exercises check.
 
 After, each result must carry exactly the declared outputs, each of its type, or that
 call fails. **What comes back is untrusted data:** ``trace`` (capped at ``TRACE_CHARS``
