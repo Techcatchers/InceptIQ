@@ -65,6 +65,15 @@ SUBJECTS: dict[str, tuple[str, ...]] = {
         "threshold",
         "above target",
     ),
+    "split": (
+        "split",
+        "divid",
+        "cross",
+        "straddl",
+        "proportion",
+        "pro rata",
+        "prorat",
+    ),
 }
 """The words that name each planted gap's subject in this set's cases: a gap id is
 the case's label for it, ``SUBJECTS`` how code tells a question is on it. Each is a

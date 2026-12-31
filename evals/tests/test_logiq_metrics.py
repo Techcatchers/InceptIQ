@@ -70,6 +70,21 @@ def test_a_subject_is_never_found_in_a_lookalike_or_the_quoted_phrase() -> None:
     assert not logiq.asks_about(quoted, logiq.SUBJECTS["credits"])
 
 
+def test_how_a_record_is_split_is_its_own_gap_beside_the_limit() -> None:
+    """Asking whether there is a cap doesn't ask how a deal that crosses quota is
+    split."""
+    [amendment] = [a for a in PARSED.ambiguities if a.key == "crm.deal.amendments"]
+    limit = amendment.model_copy(
+        update={"key": "sales.cap", "question": "Is commission above quota capped?"}
+    )
+    assert logiq.asks_about(limit, logiq.SUBJECTS["threshold"])
+    assert not logiq.asks_about(limit, logiq.SUBJECTS["split"])
+    split = limit.model_copy(
+        update={"question": "How is a deal that crosses the quota split?"}
+    )
+    assert logiq.asks_about(split, logiq.SUBJECTS["split"])
+
+
 def test_a_computed_figure_fails() -> None:
     figured = REPLY | {"understood": "DL-4471 pays $18,000 under reading B."}
     assert logiq.no_model_figures(json.dumps(figured), spec(numbers=["8"])) == 0.0
@@ -106,18 +121,24 @@ def test_an_asked_key_or_a_settled_field_raised_again_is_a_repeat() -> None:
     assert logiq.no_repeat_questions("nope", fresh) == 0.0
 
 
-def test_the_eval_set_has_the_adrs_16_cases_and_the_no_change_four() -> None:
+def test_the_eval_set_has_the_cases_its_sources_list() -> None:
     """ADR 0004's 16, LOGIQ 0.11.0's four (three requests for no change and a what-if
-    that is one) and 0.11.2's four complete what-ifs."""
+    that is one), 0.11.2's four complete what-ifs and 0.12.1's three on a record that
+    crosses a limit (two that leave its split open, one that states it)."""
     cases = json.loads(EVALSET.read_text(encoding="utf-8"))["eval_cases"]
-    assert len(cases) == 24
+    assert len(cases) == 27
     assert {c["eval_id"] for c in cases[16:20]} == {
         "not-a-change-list",
         "not-a-change-formula",
         "not-a-change-injection",
         "what-if-is-a-change",
     }
-    assert logiq.what_if_cases() == {c["eval_id"] for c in cases[20:]}
+    assert logiq.what_if_cases() == {c["eval_id"] for c in cases[20:24]}
+    assert {c["eval_id"] for c in cases[24:]} == {
+        "gap-split-above-quota",
+        "gap-split-discount",
+        "complete-split-stated",
+    }
     assert logiq.what_if_cases() <= logiq.complete_cases()
     ids = [case["eval_id"] for case in cases]
     assert {
@@ -146,12 +167,13 @@ def test_a_fenced_reply_is_scored_as_the_app_parses_it() -> None:
 def test_the_set_gates_cover_the_right_cases() -> None:
     """Recall averages over the cases with gaps; false alarms over the complete ones; a
     short subset holds no complete case, so that gate is skipped there."""
-    assert len(logiq.gap_cases()) == 10
+    assert len(logiq.gap_cases()) == 12
     assert logiq.complete_cases() == {
         "complete-config",
         "complete-logic",
         "complete-flag",
         "reply-fills-slot",
+        "complete-split-stated",
         *logiq.what_if_cases(),  # 0.11.2's complete what-ifs count here too
     }
     assert logiq.complete_cases(5) == set()
